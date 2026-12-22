@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة النشر اليومي لقناة واتساب وفايبر الأكاديمية | مكتب أبحاث</title>
+  <meta name="description" content="لوحة المنشورات العلمية الجاهزة للنشر اليومي بنقرة واحدة في قناة واتساب الرسمية ومجتمع فايبر لمكتب أبحاث للخدمات الأكاديمية." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+  <style>
+    .today-highlight-card {
+      background: #ffffff;
+      border: 2px solid var(--brand-primary);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 2.5rem;
+    }
+    .wa-preview-box {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.4rem;
+      white-space: pre-wrap;
+      font-size: 0.93rem;
+      color: var(--ink-primary);
+      line-height: 1.8;
+      margin: 1rem 0 1.25rem;
+      border-right: 3.5px solid var(--brand-primary);
+    }
+    .channel-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 780px) {
+      .channel-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .today-highlight-card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.jpg" alt="شعار مكتب أبحاث" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title">مكتب أبحاث للخدمات الأكاديمية</div>
+          <div class="brand-subtitle">منصة منشورات قناة واتساب وفايبر اليومية</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="status.html" class="btn btn-secondary btn-sm">بطاقات الحالة المصورة</a>
+        <a href="index.html" class="btn btn-primary btn-sm">الموقع الرسمي</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section section-alt">
+    <div class="container" style="max-width:1040px;">
+      <div class="section-header">
+        <div class="section-kicker">البديل الفعّال في العراق • يعمل بدون VPN</div>
+        <h1 class="section-title">منصة النشر اليومي في «قناة واتساب» و«مجتمع فايبر»</h1>
+        <p class="section-desc">
+          منشورات علمية منسّقة وجاهزة للنشر في 3 ثوانٍ داخل <strong>قناة واتساب الرسمية (WhatsApp Channel)</strong> و<strong>قناة فايبر (Viber Channel)</strong> مع روابط الأدوات التفاعلية التي تولّد بطاقة معاينة تلقائية عند إعادة توجيهها في كروبات الكليات والجامعات العراقية.
+        </p>
+      </div>
+
+      <!-- Today's Recommended Post -->
+      <div id="today-post-slot"></div>
+
+      <h2 class="section-title" style="font-size:1.35rem;margin-bottom:1.25rem;">مكتبة المنشورات الأكاديمية الجاهزة (15 منشوراً دورياً)</h2>
+      <div class="channel-cards-grid" id="all-posts-grid"></div>
+    </div>
+  </main>
+
+  <div class="portal-toast" id="channel-toast" hidden></div>
+
+  <script>
+  (function () {
+    "use strict";
+    const toast = document.getElementById("channel-toast");
+    let timer = null;
+    function notify(msg) {
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.hidden = true; }, 3000);
+    }
+
+    function stripHtmlToWhatsApp(html) {
+      return String(html || "")
+        .replace(/<b>(.*?)<\/b>/g, "*$1*")
+        .replace(/<code>(.*?)<\/code>/g, "$1")
+        .replace(/<[^>]+>/g, "");
+    }
+
+    function buildWhatsAppText(post) {
+      const cleanBody = stripHtmlToWhatsApp(post.body);
+      return (
+        "📌 *" + post.category + "*\n" +
+        "*" + post.title + "*\n\n" +
+        cleanBody + "\n\n" +
+        "🔗 " + post.btn_text.replace(/^[^\w\u0600-\u06FF]+\s*/, "") + ":\n" +
+        post.link + "\n\n" +
+        "━━━━━━━━━━━━━━\n" +
+        "🏛 *مكتب أبحاث للخدمات الأكاديمية — بغداد*\n" +
+        "📞 واتساب وهاتف: 07717603358\n" +
+        "🌐 البوابة الرسمية: https://abhath-office.com"
+      );
+    }
+
+    function renderCard(post, isToday) {
+      const waText = buildWhatsAppText(post);
+      const encoded = encodeURIComponent(waText);
+      const waUrl = "https://api.whatsapp.com/send?text=" + encoded;
+      const viberUrl = "viber://forward?text=" + encoded;
+
+      if (isToday) {
+        return `
+          <section class="today-highlight-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+              <span class="blog-cat-badge">★ منشور اليوم المقترح لقناة واتساب وفايبر • #${post.id}</span>
+              <span style="font-size:0.84rem;color:var(--ink-muted);">${post.category}</span>
+            </div>
+            <h2 class="service-title" style="font-size:1.3rem;margin-top:0.75rem;">${post.title}</h2>
+            <div class="wa-preview-box">${waText.replace(/</g, "&lt;")}</div>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" data-copy-idx="${post.id}">
+                نسخ المنشور لقناة واتساب
+              </button>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-secondary">
+                مشاركة مباشرة في واتساب
+              </a>
+              <a href="${viberUrl}" class="btn btn-secondary">
+                مشاركة في فايبر (Viber)
+              </a>
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <article class="guide-card" style="background:#ffffff;border:1px solid var(--line-hairline);">
+          <div>
+            <div class="blog-meta-row">
+              <span class="blog-cat-badge">منشور #${post.id} • ${post.category}</span>
+            </div>
+            <h3 class="service-title" style="margin-top:0.65rem;">${post.title}</h3>
+            <div class="wa-preview-box" style="font-size:0.86rem;padding:1rem;">${waText.replace(/</g, "&lt;")}</div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary btn-sm" data-copy-idx="${post.id}">نسخ لقناة واتساب</button>
+            <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">واتساب</a>
+            <a href="${viberUrl}" class="btn btn-secondary btn-sm">فايبر</a>
+          </div>
+        </article>
+      `;
+    }
+
+    fetch("data/academic_channel_posts.json?cb=" + Date.now())
+      .then((r) => r.json())
+      .then((posts) => {
+        if (!Array.isArray(posts) || !posts.length) return;
+        const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+        const todayPost = posts[dayOfYear % posts.length];
+
+        document.getElementById("today-post-slot").innerHTML = renderCard(todayPost, true);
+        document.getElementById("all-posts-grid").innerHTML = posts.map((p) => renderCard(p, false)).join("");
+
+        const map = new Map(posts.map((p) => [String(p.id), buildWhatsAppText(p)]));
+        document.querySelectorAll("[data-copy-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const txt = map.get(btn.getAttribute("data-copy-idx")) || "";
+            navigator.clipboard.writeText(txt).then(() => {
+              notify("تم نسخ المنشور بالكامل! الصقه مباشرةً في قناة واتساب أو فايبر ✓");
+            });
+          });
+        });
+      });
+  })();
+  </script>
+</body>
+</html>
