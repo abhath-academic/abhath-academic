@@ -1038,29 +1038,47 @@
   }
 
   // --------------------------------------------------------------------------
-  // Eager Initialization of Real OAuth 2.0 SDKs (Firebase / Google GIS / Facebook SDK)
+  // Synchronous Real OAuth 2.0 Engine (Firebase Google Auth + Meta Facebook OAuth)
   // --------------------------------------------------------------------------
   const oauthCfg = window.ABHATH_OAUTH_CONFIG || {};
   let googleTokenClient = null;
   let fbSdkReady = false;
-  let firebaseAuthCtx = null;
+  let firebaseAuth = null;
 
-  // 1) Optional Firebase Auth SDK preload (enables 1-click Google & Facebook OAuth popups + cloud member table)
-  if (oauthCfg.firebaseConfig && oauthCfg.firebaseConfig.apiKey) {
-    Promise.all([
-      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
-      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
-    ])
-      .then(([fbAppMod, fbAuthMod]) => {
-        const app = fbAppMod.initializeApp(oauthCfg.firebaseConfig);
-        const auth = fbAuthMod.getAuth(app);
-        auth.languageCode = "ar";
-        firebaseAuthCtx = { auth, fbAuthMod };
-      })
-      .catch(() => {});
+  // 1) Synchronous Firebase App + Auth + Analytics initialization (zero popup-blocker delay)
+  if (window.firebase && oauthCfg.firebaseConfig && oauthCfg.firebaseConfig.apiKey) {
+    try {
+      const fbApp = window.firebase.apps?.length
+        ? window.firebase.app()
+        : window.firebase.initializeApp(oauthCfg.firebaseConfig);
+      if (typeof window.firebase.analytics === "function") {
+        try {
+          window.firebase.analytics(fbApp);
+        } catch (_) {}
+      }
+      firebaseAuth = window.firebase.auth(fbApp);
+      firebaseAuth.languageCode = "ar";
+
+      // Handle returning mobile in-app browser redirect sign-in seamlessly
+      firebaseAuth
+        .getRedirectResult()
+        .then((res) => {
+          if (res && res.user) {
+            const u = res.user;
+            const provId = res.credential?.providerId || u.providerData?.[0]?.providerId || "";
+            completeInstantRegistration({
+              methodLabel: provId.includes("facebook") ? "حساب فيسبوك" : "حساب Google",
+              contactValue: u.email || u.displayName || "حساب Google موثّق",
+              explicitName: u.displayName || "",
+              avatarUrl: u.photoURL || "",
+            });
+          }
+        })
+        .catch(() => {});
+    } catch (_) {}
   }
 
-  // 2) Official Google Identity Services (accounts.google.com) preload
+  // 2) Backup Direct Google Identity Services (accounts.google.com) initializer
   function ensureGoogleSdkInitialized() {
     if (!oauthCfg.googleClientId || !window.google?.accounts) return false;
     if (!googleTokenClient && window.google.accounts.oauth2) {
@@ -1068,10 +1086,7 @@
         client_id: oauthCfg.googleClientId,
         scope: "openid email profile",
         callback: async (tokenResponse) => {
-          if (!tokenResponse || tokenResponse.error || !tokenResponse.access_token) {
-            showAuthError("تم إلغاء نافذة تسجيل الدخول عبر Google أو تعذّر إكمال التفويض.");
-            return;
-          }
+          if (!tokenResponse || tokenResponse.error || !tokenResponse.access_token) return;
           try {
             const r = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
               headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
@@ -1089,36 +1104,10 @@
         },
       });
     }
-    if (window.google.accounts.id && !window.__abhathGoogleOneTapInit) {
-      window.__abhathGoogleOneTapInit = true;
-      window.google.accounts.id.initialize({
-        client_id: oauthCfg.googleClientId,
-        callback: (credResp) => {
-          const payload = decodeJwtPayload(credResp?.credential || "");
-          if (payload) {
-            completeInstantRegistration({
-              methodLabel: "حساب Google",
-              contactValue: payload.email || "Google Verified",
-              explicitName: payload.name || "",
-              avatarUrl: payload.picture || "",
-            });
-          }
-        },
-      });
-    }
     return Boolean(googleTokenClient);
   }
 
-  // Poll briefly on startup until async Google GIS script finishes loading
-  let gisTries = 0;
-  const gisTimer = setInterval(() => {
-    gisTries += 1;
-    if (ensureGoogleSdkInitialized() || gisTries > 25) {
-      clearInterval(gisTimer);
-    }
-  }, 300);
-
-  // 3) Official Facebook Login JS SDK preload
+  // 3) Official Facebook Login JS SDK preload + direct OAuth popup fallback
   if (oauthCfg.facebookAppId && !document.getElementById("facebook-jssdk")) {
     window.fbAsyncInit = function () {
       window.FB.init({
@@ -1138,48 +1127,94 @@
     document.head.appendChild(fjs);
   }
 
+  // Handle direct Facebook OAuth hash callback if opened inside popup or redirect
+  if (window.location.hash && window.location.hash.includes("access_token=")) {
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const fbAccessToken = hashParams.get("access_token");
+    if (fbAccessToken && hashParams.get("state") === "abhath_fb_oauth") {
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (_) {}
+      fetch(
+        `https://graph.facebook.com/v21.0/me?fields=id,name,picture.type(large)&access_token=${encodeURIComponent(fbAccessToken)}`
+      )
+        .then((r) => r.json())
+        .then((profile) => {
+          if (profile && profile.name) {
+            if (window.opener && window.opener !== window) {
+              window.opener.postMessage({ type: "ABHATH_FB_PROFILE", profile }, window.location.origin);
+              window.close();
+              return;
+            }
+            completeInstantRegistration({
+              methodLabel: "حساب فيسبوك",
+              contactValue: `فيسبوك • ${profile.name}`,
+              explicitName: profile.name,
+              avatarUrl: profile?.picture?.data?.url || "",
+            });
+          }
+        })
+        .catch(() => {});
+    }
+  }
+
+  window.addEventListener("message", (ev) => {
+    if (ev.origin === window.location.origin && ev.data?.type === "ABHATH_FB_PROFILE") {
+      const profile = ev.data.profile;
+      completeInstantRegistration({
+        methodLabel: "حساب فيسبوك",
+        contactValue: `فيسبوك • ${profile.name}`,
+        explicitName: profile.name,
+        avatarUrl: profile?.picture?.data?.url || "",
+      });
+    }
+  });
+
   function launchRealOAuth(provider) {
     hideAuthError();
 
-    // Path A: Firebase Auth OAuth Popup for Google (1-click real accounts.google.com popup)
-    if (provider === "google" && firebaseAuthCtx) {
-      const { auth, fbAuthMod } = firebaseAuthCtx;
-      const authProvider = new fbAuthMod.GoogleAuthProvider();
-      authProvider.setCustomParameters({ prompt: "select_account" });
-      fbAuthMod
-        .signInWithPopup(auth, authProvider)
-        .then((result) => {
-          const u = result.user;
-          completeInstantRegistration({
-            methodLabel: "حساب Google",
-            contactValue: u.email || u.displayName || "حساب Google موثّق",
-            explicitName: u.displayName || "",
-            avatarUrl: u.photoURL || "",
-          });
-        })
-        .catch((err) => {
-          if (err?.code === "auth/popup-closed-by-user" || err?.code === "auth/cancelled-popup-request") return;
-          openMembershipModal();
-          showAuthError("تعذّر فتح نافذة Google؛ تأكد من السماح بالنوافذ المنبثقة وإضافة abhath-office.com في Authorized domains.");
-        });
-      return;
-    }
-
-    // Path B: Direct Google Identity Services OAuth 2.0 Popup
+    // Path A: Synchronous Firebase Google OAuth Popup (with mobile redirect fallback)
     if (provider === "google") {
+      if (firebaseAuth && window.firebase?.auth?.GoogleAuthProvider) {
+        const googleProvider = new window.firebase.auth.GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
+        firebaseAuth
+          .signInWithPopup(googleProvider)
+          .then((result) => {
+            const u = result.user;
+            completeInstantRegistration({
+              methodLabel: "حساب Google",
+              contactValue: u.email || u.displayName || "حساب Google موثّق",
+              explicitName: u.displayName || "",
+              avatarUrl: u.photoURL || "",
+            });
+          })
+          .catch((err) => {
+            const code = err?.code || "";
+            if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+              return;
+            }
+            if (
+              code === "auth/popup-blocked" ||
+              code === "auth/operation-not-supported-in-this-environment"
+            ) {
+              firebaseAuth.signInWithRedirect(googleProvider);
+              return;
+            }
+            openMembershipModal();
+            showAuthError("تعذّر إكمال تسجيل الدخول عبر Google؛ يرجى المحاولة مجدداً أو التسجيل بالبريد.");
+          });
+        return;
+      }
+
       if (ensureGoogleSdkInitialized() && googleTokenClient) {
         googleTokenClient.requestAccessToken({ prompt: "select_account" });
         return;
       }
-      openMembershipModal();
-      showAuthError(
-        "بوابة الربط المباشر مع نافذة Google قيد استكمال معرّف العميل (Client ID)؛ يمكنك التسجيل الفوري ببريدك أدناه ريثما يكتمل التفعيل."
-      );
-      instantEmailInput?.focus();
       return;
     }
 
-    // Path C: Direct Facebook Official JS SDK OAuth Popup
+    // Path B: Official Facebook OAuth Popup (Meta JS SDK + direct OAuth window fallback)
     if (provider === "facebook") {
       if (oauthCfg.facebookAppId && window.FB && fbSdkReady) {
         window.FB.login(
@@ -1203,11 +1238,26 @@
         );
         return;
       }
-      openMembershipModal();
-      showAuthError(
-        "تعذّر تحميل نافذة فيسبوك الرسمية (قد يكون مانع الإعلانات في المتصفح يحجب نطاق facebook.net)؛ يمكنك التسجيل الفوري ببريدك أدناه."
-      );
-      instantEmailInput?.focus();
+
+      if (oauthCfg.facebookAppId) {
+        const redirectUri = `${window.location.origin}${window.location.pathname}`;
+        const fbOAuthUrl =
+          `https://www.facebook.com/v21.0/dialog/oauth?client_id=${encodeURIComponent(oauthCfg.facebookAppId)}` +
+          `&redirect_uri=${encodeURIComponent(redirectUri)}` +
+          `&response_type=token&scope=public_profile&state=abhath_fb_oauth&display=popup`;
+        const w = 540;
+        const h = 640;
+        const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+        const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+        const pop = window.open(
+          fbOAuthUrl,
+          "abhath_facebook_login",
+          `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
+        );
+        if (!pop) {
+          window.location.href = fbOAuthUrl;
+        }
+      }
     }
   }
 
@@ -1499,6 +1549,11 @@
   });
 
   document.getElementById("btn-logout-member")?.addEventListener("click", () => {
+    if (firebaseAuth) {
+      try {
+        firebaseAuth.signOut();
+      } catch (_) {}
+    }
     clearMember();
     syncMemberUI();
     showToast("تم تسجيل الخروج من حساب الباحث");

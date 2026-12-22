@@ -3,12 +3,20 @@
    مكتب أبحاث للخدمات الأكاديمية — https://abhath-office.com
    ========================================================================== */
 window.ABHATH_OAUTH_CONFIG = {
-  // معرّف عميل Google OAuth 2.0 العام للويب (يُنتهي بـ .apps.googleusercontent.com)
-  googleClientId: "",
+  // معرّف عميل Google OAuth 2.0 العام للويب
+  googleClientId: "184708156506-ni3aonikhhimh07cgqqo4o8p57d99aja.apps.googleusercontent.com",
 
   // معرّف تطبيق Meta الرسمي المرتبط بالمكتب
   facebookAppId: "1169738166019053",
 
-  // اختياري: إعدادات Firebase Authentication في حال تفعيل مشروع Firebase مجاني
-  firebaseConfig: null
+  // إعدادات Firebase Authentication & Analytics الرسمية (مشروع abhath-office)
+  firebaseConfig: {
+    apiKey: "AIzaSyB1M3dQVyBURjUr-Y-d_9Ib_lN9q8nZWq4",
+    authDomain: "abhath-office.firebaseapp.com",
+    projectId: "abhath-office",
+    storageBucket: "abhath-office.firebasestorage.app",
+    messagingSenderId: "184708156506",
+    appId: "1:184708156506:web:7377893a15b3b9a8d19c63",
+    measurementId: "G-CVVPW80GKB"
+  }
 };
