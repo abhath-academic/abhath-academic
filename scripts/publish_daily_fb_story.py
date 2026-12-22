@@ -22,7 +22,8 @@ def main():
         print("FB_PAGE_ACCESS_TOKEN secret is not configured yet.")
         sys.exit(1)
 
-    today_str = os.environ.get("TARGET_DATE", "").strip()
+    verify_only = (os.environ.get("VERIFY_ONLY") or "").strip().lower() == "true"
+    today_str = (os.environ.get("TARGET_DATE") or "").strip()
     if not today_str:
         today_str = datetime.now(BAGHDAD_TZ).strftime("%Y-%m-%d")
 
@@ -36,6 +37,20 @@ def main():
         entry = manifest[idx]
 
     img_url = f"https://abhath-office.com/status/{entry['filename']}"
+
+    if verify_only:
+        req_me = urllib.request.Request(
+            f"https://graph.facebook.com/v21.0/{PAGE_ID}?fields=id,name",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        with urllib.request.urlopen(req_me) as r_me:
+            page_info = json.loads(r_me.read().decode("utf-8"))
+        req_img = urllib.request.Request(img_url, method="HEAD")
+        with urllib.request.urlopen(req_img) as r_img:
+            img_status = r_img.status
+        print(f"[CLOUD VERIFIED] Connected to Page {page_info.get('name')} ({page_info.get('id')}) | Card #{entry['id']} HTTP {img_status}")
+        return
+
     print(f"Publishing Story-ONLY for Baghdad date {today_str}: Card #{entry['id']} ({entry['filename']})")
 
     # Step 1: Upload photo strictly unpublished (NO scheduled_publish_time -> NEVER creates a Page Feed post)
