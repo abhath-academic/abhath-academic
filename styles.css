@@ -1808,6 +1808,7 @@ select.field-control {
   font-weight: 700;
   color: var(--gold-on-navy);
   margin-bottom: 0.3rem;
+  padding-left: 2.4rem;
 }
 
 .modal-title {
