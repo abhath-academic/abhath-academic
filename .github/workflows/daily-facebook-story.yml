@@ -1,0 +1,25 @@
+name: Daily Facebook Page Story (8 PM Baghdad)
+
+on:
+  schedule:
+    # 17:00 UTC = 20:00 (8:00 PM) Asia/Baghdad (UTC+3) every day
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: 'Optional YYYY-MM-DD Baghdad date override'
+        required: false
+        default: ''
+
+jobs:
+  publish-story-only:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish Today Status Card to Facebook Page Story Ring ONLY
+        env:
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          TARGET_DATE: ${{ github.event.inputs.target_date }}
+        run: python3 scripts/publish_daily_fb_story.py
