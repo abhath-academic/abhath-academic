@@ -643,6 +643,7 @@
     if (!blogCardsGrid || !Array.isArray(DATA.blogPosts)) return;
     const bag = getSavedBag();
     const q = blogQuery.trim().toLowerCase();
+    const cardLimit = parseInt(blogCardsGrid.getAttribute("data-limit") || "0", 10);
 
     const filtered = DATA.blogPosts.filter((p) => {
       const catOk = activeBlogCat === "all" || p.category === activeBlogCat;
@@ -652,12 +653,16 @@
       return hay.includes(q);
     });
 
-    // Show featured card when viewing 'all' with no search query
-    const showFeatured = activeBlogCat === "all" && !q && filtered.length > 0;
+    // Only use separate featured slot if #blog-featured-slot exists on the page
+    const showFeatured = Boolean(blogFeaturedSlot) && activeBlogCat === "all" && !q && filtered.length > 0;
     const featuredPost = showFeatured ? filtered.find((p) => p.featured) || filtered[0] : null;
-    const gridPosts = featuredPost
+    let gridPosts = featuredPost
       ? filtered.filter((p) => p.id !== featuredPost.id)
       : filtered;
+
+    if (cardLimit > 0) {
+      gridPosts = gridPosts.slice(0, cardLimit);
+    }
 
     if (blogFeaturedSlot) {
       if (featuredPost) {
@@ -696,7 +701,7 @@
     if (gridPosts.length === 0 && !featuredPost) {
       blogCardsGrid.innerHTML = `
         <div class="empty-filter-state">
-          لا توجد مقالات مطابقة لعبارة البحث الحالية. جرّب اختيار تصنيف «جميع المقالات» أو مسح خانة البحث.
+          لا توجد مقالات مطابقة لعبارة البحث الحالية.
         </div>
       `;
     } else {
@@ -715,7 +720,7 @@
               </div>
               <div class="blog-card-footer">
                 <button type="button" class="service-link" data-open-post="${post.id}" id="open-post-${post.id}">
-                  اقرأ المقال كاملاً ←
+                  اقرأ المقال ←
                 </button>
                 <button type="button" class="bookmark-btn ${isSaved ? "is-saved" : ""}" data-save-post="${post.id}">
                   ${isSaved ? "★ محفوظ" : "☆ حفظ"}
@@ -806,7 +811,7 @@
     if (!readerBookmarkBtn || !currentOpenPost) return;
     const isSaved = getSavedBag().posts.includes(currentOpenPost.id);
     readerBookmarkBtn.classList.toggle("is-saved", isSaved);
-    readerBookmarkBtn.textContent = isSaved ? "★ محفوظ في حقيبتي" : "☆ حفظ في حقيبتي";
+    readerBookmarkBtn.textContent = isSaved ? "★ محفوظ" : "☆ حفظ";
   }
 
   function closeArticleReader() {
@@ -849,10 +854,12 @@
   // --------------------------------------------------------------------------
   let activeLinkCat = "all";
   let linkQuery = "";
+  let showAllLinks = false;
 
   const linksCatPillsBox = document.getElementById("links-category-pills");
   const linksSearchInput = document.getElementById("links-search-input");
   const linksGridBox = document.getElementById("links-directory-container");
+  const toggleAllLinksBtn = document.getElementById("btn-toggle-all-links");
 
   function renderLinksPills() {
     if (!linksCatPillsBox || !Array.isArray(DATA.linkCategories)) return;
@@ -878,6 +885,7 @@
     if (!linksGridBox || !Array.isArray(DATA.importantLinks)) return;
     const bag = getSavedBag();
     const q = linkQuery.trim().toLowerCase();
+    const initialLimit = parseInt(linksGridBox.getAttribute("data-initial-limit") || "0", 10);
 
     const filtered = DATA.importantLinks.filter((item) => {
       const catOk = activeLinkCat === "all" || item.category === activeLinkCat;
@@ -890,13 +898,24 @@
     if (filtered.length === 0) {
       linksGridBox.innerHTML = `
         <div class="empty-filter-state">
-          لم يتم العثور على رابط مطابق للبحث الحالي. جرّب اختيار «جميع الروابط» أو البحث بكلمة أخرى.
+          لم يتم العثور على رابط مطابق للبحث الحالي.
         </div>
       `;
       return;
     }
 
-    linksGridBox.innerHTML = filtered
+    const visibleLinks =
+      initialLimit > 0 && !showAllLinks && !q && activeLinkCat === "all"
+        ? filtered.slice(0, initialLimit)
+        : filtered;
+
+    if (toggleAllLinksBtn) {
+      toggleAllLinksBtn.textContent = showAllLinks
+        ? "عرض أهم 6 منصات فقط"
+        : `عرض جميع الروابط المعتمدة (${filtered.length} منصة)`;
+    }
+
+    linksGridBox.innerHTML = visibleLinks
       .map((item) => {
         const isSaved = bag.links.includes(item.id);
         return `
@@ -915,7 +934,7 @@
             <div class="resource-footer">
               <span style="font-size:0.76rem;color:var(--ink-muted);">${item.categoryLabel}</span>
               <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="resource-open-link" id="visit-${item.id}">
-                <span>زيارة البوابة الرسمية</span>
+                <span>زيارة المنصة</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -930,6 +949,11 @@
       });
     });
   }
+
+  toggleAllLinksBtn?.addEventListener("click", () => {
+    showAllLinks = !showAllLinks;
+    renderLinksDirectory();
+  });
 
   if (linksSearchInput) {
     linksSearchInput.addEventListener("input", () => {
@@ -1339,26 +1363,21 @@
   bindInlineClubButtons();
 
   const INLINE_LOGGED_OUT_HTML = `
-    <div style="font-size:0.8rem;color:var(--ink-navy-muted);margin-bottom:0.2rem;">امتياز الأعضاء المسجلين</div>
-    <div style="font-family:var(--font-heading);font-size:1.65rem;font-weight:900;color:var(--gold-on-navy);margin-bottom:0.85rem;">خصم 15% فوري</div>
     <div class="inline-social-mini-stack">
-      <button type="button" class="google-auth-btn" id="inline-btn-google" style="padding:0.65rem 0.9rem;font-size:0.86rem;">
+      <button type="button" class="google-auth-btn" id="inline-btn-google">
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
           <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
           <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
           <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
         </svg>
-        <span>المتابعة عبر Google</span>
+        <span>التسجيل عبر حساب Google</span>
       </button>
-      <button type="button" class="facebook-auth-btn" id="inline-btn-facebook" style="padding:0.65rem 0.9rem;font-size:0.86rem;" ${fbEnabled ? "" : "hidden"}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-        </svg>
+      <button type="button" class="facebook-auth-btn" id="inline-btn-facebook" ${fbEnabled ? "" : "hidden"}>
         <span>المتابعة عبر فيسبوك</span>
       </button>
       <button type="button" class="btn btn-primary btn-sm" id="inline-open-auth-btn" style="width:100%;">
-        التسجيل السريع عبر الإيميل
+        التسجيل السريع عبر البريد الإلكتروني
       </button>
     </div>
   `;
@@ -1409,7 +1428,7 @@
       if (modalTitleEl) modalTitleEl.textContent = `مرحباً بك، ${member.name}`;
       if (modalSubtitleEl) {
         modalSubtitleEl.textContent =
-          "عضويتك في نادي الباحثين مفعّلة؛ يصلك جديد المكتب وكود الخصم (15%) مفعّل تلقائياً على طلباتك.";
+          "عضويتك في نادي الباحثين مفعّلة؛ كود الخصم (15%) يُرفق تلقائياً بطلباتك.";
       }
 
       if (providerBadge) {
@@ -1425,16 +1444,18 @@
       }
 
       if (consultBannerText) {
-        consultBannerText.textContent = `✓ عضويتك مفعّلة (${member.memberId}) — سيتم إرفاق كود خصم الأعضاء 15% (ABHATH15) تلقائياً بطلبك.`;
+        consultBannerText.textContent = `✓ عضويتك مفعّلة (كود خصم 15%: ABHATH15)`;
       }
-      if (consultOpenBtn) consultOpenBtn.textContent = "عرض حقيبتي الأكاديمية";
+      if (consultOpenBtn) consultOpenBtn.textContent = "حقيبتي";
 
       if (inlineCtaBox) {
         inlineCtaBox.innerHTML = `
-          <div style="font-size:0.8rem;color:var(--gold-on-navy);font-weight:700;margin-bottom:0.25rem;">✓ عضويتك مفعّلة (${member.method || "نادي الباحثين"})</div>
-          <div style="font-family:var(--font-heading);font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:0.35rem;" dir="ltr">ABHATH15 (-15%)</div>
-          <div style="font-size:0.8rem;color:var(--ink-navy-muted);margin-bottom:0.85rem;">رقم العضوية: <span dir="ltr">${member.memberId}</span></div>
-          <button type="button" class="btn btn-gold btn-sm" id="inline-view-bag-btn" style="width:100%;">فتح حقيبتي الأكاديمية (${totalSaved})</button>
+          <div style="text-align:center;">
+            <div style="font-size:0.8rem;color:var(--brand-primary);font-weight:700;margin-bottom:0.2rem;">✓ عضويتك مفعّلة (${member.method || "نادي الباحثين"})</div>
+            <div style="font-family:var(--font-heading);font-size:1.35rem;font-weight:900;color:var(--ink-primary);margin-bottom:0.25rem;" dir="ltr">ABHATH15 (-15%)</div>
+            <div style="font-size:0.8rem;color:var(--ink-muted);margin-bottom:0.9rem;">رقم العضوية: <span dir="ltr">${member.memberId}</span></div>
+            <button type="button" class="btn btn-primary btn-sm" id="inline-view-bag-btn" style="width:100%;">فتح حقيبتي الأكاديمية (${totalSaved})</button>
+          </div>
         `;
         document.getElementById("inline-view-bag-btn")?.addEventListener("click", () =>
           openMembershipModal()
@@ -1447,7 +1468,7 @@
       if (headerAvatar) headerAvatar.textContent = "ع";
       if (profilePhotoEl) profilePhotoEl.hidden = true;
       if (headerLabel) {
-        headerLabel.innerHTML = `دخول<span class="member-btn-text-long"> الباحث</span>`;
+        headerLabel.textContent = "دخول الباحث";
       }
       if (registerView) registerView.hidden = false;
       if (profileView) profileView.hidden = true;
@@ -1456,12 +1477,12 @@
       }
       if (modalSubtitleEl) {
         modalSubtitleEl.textContent =
-          "التسجيل اختياري وغير إلزامي للتصفح، ويتم بضغطة واحدة عبر حسابك في Google أو فيسبوك أو الإيميل لتفعيل خصم الأعضاء (15%).";
+          "التسجيل اختياري وغير إلزامي للتصفح، ويتم بضغطة واحدة لتفعيل كود خصم الأعضاء (15%).";
       }
       if (consultBannerText) {
-        consultBannerText.textContent = "هل ترغب بالحصول على كود خصم 15% فوري على استشارتك؟";
+        consultBannerText.textContent = "خصم 15% لأعضاء نادي الباحثين";
       }
-      if (consultOpenBtn) consultOpenBtn.textContent = "تفعيل عضوية الباحث";
+      if (consultOpenBtn) consultOpenBtn.textContent = "تفعيل العضوية";
 
       if (inlineCtaBox && !document.getElementById("inline-btn-google")) {
         inlineCtaBox.innerHTML = INLINE_LOGGED_OUT_HTML;
@@ -1527,8 +1548,8 @@
 
     if (rows.length === 0) {
       listEl.innerHTML = `
-        <div style="font-size:0.84rem;color:var(--ink-muted);padding:0.85rem;background:var(--bg-page);border-radius:10px;">
-          لم تحفظ أي مقال أو رابط بعد؛ اضغط «☆ حفظ» على أي مقال في المدونة أو أي رابط في بوابة الباحثين ليظهر هنا دائماً.
+        <div style="font-size:0.84rem;color:var(--ink-muted);padding:0.85rem;background:var(--bg-subtle);border-radius:8px;">
+          لم تحفظ أي مقال أو رابط بعد؛ اضغط «☆ حفظ» على أي مقال أو رابط ليظهر هنا دائماً.
         </div>
       `;
     } else {
@@ -1626,7 +1647,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 9. Initialization: Deep-link Article Hash & Gentle Non-Mandatory Gate Prompt
+  // 9. Initialization: Deep-link Article Hash (Zero Intrusive Auto-Popups!)
   // --------------------------------------------------------------------------
   syncMemberUI();
 
@@ -1634,19 +1655,5 @@
   if (initialHash.startsWith("#post-")) {
     const postId = initialHash.replace("#post-", "");
     setTimeout(() => openArticleReader(postId), 150);
-  } else if (!getMember()) {
-    let alreadyDismissed = false;
-    try {
-      alreadyDismissed = sessionStorage.getItem(SESSION_GATE_DISMISSED) === "1";
-    } catch (_) {}
-
-    if (!alreadyDismissed) {
-      setTimeout(() => {
-        const readerOpen = readerModal && !readerModal.hidden;
-        if (!getMember() && !readerOpen) {
-          openMembershipModal();
-        }
-      }, 4500);
-    }
   }
 })();
