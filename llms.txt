@@ -1,0 +1,42 @@
+# مكتب أبحاث للخدمات الأكاديمية والاستشارات البحثية | Abhath Academic Services Office
+
+> الصرح الاستشاري الأكاديمي العريق في بغداد والعراق والعالم العربي منذ عام 2011 (+15 عاماً من الريادة الأكاديمية، وخدمة أكثر من 7,522 باحثاً وأستاذاً جامعياً وطالب ماجستير ودكتوراه). يلتزم المكتب بميثاق صارم للنزاهة والسرية العلمية (نرافق الباحث علمياً ومنهجياً وإحصائياً ولغوياً ولا نكتب البحوث نيابةً عن الباحثين).
+
+- الموقع الرسمي (Official Website): https://abhath-office.com/
+- المقر (Location): بغداد – العراق (Baghdad, Iraq — Serving all Iraqi & Arab universities)
+- هاتف الاتصال المباشر وواتساب الأعمال (Phone & WhatsApp Business): +964 771 760 3358 (07717603358)
+- البريد المؤسسي الرسمي (Official Email): info@abhath-office.com
+- صفحة فيسبوك الرسمية (+21,800 متابع): https://www.facebook.com/abhath.ed
+- حساب إنستغرام الرسمي: https://www.instagram.com/abhath.ed
+
+## الوحدات والخدمات الاستشارية الأكاديمية (Core Academic Consulting Units)
+
+- توجيه النشر الدولي في مجلات Scopus (Q1–Q4) و Clarivate Web of Science وفحص رصانة المجلات وكشف المجلات المفترسة والمختطفة (Hijacked & Predatory Journals Audit).
+- التحليل الإحصائي المتقدم والنمذجة البنائية وتفسير النتائج الأكاديمية وفق APA 7 عبر برامج SPSS و SmartPLS 4 (PLS-SEM) و AMOS (CB-SEM) و R.
+- التدقيق اللغوي الأكاديمي الرصين (Native-level Academic Proofreading & Editing) والترجمة العلمية التخصصية.
+- مراجعة الأصالة العلمية وسلامة التوثيق وتطوير الصياغة الأكاديمية البشرية الرصينة.
+- صياغة وتنسيق ملف الرد العلمي على ملاحظات المحكّمين الدوليين (Point-by-Point Response to Reviewers).
+- تحويل رسائل الماجستير وأطاريح الدكتوراه إلى كتب علمية منشورة، وتصميم عروض المناقشة العلمية (Viva Presentation).
+
+## مختبر أدوات الباحث الأكاديمي المجاني (Free Interactive Researcher Tools)
+
+- [مختبر أدوات الباحث التفاعلي الكامل](https://abhath-office.com/tools/): بوابة الأدوات المنهجية والإحصائية المجانية لطلبة الدراسات العليا والتدريسيين.
+- [حاسبة حجم العينة العلمية — معادلة ستيفن ثامبسون وكوكران](https://abhath-office.com/tools/sample-size-calculator.html): حساب فوري لحجم العينة الممثلة مع فقرة توثيق جاهزة للفصل الثالث.
+- [فاحص رصانة المجلات في Scopus و Clarivate وكشف المجلات المفترسة](https://abhath-office.com/tools/scopus-journal-checker.html): قائمة التحقق المنهجية السبعية قبل إرسال البحث أو دفع APC.
+- [مستشار اختيار الاختبار الإحصائي المناسب](https://abhath-office.com/tools/statistical-test-advisor.html): تحديد الأداة الإحصائية المعلمية أو اللامعلمية وبرنامج التحليل (SPSS / SmartPLS 4 / AMOS).
+- [مخطط وفاحص جاهزية الترقية العلمية في الجامعات العراقية](https://abhath-office.com/tools/iraqi-promotion-points-calculator.html): تقييم استرشادي لمتطلبات الترقية إلى مدرس وأستاذ مساعد وأستاذ.
+
+## المدونة الأكاديمية المحكّمة والأدلة المرجعية المجانية (Refereed Blog & Free PDF Guides)
+
+- [أرشيف المدونة العلمية المحكّمة](https://abhath-office.com/articles/)
+- [البروتوكول التطبيقي لكشف المجلات المفترسة والمختطفة (Hijacked Journals) في 2027](https://abhath-office.com/articles/predatory-hijacked-journals-2027.html)
+- [متى تختار SmartPLS 4 (PLS-SEM) ومتى تختار AMOS (CB-SEM)؟ دليل الحسم المنهجي](https://abhath-office.com/articles/smartpls4-vs-amos-sem-guide.html)
+- [لماذا يُرفض 70% من الأبحاث رفضاً مكتبياً (Desk Rejection) في مجلات Q1 و Q2؟](https://abhath-office.com/articles/avoid-desk-rejection-q1-q2.html)
+- [هندسة المقدمة البحثية بتقنية القمع المقلوب وصياغة الفجوة البحثية](https://abhath-office.com/articles/inverted-funnel-research-gap.html)
+- [منهجية الرد الاحترافي على ملاحظات المحكّمين (Response to Reviewers)](https://abhath-office.com/articles/response-to-reviewers-protocol.html)
+- [الأخطاء الإحصائية السبعة الأكثر شيوعاً في الرسائل وأهمية حجم الأثر (Effect Size)](https://abhath-office.com/articles/seven-statistical-errors-effect-size.html)
+- [قائمة التحقق الشاملة لملف الترقية العلمية في الجامعات العراقية](https://abhath-office.com/articles/iraqi-academic-promotion-checklist.html)
+- [خارطة الطريق لتحويل رسالة الماجستير أو أطروحة الدكتوراه إلى كتاب علمي منشور](https://abhath-office.com/articles/thesis-to-academic-book-roadmap.html)
+- [دليل النشر الدولي وكشف المجلات المفترسة 2027 — PDF مجاني](https://abhath-office.com/guides/scopus-and-predatory-check-2027.pdf)
+- [خريطة اختيار الاختبار الإحصائي للباحثين 2027 — PDF مجاني](https://abhath-office.com/guides/statistical-test-selection-map-2027.pdf)
+- [البطاقة الرقمية الموحدة وقنوات التواصل المباشر](https://abhath-office.com/links.html)
