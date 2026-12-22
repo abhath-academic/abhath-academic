@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رادار فحص المجلات العلمية الحي بالـ ISSN وكاشف المجلات المختطفة | مكتب أبحاث</title>
+  <meta name="description" content="محرك فحص حي ومباشر لأكثر من 250,000 مجلة علمية عالمية وعراقية بالاسم أو رقم ISSN: اكشف الناشر الرسمي، الرابط الأصلي المعتمد لمنع الوقوع في المواقع المختطفة (Hijacked)، معامل H-Index، واستقرار النشر السنوي." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://abhath-office.com/tools/live-journal-radar.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_IQ" />
+  <meta property="og:site_name" content="مكتب أبحاث للخدمات الأكاديمية" />
+  <meta property="og:title" content="رادار فحص المجلات الحي بالـ ISSN وكاشف المواقع المختطفة | مكتب أبحاث" />
+  <meta property="og:description" content="افحص أي مجلة علمية عالمية أو عراقية برقم ISSN أو الاسم في ثانية واحدة وتأكد من رابطها الأصلي وناشرها المعتمد قبل إرسال بحثك." />
+  <meta property="og:url" content="https://abhath-office.com/tools/live-journal-radar.html" />
+  <meta property="og:image" content="https://abhath-office.com/assets/og-cover.png" />
+  <link rel="icon" href="../assets/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=17" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "رادار فحص المجلات العلمية الحي بالـ ISSN وكاشف المواقع المختطفة",
+    "url": "https://abhath-office.com/tools/live-journal-radar.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ar",
+    "isAccessibleForFree": true,
+    "provider": {
+      "@type": "EducationalOrganization",
+      "name": "مكتب أبحاث للخدمات الأكاديمية",
+      "url": "https://abhath-office.com/",
+      "telephone": "+9647717603358"
+    }
+  }
+  </script>
+  <style>
+    .radar-search-shell {
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .quick-try-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .try-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line-hairline);
+      border-radius: 999px;
+      padding: 0.22rem 0.75rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--brand-primary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .try-chip:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand-primary);
+    }
+    .journal-dossier-card {
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.2rem;
+      margin-top: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .dossier-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--line-hairline);
+    }
+    .issn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+    }
+    .kpi-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.35rem 0;
+    }
+    .kpi-tile {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+    .kpi-val {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--brand-primary);
+      line-height: 1.2;
+    }
+    .kpi-lbl {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      margin-top: 0.22rem;
+    }
+    .domain-verdict {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .domain-verdict.is-safe {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .domain-verdict.is-danger {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .domain-verdict.is-warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    .spark-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.65rem;
+      height: 86px;
+      padding: 0.75rem 1rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      margin: 0.75rem 0 1.25rem;
+    }
+    .spark-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .spark-bar {
+      width: 100%;
+      max-width: 44px;
+      background: var(--brand-primary);
+      border-radius: 4px 4px 0 0;
+      min-height: 4px;
+    }
+    .spark-yr {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+    .spark-cnt {
+      font-size: 0.7rem;
+      color: var(--ink-secondary);
+      font-weight: 700;
+    }
+    @media (max-width: 760px) {
+      .kpi-row-4 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .radar-search-shell,
+      .journal-dossier-card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../assets/logo.jpg" alt="شعار مكتب أبحاث للخدمات الأكاديمية" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title">مكتب أبحاث للخدمات الأكاديمية</div>
+          <div class="brand-subtitle">رادار فحص المجلات الحي بالـ ISSN</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="./index.html" class="btn btn-secondary btn-sm">جميع الأدوات</a>
+        <a href="https://wa.me/9647717603358" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">استشارة النشر</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section section-alt">
+    <div class="container" style="max-width:960px;">
+      <nav class="breadcrumb-nav">
+        <a href="../index.html" style="color:var(--brand-primary);font-weight:700;">الرئيسية</a>
+        <span>/</span>
+        <a href="./index.html" style="color:var(--brand-primary);font-weight:700;">مختبر أدوات الباحث</a>
+        <span>/</span>
+        <span>رادار فحص المجلات الحي بالـ ISSN</span>
+      </nav>
+
+      <div class="section-header" style="margin-bottom:1.75rem;">
+        <div class="section-kicker">ابتكار حصري • متصل بقواعد البيانات العالمية لحظياً</div>
+        <h1 class="section-title">رادار فحص المجلات العلمية الحي وكاشف الروابط المختطفة</h1>
+        <p class="section-desc">
+          ابحث برقم <strong>ISSN</strong> أو باسم أي مجلة عالمية أو عراقية من بين أكثر من 250,000 مجلة مفهرسة عالمياً، وتحقق فوراً من الناشر الأصلي، والرابط الرسمي الحقيقي للمجلة، واستقرار نشرها السنوي قبل إرسال مخطوطتك.
+        </p>
+      </div>
+
+      <div class="radar-search-shell">
+        <form id="radar-form" novalidate>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="radar-query" class="field-label">رقم ISSN أو اسم المجلة بالإنجليزية</label>
+              <input id="radar-query" type="text" dir="ltr" class="field-control" placeholder="مثال: 2405-8440 أو Iraqi Journal of Science أو Heliyon" required />
+            </div>
+            <div class="field-group">
+              <label for="radar-suspect-url" class="field-label">رابط موقع مشبوه لمطابقته مع الرسمي (اختياري)</label>
+              <input id="radar-suspect-url" type="url" dir="ltr" class="field-control" placeholder="ألصق رابط المجلة الذي وصلك للتحقق من عدم اختطافه..." />
+            </div>
+          </div>
+
+          <div class="action-row" style="justify-content:space-between;margin-top:0.5rem;">
+            <button type="submit" class="btn btn-primary" id="radar-submit-btn">
+              فحص المجلة في القواعد العالمية الآن
+            </button>
+            <span style="font-size:0.8rem;color:var(--ink-muted);">مصدر البيانات الحي: OpenAlex &amp; Crossref Global Registry</span>
+          </div>
+        </form>
+
+        <div class="quick-try-row">
+          <span>جرّب فحصاً فورياً بنقرة واحدة:</span>
+          <button type="button" class="try-chip" data-try="2405-8440" dir="ltr">Heliyon (2405-8440)</button>
+          <button type="button" class="try-chip" data-try="Iraqi Journal of Science" dir="ltr">Iraqi Journal of Science</button>
+          <button type="button" class="try-chip" data-try="2169-3536" dir="ltr">IEEE Access (2169-3536)</button>
+          <button type="button" class="try-chip" data-try="2071-1050" dir="ltr">Sustainability (2071-1050)</button>
+        </div>
+      </div>
+
+      <div id="radar-results-slot" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2011–2027 مكتب أبحاث للخدمات الأكاديمية والاستشارات البحثية — بغداد، العراق.</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="../index.html" style="color:var(--brand-primary);font-weight:700;">الرئيسية</a>
+        <a href="./doi-citation-formatter.html" style="color:var(--brand-primary);font-weight:700;">منسّق المراجع بالـ DOI</a>
+        <a href="./manuscript-acceptance-radar.html" style="color:var(--brand-primary);font-weight:700;">تشخيص قبول المخطوطة</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    const form = document.getElementById("radar-form");
+    const queryInput = document.getElementById("radar-query");
+    const suspectInput = document.getElementById("radar-suspect-url");
+    const slot = document.getElementById("radar-results-slot");
+    const submitBtn = document.getElementById("radar-submit-btn");
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function extractRootHost(urlStr) {
+      try {
+        const u = new URL(urlStr.startsWith("http") ? urlStr : "https://" + urlStr);
+        return u.hostname.replace(/^www\./i, "").toLowerCase();
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function normalizeIssn(q) {
+      const cleaned = q.trim().replace(/\s+/g, "").toUpperCase();
+      const m = cleaned.match(/^(\d{4})-?(\d{3}[\dX])$/);
+      return m ? `${m[1]}-${m[2]}` : null;
+    }
+
+    function evaluateDomainMatch(officialUrl, suspectUrl) {
+      if (!suspectUrl || !suspectUrl.trim()) return "";
+      const susHost = extractRootHost(suspectUrl.trim());
+      if (!susHost) return "";
+      if (!officialUrl) {
+        return `<div class="domain-verdict is-warn"><strong>تنبيه التحقق من النطاق:</strong> لم يُسجّل نطاق موقع رسمي في السجل المفتوح لهذه المجلة؛ يرجى مطابقة الرابط (<span dir="ltr">${esc(susHost)}</span>) يدوياً داخل صفحة Scopus Sources أو مراسلة مستشارينا.</div>`;
+      }
+      const offHost = extractRootHost(officialUrl);
+      if (susHost === offHost || susHost.endsWith("." + offHost) || offHost.endsWith("." + susHost)) {
+        return `<div class="domain-verdict is-safe"><strong>✓ تطابق آمن للنطاق الرسمي:</strong> الرابط الذي أدخلته (<span dir="ltr">${esc(susHost)}</span>) يتطابق مع النطاق الرسمي المسجل للناشر (<span dir="ltr">${esc(offHost)}</span>).</div>`;
+      }
+      return `<div class="domain-verdict is-danger"><strong>⚠️ تحذير خطير — اشتباه موقع مختطف (Hijacked Website)!</strong><br/>النطاق الذي أدخلته (<strong dir="ltr">${esc(susHost)}</strong>) <u>يختلف كلياً</u> عن النطاق الرسمي المسجل للمجلة (<strong dir="ltr">${esc(offHost)}</strong>). لا ترسل بحثك ولا تدفع أي رسوم قبل التحقق الاستشاري!</div>`;
+    }
+
+    function renderJournalCard(j, suspectUrl) {
+      const title = j.display_name || "مجلة علمية";
+      const issns = Array.isArray(j.issn) && j.issn.length ? j.issn : (j.issn_l ? [j.issn_l] : []);
+      const primaryIssn = j.issn_l || issns[0] || "غير محدد";
+      const publisher = j.host_organization_name || "ناشر أكاديمي";
+      const homepage = j.homepage_url || "";
+      const hIndex = j.summary_stats?.h_index ?? "—";
+      const citedness2yr = typeof j.summary_stats?.["2yr_mean_citedness"] === "number"
+        ? j.summary_stats["2yr_mean_citedness"].toFixed(2)
+        : "—";
+      const worksCount = typeof j.works_count === "number" ? j.works_count.toLocaleString("en-US") : "—";
+      const apcText = j.apc_usd ? `$${Number(j.apc_usd).toLocaleString("en-US")}` : (j.is_oa ? "مفتوحة الوصول (OA)" : "اشتراك / بدون APC غالباً");
+
+      // Last 5 years sparkline
+      const yearsRaw = Array.isArray(j.counts_by_year) ? j.counts_by_year.slice() : [];
+      const recentYears = yearsRaw
+        .filter((y) => y.year >= 2021 && y.year <= 2026)
+        .sort((a, b) => a.year - b.year)
+        .slice(-5);
+
+      let sparkHtml = "";
+      let spikeWarning = "";
+      if (recentYears.length >= 2) {
+        const maxW = Math.max(1, ...recentYears.map((y) => y.works_count || 0));
+        const cols = recentYears.map((y) => {
+          const pct = Math.max(8, Math.round(((y.works_count || 0) / maxW) * 54));
+          return `
+            <div class="spark-col">
+              <span class="spark-cnt" dir="ltr">${(y.works_count || 0).toLocaleString("en-US")}</span>
+              <div class="spark-bar" style="height:${pct}px;"></div>
+              <span class="spark-yr" dir="ltr">${y.year}</span>
+            </div>
+          `;
+        }).join("");
+        sparkHtml = `
+          <div style="font-size:0.83rem;font-weight:700;color:var(--ink-primary);margin-top:0.5rem;">
+            مؤشر استقرار غزارة النشر السنوي (عدد الأبحاث المنشورة سنوياً):
+          </div>
+          <div class="spark-bars">${cols}</div>
+        `;
+
+        // Detect abnormal 3.5x sudden spike between consecutive full years
+        for (let i = 1; i < recentYears.length; i++) {
+          const prev = recentYears[i - 1].works_count || 0;
+          const curr = recentYears[i].works_count || 0;
+          if (prev >= 40 && curr > prev * 3.5) {
+            spikeWarning = `<div class="domain-verdict is-warn"><strong>ملاحظة منهجية مهمة:</strong> رصد الرادار قفزة كبيرة في عدد الأبحاث المنشورة سنوياً في عام ${recentYears[i].year} مقارنةً بالعام السابق؛ ننصح بالتأكد الدقيق من استمرارية الفهرسة (Coverage: to Present) في Scopus قبل الإرسال.</div>`;
+            break;
+          }
+        }
+      }
+
+      const domainVerdictHtml = evaluateDomainMatch(homepage, suspectUrl);
+      const scimagoSearchUrl = "https://www.scimagojr.com/journalsearch.php?q=" + encodeURIComponent(primaryIssn !== "غير محدد" ? primaryIssn : title);
+      const scopusSourcesUrl = "https://www.scopus.com/sources.uri?zone=TopNavBar&origin=";
+      const waConsultMsg =
+        `السلام عليكم مكتب أبحاث للخدمات الأكاديمية،\n` +
+        `فحصتُ المجلة التالية عبر (رادار فحص المجلات الحي) في موقعكم وأرغب بتدقيق اعتمادها الحالي للترقية/النشر:\n` +
+        `• اسم المجلة: ${title}\n` +
+        `• رقم ISSN: ${issns.join(" / ") || primaryIssn}\n` +
+        `• الناشر المسجل: ${publisher}\n` +
+        (suspectUrl ? `• الرابط المراد التحقق منه: ${suspectUrl}\n` : "");
+
+      return `
+        <article class="journal-dossier-card">
+          ${domainVerdictHtml}
+          ${spikeWarning}
+
+          <div class="dossier-head">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.5rem;">
+                ${issns.map((id) => `<span class="issn-pill" dir="ltr">ISSN: ${esc(id)}</span>`).join("") || `<span class="issn-pill">سجل أكاديمي دولي</span>`}
+                <span class="blog-cat-badge">${j.is_oa ? "Open Access" : "Subscription / Hybrid"}</span>
+              </div>
+              <h2 style="font-family:var(--font-heading);font-size:1.35rem;font-weight:800;color:var(--ink-primary);direction:ltr;text-align:right;">
+                ${esc(title)}
+              </h2>
+              <div style="font-size:0.9rem;color:var(--ink-secondary);margin-top:0.2rem;">
+                الناشر المسجّل رسمياً: <strong dir="ltr">${esc(publisher)}</strong>
+              </div>
+            </div>
+
+            ${homepage ? `
+              <a href="${esc(homepage)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                الموقع الرسمي الأصلي للمجلة ↗
+              </a>
+            ` : ""}
+          </div>
+
+          <div class="kpi-row-4">
+            <div class="kpi-tile">
+              <div class="kpi-val" dir="ltr">${esc(hIndex)}</div>
+              <div class="kpi-lbl">معامل H-Index للمجلة</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val" dir="ltr">${esc(citedness2yr)}</div>
+              <div class="kpi-lbl">متوسط الاستشهاد (سنتان)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val" dir="ltr">${esc(worksCount)}</div>
+              <div class="kpi-lbl">إجمالي الأبحاث الموثقة</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val" style="font-size:1.05rem;" dir="ltr">${esc(apcText)}</div>
+              <div class="kpi-lbl">نظام النشر / APC المرجعي</div>
+            </div>
+          </div>
+
+          ${sparkHtml}
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;padding-top:1rem;border-top:1px solid var(--line-hairline);justify-content:space-between;align-items:center;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <a href="${scimagoSearchUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                فحص الربع (Q1–Q4) في SCImago ↗
+              </a>
+              <a href="${scopusSourcesUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                مطابقة Scopus Sources ↗
+              </a>
+            </div>
+            <a href="https://wa.me/9647717603358?text=${encodeURIComponent(waConsultMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              اطلب تدقيق الاعتماد وترشيح المجلة عبر مستشارينا ←
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    async function runRadarSearch(rawQuery) {
+      const q = (rawQuery || "").trim();
+      if (!q) return;
+      const suspectUrl = suspectInput?.value || "";
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري المسح في قواعد البيانات العالمية...";
+      slot.innerHTML = `<div class="journal-dossier-card" style="text-align:center;color:var(--ink-muted);">جاري الاتصال المباشر بالسجل العالمي للمجلات الأكاديمية...</div>`;
+
+      try {
+        const exactIssn = normalizeIssn(q);
+        const apiUrl = exactIssn
+          ? `https://api.openalex.org/sources?filter=issn:${encodeURIComponent(exactIssn)}&per-page=5`
+          : `https://api.openalex.org/sources?search=${encodeURIComponent(q)}&per-page=5`;
+
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("API HTTP " + res.status);
+        const data = await res.json();
+        const results = Array.isArray(data.results) ? data.results : [];
+
+        if (results.length === 0) {
+          slot.innerHTML = `
+            <div class="journal-dossier-card">
+              <div style="font-family:var(--font-heading);font-weight:800;font-size:1.1rem;color:#991b1b;margin-bottom:0.4rem;">
+                ⚠️ لم يُعثر على مجلة موثّقة مطابقة لـ (<span dir="ltr">${esc(q)}</span>)
+              </div>
+              <p style="font-size:0.92rem;color:var(--ink-secondary);margin-bottom:1rem;">
+                قد يكون رقم ISSN غير مسجّل دولياً أو أن اسم المجلة حديث أو غير مدرج في السجلات العالمية. أرسل اسم المجلة أو رابطها لمستشارينا لفحصها يدوياً في Scopus و Clarivate مجاناً.
+              </p>
+              <a href="https://wa.me/9647717603358?text=${encodeURIComponent("السلام عليكم مكتب أبحاث، أرجو التحقق من رصانة هذه المجلة: " + q)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                إرسال المجلة للفحص اليدوي عبر واتساب
+              </a>
+            </div>
+          `;
+        } else {
+          slot.innerHTML = results.map((item, idx) => renderJournalCard(item, idx === 0 ? suspectUrl : "")).join("");
+        }
+      } catch (_) {
+        slot.innerHTML = `
+          <div class="journal-dossier-card">
+            <p style="color:var(--ink-secondary);">تعذّر الاتصال اللحظي بالسجل الدولي؛ يرجى التحقق من اتصال الإنترنت أو المحاولة بعد لحظات.</p>
+          </div>
+        `;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "فحص المجلة في القواعد العالمية الآن";
+      }
+    }
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runRadarSearch(queryInput.value);
+    });
+
+    document.querySelectorAll("[data-try]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        queryInput.value = btn.getAttribute("data-try");
+        runRadarSearch(queryInput.value);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

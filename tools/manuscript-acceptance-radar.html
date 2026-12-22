@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المخطط الراداري لتشخيص فرصة قبول المخطوطة في مجلات Q1/Q2 | مكتب أبحاث</title>
+  <meta name="description" content="أداة تشخيصية بصرية خماسية المحاور لتقييم جاهزية بحثك للنشر في مجلات الربع الأول والثاني (Scopus Q1/Q2) وكشف نقاط الضعف التي تسبب الرفض المكتبي المباشر (Desk Rejection) قبل الإرسال." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://abhath-office.com/tools/manuscript-acceptance-radar.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_IQ" />
+  <meta property="og:site_name" content="مكتب أبحاث للخدمات الأكاديمية" />
+  <meta property="og:title" content="المخطط الراداري لتشخيص فرصة قبول المخطوطة في Q1/Q2 | مكتب أبحاث" />
+  <meta property="og:description" content="قيّم مخطوطتك عبر المحاور الخمسة التي يفحصها رؤساء تحرير مجلات Scopus Q1/Q2 واكتشف نقاط الضعف قبل ضغط زر الإرسال." />
+  <meta property="og:url" content="https://abhath-office.com/tools/manuscript-acceptance-radar.html" />
+  <meta property="og:image" content="https://abhath-office.com/assets/og-cover.png" />
+  <link rel="icon" href="../assets/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=17" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "المخطط الراداري لتشخيص فرصة قبول المخطوطة في مجلات Q1/Q2",
+    "url": "https://abhath-office.com/tools/manuscript-acceptance-radar.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ar",
+    "isAccessibleForFree": true,
+    "provider": {
+      "@type": "EducationalOrganization",
+      "name": "مكتب أبحاث للخدمات الأكاديمية",
+      "url": "https://abhath-office.com/"
+    }
+  }
+  </script>
+  <style>
+    .radar-workbench {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .criteria-panel {
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .criterion-row {
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--line-hairline);
+    }
+    .criterion-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .criterion-axis-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-coral);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .criterion-q {
+      font-family: var(--font-heading);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.55rem;
+      line-height: 1.5;
+    }
+    .level-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+    .lvl-btn {
+      padding: 0.42rem 0.5rem;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .lvl-btn.is-active {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
+    }
+    .chart-sticky-card {
+      position: sticky;
+      top: 96px;
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .radar-svg-wrap {
+      max-width: 360px;
+      margin: 0.5rem auto 1rem;
+    }
+    .score-big-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.55rem;
+      margin-bottom: 0.45rem;
+    }
+    .verdict-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+    .prescription-box {
+      text-align: right;
+      background: var(--bg-subtle);
+      border-right: 3.5px solid var(--accent-coral);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin: 1.15rem 0;
+      font-size: 0.87rem;
+      line-height: 1.7;
+    }
+    @media (max-width: 960px) {
+      .radar-workbench {
+        grid-template-columns: 1fr;
+      }
+      .chart-sticky-card {
+        position: static;
+      }
+    }
+    @media print {
+      .site-header, .site-footer, .breadcrumb-nav, .no-print {
+        display: none !important;
+      }
+      .radar-workbench {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../assets/logo.jpg" alt="شعار مكتب أبحاث للخدمات الأكاديمية" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title">مكتب أبحاث للخدمات الأكاديمية</div>
+          <div class="brand-subtitle">المخطط الراداري لتشخيص قبول المخطوطة</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="./index.html" class="btn btn-secondary btn-sm">جميع الأدوات</a>
+        <a href="https://wa.me/9647717603358" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">مراجعة مخطوطتي</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section section-alt">
+    <div class="container" style="max-width:1120px;">
+      <nav class="breadcrumb-nav">
+        <a href="../index.html" style="color:var(--brand-primary);font-weight:700;">الرئيسية</a>
+        <span>/</span>
+        <a href="./index.html" style="color:var(--brand-primary);font-weight:700;">مختبر أدوات الباحث</a>
+        <span>/</span>
+        <span>المخطط الراداري لتشخيص قبول المخطوطة</span>
+      </nav>
+
+      <div class="section-header" style="margin-bottom:1.85rem;">
+        <div class="section-kicker">تشخيص تحريري خماسي المحاور • معيار مجلات Q1 و Q2</div>
+        <h1 class="section-title">المخطط الراداري لتشخيص فرصة قبول بحثك قبل الإرسال</h1>
+        <p class="section-desc">
+          قيّم مخطوطتك الحالية عبر المعايير العشرة التي يفحصها رؤساء التحرير في الدقائق الأولى، وشاهد المخطط الخماسي الحي لنقاط القوة والمحاور التي قد تسبب الرفض المباشر (Desk Rejection).
+        </p>
+      </div>
+
+      <div class="radar-workbench">
+        <div class="criteria-panel" id="criteria-list-box"></div>
+
+        <aside class="chart-sticky-card" aria-live="polite">
+          <div style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;">مؤشر الجاهزية التحريرية الإجمالي</div>
+          <div class="score-big-pill"><span id="total-score-num" dir="ltr">50%</span></div>
+          <div class="verdict-title" id="verdict-heading"></div>
+
+          <div class="radar-svg-wrap" id="radar-svg-slot"></div>
+
+          <div class="prescription-box" id="prescription-slot"></div>
+
+          <div style="display:flex;flex-direction:column;gap:0.6rem;" class="no-print">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="btn-wa-radar-report">
+              إرسال التقرير الراداري لمستشار النشر لمعالجة الضعف
+            </a>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-print-radar">
+              طباعة أو حفظ التقرير كملف PDF
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2011–2027 مكتب أبحاث للخدمات الأكاديمية والاستشارات البحثية — بغداد، العراق.</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="../index.html" style="color:var(--brand-primary);font-weight:700;">الرئيسية</a>
+        <a href="./live-journal-radar.html" style="color:var(--brand-primary);font-weight:700;">رادار فحص المجلات الحي</a>
+        <a href="./doi-citation-formatter.html" style="color:var(--brand-primary);font-weight:700;">منسّق المراجع بالـ DOI</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    const AXES = [
+      {
+        id: "abstract",
+        shortLabel: "العنوان والملخص",
+        fix: "إعادة صياغة العنوان والملخص الهيكلي (Structured Abstract) لإبراز المشكلة والأداة وأهم نتيجة رقمية دالة.",
+        questions: [
+          "هل يتضمن الملخص هدفاً محدداً ومنهجية واضحة وأهم نتيجة رقمية دون عبارات إنشائية عامة؟",
+          "هل يعكس العنوان المتغيرات الأساسية والسياق بدقة وجاذبية علمية دون إطالة مفرطة؟"
+        ]
+      },
+      {
+        id: "gap",
+        shortLabel: "الفجوة والمراجع",
+        fix: "تعزيز المقدمة وفق منهجية القمع المقلوب (CARS) وإسنادها بمراجع حديثة مفهرسة من آخر 5 سنوات.",
+        questions: [
+          "هل صيغت الفجوة البحثية (Research Gap) بوضوح يبيّن ما لم تحسمه الدراسات السابقة؟",
+          "هل أكثر من 70% من مراجع البحث حديثة (آخر 5 سنوات) ومنشورة في مجلات دولية محكّمة؟"
+        ]
+      },
+      {
+        id: "stats",
+        shortLabel: "المنهجية والإحصاء",
+        fix: "استكمال فحوصات الصدق والثبات وتوثيق مقاييس حجم الأثر (Effect Size) وفترات الثقة وفق APA 7th.",
+        questions: [
+          "هل تم تبرير حجم العينة علمياً والتحقق من شروط الصدق والثبات واعتدالية التوزيع قبل الاختبار؟",
+          "هل أُرفقت مقاييس حجم الأثر (Effect Size) إلى جانب قيم (p-value) مع جداول وأشكال عالية الدقة؟"
+        ]
+      },
+      {
+        id: "lang",
+        shortLabel: "اللغة والأصالة",
+        fix: "إجراء تحرير لغوي أكاديمي تخصصي (Native Academic Editing) ومراجعة مواضع التشابه النصي.",
+        questions: [
+          "هل خضع البحث لتحرير لغوي أكاديمي تخصصي خالٍ من تراكيب الترجمة الحرفية والركاكة؟",
+          "هل نسبة التشابه النصي ضمن الحد الآمن للمجلة (<15%) مع سلامة إعادة الصياغة والتوثيق؟"
+        ]
+      },
+      {
+        id: "scope",
+        shortLabel: "مطابقة المجلة",
+        fix: "فحص رصانة المجلة برقم ISSN وضبط القالب والتوثيق ورسالة التغطية (Cover Letter) حرفياً وفق دليل المؤلفين.",
+        questions: [
+          "هل تم التحقق من استمرارية فهرسة المجلة في Scopus/WoS وتطابق بحثك مع نطاقها (Aims & Scope)؟",
+          "هل ضُبطت المراجع والجداول ورسالة التغطية (Cover Letter) وفق دليل المؤلفين الخاص بالمجلة؟"
+        ]
+      }
+    ];
+
+    // Default initial state: realistic mixed profile so the 5-axis polygon looks insightful immediately
+    const scores = {
+      "abstract-0": 100, "abstract-1": 50,
+      "gap-0": 50, "gap-1": 50,
+      "stats-0": 50, "stats-1": 0,
+      "lang-0": 50, "lang-1": 100,
+      "scope-0": 100, "scope-1": 50
+    };
+
+    const criteriaBox = document.getElementById("criteria-list-box");
+
+    function renderQuestions() {
+      const blocks = [];
+      AXES.forEach((ax) => {
+        ax.questions.forEach((qText, qi) => {
+          const key = `${ax.id}-${qi}`;
+          const val = scores[key];
+          blocks.push(`
+            <div class="criterion-row">
+              <span class="criterion-axis-tag">محور: ${ax.shortLabel}</span>
+              <div class="criterion-q">${qText}</div>
+              <div class="level-pills">
+                <button type="button" class="lvl-btn ${val === 0 ? "is-active" : ""}" data-key="${key}" data-val="0">غير مستوفى (0%)</button>
+                <button type="button" class="lvl-btn ${val === 50 ? "is-active" : ""}" data-key="${key}" data-val="50">جزئياً (50%)</button>
+                <button type="button" class="lvl-btn ${val === 100 ? "is-active" : ""}" data-key="${key}" data-val="100">مستوفى تماماً (100%)</button>
+              </div>
+            </div>
+          `);
+        });
+      });
+      criteriaBox.innerHTML = blocks.join("");
+
+      criteriaBox.querySelectorAll(".lvl-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.getAttribute("data-key");
+          scores[k] = parseInt(btn.getAttribute("data-val"), 10);
+          renderQuestions();
+          updateRadar();
+        });
+      });
+    }
+
+    function polarPoint(cx, cy, r, idx, total) {
+      const angle = (-Math.PI / 2) + (idx * 2 * Math.PI / total);
+      return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+    }
+
+    function updateRadar() {
+      const axisValues = AXES.map((ax) => {
+        const v0 = scores[`${ax.id}-0`] || 0;
+        const v1 = scores[`${ax.id}-1`] || 0;
+        return Math.round((v0 + v1) / 2);
+      });
+
+      const overall = Math.round(axisValues.reduce((a, b) => a + b, 0) / AXES.length);
+      document.getElementById("total-score-num").textContent = overall + "%";
+
+      const verdictEl = document.getElementById("verdict-heading");
+      if (overall >= 85) {
+        verdictEl.textContent = "جاهزية مرتفعة جداً للإرسال إلى مجلات Q1 / Q2";
+        verdictEl.style.color = "#065f46";
+      } else if (overall >= 60) {
+        verdictEl.textContent = "جاهزية واعدة — تحتاج معالجة انتقائية قبل الإرسال";
+        verdictEl.style.color = "#125bc9";
+      } else {
+        verdictEl.textContent = "⚠️ خطر رفض مباشر (Desk Rejection) — يلزم تطوير قبل الإرسال";
+        verdictEl.style.color = "#b91c1c";
+      }
+
+      // Build crisp 5-axis SVG Radar Chart
+      const cx = 190, cy = 165, maxR = 104, N = AXES.length;
+      const rings = [0.25, 0.5, 0.75, 1.0].map((lvl) => {
+        const pts = AXES.map((_, i) => polarPoint(cx, cy, maxR * lvl, i, N).join(",")).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="#dde5ef" stroke-width="1.2" />`;
+      }).join("");
+
+      const spokes = AXES.map((_, i) => {
+        const [x, y] = polarPoint(cx, cy, maxR, i, N);
+        return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dde5ef" stroke-width="1.2" />`;
+      }).join("");
+
+      const dataPoints = axisValues.map((val, i) => {
+        const r = maxR * Math.max(0.08, val / 100);
+        return polarPoint(cx, cy, r, i, N);
+      });
+      const polyStr = dataPoints.map((p) => p.join(",")).join(" ");
+      const dots = dataPoints.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.8" fill="#f25c38" stroke="#ffffff" stroke-width="1.8" />`).join("");
+
+      const labels = AXES.map((ax, i) => {
+        const [lx, ly] = polarPoint(cx, cy, maxR + 30, i, N);
+        return `
+          <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-family="'Cairo', sans-serif" font-weight="800" font-size="11.5" fill="#18202c">
+            ${ax.shortLabel} (${axisValues[i]}%)
+          </text>
+        `;
+      }).join("");
+
+      document.getElementById("radar-svg-slot").innerHTML = `
+        <svg viewBox="0 0 380 330" width="100%" height="auto" role="img" aria-label="المخطط الراداري الخماسي لجاهزية المخطوطة">
+          ${rings}
+          ${spokes}
+          <polygon points="${polyStr}" fill="rgba(18, 91, 201, 0.20)" stroke="#125bc9" stroke-width="2.6" stroke-linejoin="round" />
+          ${dots}
+          ${labels}
+        </svg>
+      `;
+
+      // Prescription for weakest axes
+      const weak = AXES.map((ax, i) => ({ ax, score: axisValues[i] }))
+        .filter((item) => item.score < 85)
+        .sort((a, b) => a.score - b.score)
+        .slice(0, 2);
+
+      const prescBox = document.getElementById("prescription-slot");
+      if (weak.length === 0) {
+        prescBox.innerHTML = `<strong>✓ تشخيص ممتاز:</strong> جميع المحاور الخمسة مستوفاة بدرجة عالية؛ نوصي فقط بمراجعة أخيرة لرسالة التغطية (Cover Letter) والفحص برقم ISSN قبل الإرسال.`;
+      } else {
+        prescBox.innerHTML =
+          `<strong>أهم أولويات المعالجة قبل إرسال البحث للمجلة:</strong><ul style="margin-top:0.4rem;padding-right:1.1rem;">` +
+          weak.map((w) => `<li><strong>${w.ax.shortLabel} (${w.score}%):</strong> ${w.ax.fix}</li>`).join("") +
+          `</ul>`;
+      }
+
+      const summaryLines = AXES.map((ax, i) => `• ${ax.shortLabel}: ${axisValues[i]}%`).join("\n");
+      const waMsg =
+        `السلام عليكم مكتب أبحاث للخدمات الأكاديمية،\n` +
+        `أجريتُ تشخيصاً لمخطوطتي عبر (المخطط الراداري لقبول المخطوطة) في موقعكم والنتيجة الإجمالية (${overall}%):\n` +
+        `${summaryLines}\n` +
+        `أرغب بمساندتكم الاستشارية لمعالجة المحاور الأضعف قبل إرسال البحث للمجلة.`;
+      document.getElementById("btn-wa-radar-report").href =
+        "https://wa.me/9647717603358?text=" + encodeURIComponent(waMsg);
+    }
+
+    document.getElementById("btn-print-radar")?.addEventListener("click", () => window.print());
+
+    renderQuestions();
+    updateRadar();
+  })();
+  </script>
+</body>
+</html>

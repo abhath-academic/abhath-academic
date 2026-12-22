@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منسّق المراجع الأكاديمية الفوري بالـ DOI (APA 7th • IEEE • Vancouver) | مكتب أبحاث</title>
+  <meta name="description" content="أداة أكاديمية حية لتوثيق وتنسيق المراجع العلمية في ثانية واحدة عبر رقم DOI أو عنوان البحث بأنظمة APA 7th و IEEE و Vancouver و Harvard و BibTeX مجاناً." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://abhath-office.com/tools/doi-citation-formatter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_IQ" />
+  <meta property="og:site_name" content="مكتب أبحاث للخدمات الأكاديمية" />
+  <meta property="og:title" content="منسّق المراجع الفوري بالـ DOI (APA 7th • IEEE • Vancouver) | مكتب أبحاث" />
+  <meta property="og:description" content="ألصق رابط أو رقم DOI لأي بحث عالمي واستلم التوثيق المرجعي الدقيق بأنظمة APA 7th و IEEE و Vancouver جاهزاً للنسخ في رسالتك أو بحثك." />
+  <meta property="og:url" content="https://abhath-office.com/tools/doi-citation-formatter.html" />
+  <meta property="og:image" content="https://abhath-office.com/assets/og-cover.png" />
+  <link rel="icon" href="../assets/logo.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=17" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "منسّق المراجع الأكاديمية الفوري بالـ DOI (APA 7th / IEEE / Vancouver)",
+    "url": "https://abhath-office.com/tools/doi-citation-formatter.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ar",
+    "isAccessibleForFree": true,
+    "provider": {
+      "@type": "EducationalOrganization",
+      "name": "مكتب أبحاث للخدمات الأكاديمية",
+      "url": "https://abhath-office.com/"
+    }
+  }
+  </script>
+  <style>
+    .cite-shell {
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .doi-input-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.55rem;
+    }
+    .cite-styles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+      margin-top: 1.5rem;
+    }
+    .cite-box {
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .cite-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .cite-style-tag {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--brand-primary);
+      background: var(--brand-soft);
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+    }
+    .cite-text-out {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--ink-primary);
+      direction: ltr;
+      text-align: left;
+      word-break: break-word;
+    }
+    .cite-text-out.is-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+    }
+    .try-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line-hairline);
+      border-radius: 999px;
+      padding: 0.22rem 0.75rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--brand-primary);
+      cursor: pointer;
+    }
+    .try-chip:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand-primary);
+    }
+    .saved-bib-card {
+      margin-top: 2rem;
+      background: #ffffff;
+      border: 1px solid var(--line-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+    }
+    @media (max-width: 680px) {
+      .doi-input-row {
+        flex-direction: column;
+      }
+      .cite-shell,
+      .saved-bib-card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../assets/logo.jpg" alt="شعار مكتب أبحاث للخدمات الأكاديمية" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title">مكتب أبحاث للخدمات الأكاديمية</div>
+          <div class="brand-subtitle">منسّق المراجع الأكاديمية الفوري بالـ DOI</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="./index.html" class="btn btn-secondary btn-sm">جميع الأدوات</a>
+        <a href="https://wa.me/9647717603358" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">تنسيق الرسائل</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section section-alt">
+    <div class="container" style="max-width:940px;">
+      <nav class="breadcrumb-nav">
+        <a href="../index.html" style="color:var(--brand-primary);font-weight:700;">الرئيسية</a>
+        <span>/</span>
+        <a href="./index.html" style="color:var(--brand-primary);font-weight:700;">مختبر أدوات الباحث</a>
+        <span>/</span>
+        <span>منسّق المراجع الفوري بالـ DOI</span>
+      </nav>
+
+      <div class="section-header" style="margin-bottom:1.75rem;">
+        <div class="section-kicker">وداعاً لأخطاء التوثيق المرجعي • متصل بسجل Crossref الدولي</div>
+        <h1 class="section-title">منسّق المراجع الأكاديمية الفوري بالـ DOI أو عنوان البحث</h1>
+        <p class="section-desc">
+          ألصق رقم أو رابط <strong>DOI</strong> (أو اكتب عنوان أي ورقة علمية منشورة عالمياً) ليستخرج النظام بياناتها الببليوغرافية الرسمية خلال ثانية ويصوغها لك بأنظمة <strong>APA 7th</strong> و <strong>IEEE</strong> و <strong>Vancouver</strong> و <strong>BibTeX</strong> بدقة تامة.
+        </p>
+      </div>
+
+      <div class="cite-shell">
+        <form id="doi-form" novalidate>
+          <label for="doi-input" class="field-label">رابط أو رقم DOI أو عنوان الورقة العلمية</label>
+          <div class="doi-input-row">
+            <input id="doi-input" type="text" dir="ltr" class="field-control" placeholder="مثال: 10.1016/j.heliyon.2023.e15000 أو https://doi.org/... أو عنوان البحث" required />
+            <button type="submit" class="btn btn-primary" id="doi-submit-btn" style="flex-shrink:0;">
+              توليد التوثيق المرجعي
+            </button>
+          </div>
+        </form>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin-top:0.95rem;font-size:0.82rem;color:var(--ink-muted);">
+          <span>جرّب مثالاً حياً:</span>
+          <button type="button" class="try-chip" data-doi="10.1016/j.heliyon.2023.e15000" dir="ltr">10.1016/j.heliyon.2023.e15000</button>
+          <button type="button" class="try-chip" data-doi="10.1038/nature14539" dir="ltr">10.1038/nature14539 (Deep Learning)</button>
+        </div>
+      </div>
+
+      <div id="cite-results-slot" aria-live="polite"></div>
+
+      <!-- Session Bibliography List -->
+      <div class="saved-bib-card" id="bib-list-card" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
+          <div>
+            <h2 class="service-title" style="margin-bottom:0.15rem;">قائمة مراجعي المجمّعة في هذه الجلسة (<span id="bib-count">0</span>)</h2>
+            <p style="font-size:0.84rem;color:var(--ink-muted);">مرتبة أبجدياً بنظام APA 7th وجاهزة للنسخ دفعةً واحدة إلى ملف Word</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-copy-all-bib">نسخ القائمة كاملة</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-bib">مسح القائمة</button>
+          </div>
+        </div>
+        <div class="cite-text-out" id="bib-list-output" style="white-space:pre-line;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2011–2027 مكتب أبحاث للخدمات الأكاديمية والاستشارات البحثية — بغداد، العراق.</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="../index.html" style="color:var(--brand-primary);font-weight:700;">الرئيسية</a>
+        <a href="./live-journal-radar.html" style="color:var(--brand-primary);font-weight:700;">رادار فحص المجلات الحي</a>
+        <a href="./manuscript-acceptance-radar.html" style="color:var(--brand-primary);font-weight:700;">تشخيص قبول المخطوطة</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="portal-toast" id="cite-toast" hidden></div>
+
+  <script>
+  (function () {
+    "use strict";
+    const form = document.getElementById("doi-form");
+    const input = document.getElementById("doi-input");
+    const submitBtn = document.getElementById("doi-submit-btn");
+    const slot = document.getElementById("cite-results-slot");
+    const toast = document.getElementById("cite-toast");
+    const bibCard = document.getElementById("bib-list-card");
+    const bibOut = document.getElementById("bib-list-output");
+    const bibCount = document.getElementById("bib-count");
+
+    let savedApaList = [];
+    let toastTimer = null;
+
+    function notify(msg) {
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function extractDoi(raw) {
+      const s = raw.trim();
+      const m = s.match(/(10\.\d{4,9}\/[-._;()/:A-Z0-9]+)/i);
+      return m ? m[1].replace(/[.,;]+$/, "") : null;
+    }
+
+    function initials(given, withDots) {
+      if (!given) return "";
+      return given
+        .trim()
+        .split(/[\s-]+/)
+        .filter(Boolean)
+        .map((p) => p.charAt(0).toUpperCase() + (withDots ? "." : ""))
+        .join(withDots ? " " : "");
+    }
+
+    function formatCitations(w) {
+      const authors = Array.isArray(w.author) ? w.author : [];
+      const title = (Array.isArray(w.title) ? w.title[0] : w.title || "Untitled article").replace(/\s+/g, " ").trim();
+      const journal = (Array.isArray(w["container-title"]) ? w["container-title"][0] : w["container-title"] || w.publisher || "").trim();
+      const year =
+        w.issued?.["date-parts"]?.[0]?.[0] ||
+        w.published?.["date-parts"]?.[0]?.[0] ||
+        w.created?.["date-parts"]?.[0]?.[0] ||
+        "n.d.";
+      const vol = w.volume || "";
+      const iss = w.issue || "";
+      const pages = w.page || w["article-number"] || "";
+      const doi = w.DOI || "";
+      const doiUrl = doi ? `https://doi.org/${doi}` : "";
+
+      // 1) APA 7th
+      let apaAuthors = "Anonymous";
+      if (authors.length > 0) {
+        const mapped = authors.map((a) => {
+          if (a.family) {
+            const init = initials(a.given, true);
+            return init ? `${a.family}, ${init}` : a.family;
+          }
+          return a.name || "Author";
+        });
+        if (mapped.length === 1) apaAuthors = mapped[0];
+        else if (mapped.length <= 20) apaAuthors = mapped.slice(0, -1).join(", ") + ", & " + mapped[mapped.length - 1];
+        else apaAuthors = mapped.slice(0, 19).join(", ") + ", ... " + mapped[mapped.length - 1];
+      }
+      let apa = `${apaAuthors} (${year}). ${title}.`;
+      if (journal) {
+        apa += ` ${journal}`;
+        if (vol) apa += `, ${vol}`;
+        if (iss) apa += `(${iss})`;
+        if (pages) apa += `, ${pages}`;
+        apa += ".";
+      }
+      if (doiUrl) apa += ` ${doiUrl}`;
+
+      // 2) IEEE
+      let ieeeAuthors = "Author";
+      if (authors.length > 0) {
+        const mapped = authors.map((a) => {
+          if (a.family) {
+            const init = initials(a.given, true);
+            return init ? `${init} ${a.family}` : a.family;
+          }
+          return a.name || "Author";
+        });
+        if (mapped.length === 1) ieeeAuthors = mapped[0];
+        else if (mapped.length === 2) ieeeAuthors = `${mapped[0]} and ${mapped[1]}`;
+        else if (mapped.length <= 6) ieeeAuthors = mapped.slice(0, -1).join(", ") + ", and " + mapped[mapped.length - 1];
+        else ieeeAuthors = `${mapped[0]} et al.`;
+      }
+      let ieee = `${ieeeAuthors}, "${title},"`;
+      if (journal) ieee += ` ${journal},`;
+      if (vol) ieee += ` vol. ${vol},`;
+      if (iss) ieee += ` no. ${iss},`;
+      if (pages) ieee += ` pp. ${pages},`;
+      ieee += ` ${year}`;
+      if (doi) ieee += `, doi: ${doi}.`;
+      else ieee += ".";
+
+      // 3) Vancouver / NLM (Medical)
+      let vanAuthors = "Anonymous";
+      if (authors.length > 0) {
+        const mapped = authors.map((a) => {
+          if (a.family) {
+            const init = initials(a.given, false);
+            return init ? `${a.family} ${init}` : a.family;
+          }
+          return a.name || "Author";
+        });
+        vanAuthors = mapped.length > 6 ? mapped.slice(0, 6).join(", ") + ", et al" : mapped.join(", ");
+      }
+      let vancouver = `${vanAuthors}. ${title}.`;
+      if (journal) vancouver += ` ${journal}.`;
+      vancouver += ` ${year}`;
+      if (vol) vancouver += `;${vol}`;
+      if (iss) vancouver += `(${iss})`;
+      if (pages) vancouver += `:${pages}`;
+      vancouver += ".";
+      if (doi) vancouver += ` doi:${doi}`;
+
+      // 4) BibTeX
+      const firstFam = (authors[0]?.family || "ref").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+      const bibKey = `${firstFam}${year}`;
+      const bibAuthors = authors.map((a) => (a.family && a.given ? `${a.family}, ${a.given}` : a.family || a.name || "Author")).join(" and ");
+      const bibtex =
+        `@article{${bibKey},\n` +
+        `  author  = {${bibAuthors}},\n` +
+        `  title   = {${title}},\n` +
+        (journal ? `  journal = {${journal}},\n` : "") +
+        `  year    = {${year}},\n` +
+        (vol ? `  volume  = {${vol}},\n` : "") +
+        (iss ? `  number  = {${iss}},\n` : "") +
+        (pages ? `  pages   = {${pages}},\n` : "") +
+        (doi ? `  doi     = {${doi}}\n` : "") +
+        `}`;
+
+      // In-text parenthetical citation (APA)
+      let inText = `(${authors[0]?.family || "Author"}, ${year})`;
+      if (authors.length === 2) inText = `(${authors[0]?.family} & ${authors[1]?.family}, ${year})`;
+      else if (authors.length >= 3) inText = `(${authors[0]?.family} et al., ${year})`;
+
+      return { title, journal, year, doi, apa, ieee, vancouver, bibtex, inText };
+    }
+
+    function updateBibUI() {
+      if (savedApaList.length === 0) {
+        bibCard.hidden = true;
+        return;
+      }
+      bibCard.hidden = false;
+      const sorted = Array.from(new Set(savedApaList)).sort((a, b) => a.localeCompare(b));
+      bibCount.textContent = String(sorted.length);
+      bibOut.textContent = sorted.join("\n\n");
+    }
+
+    async function fetchAndFormat(rawInput) {
+      const q = (rawInput || "").trim();
+      if (!q) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري استخراج التوثيق...";
+      slot.innerHTML = `<div class="cite-box" style="margin-top:1.5rem;text-align:center;color:var(--ink-muted);">جاري استرجاع البيانات الببليوغرافية الرسمية من Crossref...</div>`;
+
+      try {
+        const doi = extractDoi(q);
+        let work = null;
+        if (doi) {
+          const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+          if (!r.ok) throw new Error("Not found");
+          const d = await r.json();
+          work = d.message;
+        } else {
+          const r = await fetch(`https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(q)}&rows=1`);
+          if (!r.ok) throw new Error("Search failed");
+          const d = await r.json();
+          work = d.message?.items?.[0] || null;
+        }
+
+        if (!work) {
+          slot.innerHTML = `<div class="cite-box" style="margin-top:1.5rem;color:#991b1b;font-weight:700;">لم يتم العثور على مرجع مطابق؛ تأكد من صحة رقم DOI أو اكتب العنوان الإنجليزي للبحث بشكل أدق.</div>`;
+          return;
+        }
+
+        const c = formatCitations(work);
+
+        slot.innerHTML = `
+          <div class="cite-styles-grid">
+            <div class="cite-box">
+              <div class="cite-box-head">
+                <div>
+                  <span class="cite-style-tag">APA 7th Edition</span>
+                  <span style="font-size:0.8rem;color:var(--ink-muted);margin-right:0.5rem;">العلوم الإدارية، التربوية، النفسية، والاجتماعية • التوثيق بالمتن: <strong dir="ltr">${esc(c.inText)}</strong></span>
+                </div>
+                <div class="action-row">
+                  <button type="button" class="btn btn-primary btn-sm" data-copy-val="${esc(c.apa)}">نسخ APA 7th</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-add-to-bib">+ إضافة لقائمة مراجعي</button>
+                </div>
+              </div>
+              <div class="cite-text-out">${esc(c.apa)}</div>
+            </div>
+
+            <div class="cite-box">
+              <div class="cite-box-head">
+                <div>
+                  <span class="cite-style-tag">IEEE Standard</span>
+                  <span style="font-size:0.8rem;color:var(--ink-muted);margin-right:0.5rem;">كليات الهندسة، علوم الحاسوب، والذكاء الاصطناعي</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-val="${esc(c.ieee)}">نسخ IEEE</button>
+              </div>
+              <div class="cite-text-out">[1] ${esc(c.ieee)}</div>
+            </div>
+
+            <div class="cite-box">
+              <div class="cite-box-head">
+                <div>
+                  <span class="cite-style-tag">Vancouver / NLM</span>
+                  <span style="font-size:0.8rem;color:var(--ink-muted);margin-right:0.5rem;">كليات الطب، طب الأسنان، الصيدلة، والتمريض</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-val="${esc(c.vancouver)}">نسخ Vancouver</button>
+              </div>
+              <div class="cite-text-out">1. ${esc(c.vancouver)}</div>
+            </div>
+
+            <div class="cite-box">
+              <div class="cite-box-head">
+                <div>
+                  <span class="cite-style-tag">BibTeX (LaTeX)</span>
+                  <span style="font-size:0.8rem;color:var(--ink-muted);margin-right:0.5rem;">لقوالب مجلات Elsevier و Springer و Overleaf</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-val="${esc(c.bibtex)}">نسخ BibTeX</button>
+              </div>
+              <div class="cite-text-out is-mono">${esc(c.bibtex)}</div>
+            </div>
+          </div>
+        `;
+
+        slot.querySelectorAll("[data-copy-val]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navigator.clipboard.writeText(btn.getAttribute("data-copy-val")).then(() => {
+              notify("تم نسخ التوثيق المرجعي بدقة ✓");
+            });
+          });
+        });
+
+        document.getElementById("btn-add-to-bib")?.addEventListener("click", () => {
+          savedApaList.push(c.apa);
+          updateBibUI();
+          notify("أُضيف المرجع إلى قائمتك المجمّعة أسفل الصفحة ✓");
+        });
+      } catch (_) {
+        slot.innerHTML = `<div class="cite-box" style="margin-top:1.5rem;color:#991b1b;">تعذّر استخراج بيانات DOI؛ يرجى التحقق من صحة الرقم والمحاولة مجدداً.</div>`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "توليد التوثيق المرجعي";
+      }
+    }
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      fetchAndFormat(input.value);
+    });
+
+    document.querySelectorAll("[data-doi]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        input.value = btn.getAttribute("data-doi");
+        fetchAndFormat(input.value);
+      });
+    });
+
+    document.getElementById("btn-copy-all-bib")?.addEventListener("click", () => {
+      navigator.clipboard.writeText(bibOut.textContent).then(() => {
+        notify("تم نسخ قائمة المراجع الكاملة مرتبةً أبجدياً ✓");
+      });
+    });
+
+    document.getElementById("btn-clear-bib")?.addEventListener("click", () => {
+      savedApaList = [];
+      updateBibUI();
+    });
+  })();
+  </script>
+</body>
+</html>

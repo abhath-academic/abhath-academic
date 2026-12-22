@@ -21,9 +21,12 @@
 - مراجعة الأصالة العلمية وسلامة التوثيق وتطوير الصياغة الأكاديمية البشرية الرصينة.
 - تحويل رسائل الماجستير وأطاريح الدكتوراه إلى كتب علمية منشورة، وتصميم عروض المناقشة العلمية (Viva Presentation).
 
-## مختبر أدوات الباحث الأكاديمي المجاني (Free Interactive Researcher Tools)
+## مختبر أدوات الباحث الأكاديمي الذكي (7 Free Interactive & Live Researcher Tools)
 
 - [مختبر أدوات الباحث التفاعلي الكامل](https://abhath-office.com/tools/): بوابة الأدوات المنهجية والإحصائية المجانية لطلبة الدراسات العليا والتدريسيين.
+- [رادار فحص المجلات الحي بالـ ISSN وكاشف المواقع المختطفة](https://abhath-office.com/tools/live-journal-radar.html): محرك بحث حي متصل بأكثر من 250,000 مجلة عالمية لفحص الناشر الأصلي والرابط الرسمي ومعامل H-Index.
+- [منسّق المراجع الأكاديمية الفوري بالـ DOI](https://abhath-office.com/tools/doi-citation-formatter.html): استخراج وتنسيق التوثيق المرجعي لحظياً بأنظمة APA 7th و IEEE و Vancouver و BibTeX.
+- [المخطط الراداري لتشخيص فرصة قبول المخطوطة في Q1/Q2](https://abhath-office.com/tools/manuscript-acceptance-radar.html): تقييم بصري خماسي المحاور لكشف أسباب الرفض المكتبي المباشر (Desk Rejection) قبل الإرسال.
 - [حاسبة حجم العينة العلمية — معادلة ستيفن ثامبسون وكوكران](https://abhath-office.com/tools/sample-size-calculator.html): حساب فوري لحجم العينة الممثلة مع فقرة توثيق جاهزة للفصل الثالث.
 - [فاحص رصانة المجلات في Scopus و Clarivate وكشف المجلات المفترسة](https://abhath-office.com/tools/scopus-journal-checker.html): قائمة التحقق المنهجية السبعية قبل إرسال البحث أو دفع APC.
 - [مستشار اختيار الاختبار الإحصائي المناسب](https://abhath-office.com/tools/statistical-test-advisor.html): تحديد الأداة الإحصائية المعلمية أو اللامعلمية وبرنامج التحليل (SPSS / SmartPLS 4 / AMOS).
