@@ -356,7 +356,7 @@ window.ABHATH_PORTAL_DATA = {
       badge: "رسمي • مجاني",
       name: "Scopus Sources — فحص المجلات في سكوباس",
       domain: "scopus.com/sources.uri",
-      url: "https://www.scopus.com/sources.uri",
+      url: "https://www.scopus.com/sources.uri?zone=TopNavBar&origin=",
       desc: "البوابة الرسمية المجانية من Elsevier للتحقق من استمرار فهرسة أي مجلة برقم ISSN ومعرفة معامل CiteScore والرابط الأصلي للمجلة."
     },
     {
@@ -364,10 +364,10 @@ window.ABHATH_PORTAL_DATA = {
       category: "indexing",
       categoryLabel: "فحص المجلات والفهرسة",
       badge: "Web of Science",
-      name: "Clarivate Master Journal List (WoS)",
-      domain: "mjl.clarivate.com",
-      url: "https://mjl.clarivate.com/",
-      desc: "المرصد الرسمي للتحقق من المجلات المفهرسة في مستوعبات كلاريفيت (SCIE, SSCI, AHCI, ESCI) المعتمدة في الترقيات العلمية."
+      name: "Clarivate — Web of Science",
+      domain: "clarivate.com",
+      url: "https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/",
+      desc: "البوابة الرسمية لمستوعبات كلاريفيت (Web of Science) المعتمدة عالمياً وفي الترقيات العلمية لفحص الاقتباسات والمجلات الرصينة."
     },
     {
       id: "lnk-scimago-sjr",
@@ -380,6 +380,26 @@ window.ABHATH_PORTAL_DATA = {
       desc: "استعراض ترتيب المجلات العلمية وتصنيف الأرباع (Q1 إلى Q4) ومعامل H-Index ومقارنة المجلات حسب التخصص الدقيق والدولة."
     },
     {
+      id: "lnk-iasj",
+      category: "iraq",
+      categoryLabel: "المنصات العراقية الرسمية",
+      badge: "العراق • رسمي",
+      name: "المجلات الأكاديمية العلمية العراقية (IASJ)",
+      domain: "iasj.mohesr.gov.iq",
+      url: "https://iasj.mohesr.gov.iq/journals/",
+      desc: "المنصة الوطنية الرسمية المحدثة للمجلات العلمية المحكّمة الصادرة عن الجامعات والمؤسسات الأكاديمية العراقية."
+    },
+    {
+      id: "lnk-rdd-iraq",
+      category: "iraq",
+      categoryLabel: "المنصات العراقية الرسمية",
+      badge: "وزارة التعليم",
+      name: "بوابة المجلات العلمية — دائرة البحث والتطوير",
+      domain: "jor.rdd.edu.iq",
+      url: "https://jor.rdd.edu.iq/",
+      desc: "البوابة الرسمية لدائرة البحث والتطوير في وزارة التعليم العالي والبحث العلمي العراقية الخاصة بالمجلات العلمية المعتمدة."
+    },
+    {
       id: "lnk-doaj",
       category: "indexing",
       categoryLabel: "فحص المجلات والفهرسة",
@@ -390,16 +410,6 @@ window.ABHATH_PORTAL_DATA = {
       desc: "قاعدة البيانات الدولية المعتمدة للمجلات المفتوحة المحكّمة التي تطبق معايير صارمة للشفافية والنزاهة العلمية."
     },
     {
-      id: "lnk-iasj",
-      category: "iraq",
-      categoryLabel: "المنصات العراقية الرسمية",
-      badge: "العراق • رسمي",
-      name: "المجلات الأكاديمية العلمية العراقية (IASJ)",
-      domain: "iasj.net",
-      url: "https://www.iasj.net/",
-      desc: "المنصة الوطنية الرسمية الموحدة للمجلات العلمية المحكّمة الصادرة عن الجامعات والمؤسسات الأكاديمية العراقية مع تحميل النص الكامل."
-    },
-    {
       id: "lnk-mohesr",
       category: "iraq",
       categoryLabel: "المنصات العراقية الرسمية",
@@ -408,16 +418,6 @@ window.ABHATH_PORTAL_DATA = {
       domain: "mohesr.gov.iq",
       url: "https://mohesr.gov.iq/",
       desc: "البوابة الرسمية للوزارة لمتابعة التعليمات الأكاديمية وضوابط الدراسات العليا والترقيات العلمية والتقويم الجامعي."
-    },
-    {
-      id: "lnk-rdd-iraq",
-      category: "iraq",
-      categoryLabel: "المنصات العراقية الرسمية",
-      badge: "دراسات عليا",
-      name: "دائرة البحث والتطوير — وزارة التعليم العالي",
-      domain: "rdd.edu.iq",
-      url: "https://rdd.edu.iq/",
-      desc: "الموقع المختص بتعاميم وضوابط القبول والدراسة في برامج الماجستير والدكتوراه ومعايير النشر العلمي الرصين في الجامعات العراقية."
     },
     {
       id: "lnk-google-scholar",
