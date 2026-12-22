@@ -943,7 +943,7 @@
   renderLinksDirectory();
 
   // --------------------------------------------------------------------------
-  // 7. Non-Mandatory Visitor Registration & Researcher Membership System
+  // 7. Effortless 1-Step Registration (Google / Facebook / Single-Field Email)
   // --------------------------------------------------------------------------
   const membershipModal = document.getElementById("membership-modal");
   const closeMembershipBtn = document.getElementById("close-membership-modal");
@@ -952,72 +952,191 @@
   const profileView = document.getElementById("auth-profile-view");
   const modalTitleEl = document.getElementById("membership-modal-title");
   const modalSubtitleEl = document.getElementById("membership-modal-subtitle");
-
-  const authTabs = document.querySelectorAll(".auth-method-tab");
-  const phoneWrap = document.getElementById("auth-field-phone-wrap");
-  const emailWrap = document.getElementById("auth-field-email-wrap");
-  const emailLabel = document.getElementById("auth-email-label");
-  const emailInput = document.getElementById("auth-email-input");
-  const phoneInput = document.getElementById("auth-phone-input");
-  const countryCodeSelect = document.getElementById("auth-country-code");
-  const nameInput = document.getElementById("auth-fullname");
-  const rankSelect = document.getElementById("auth-rank");
-  const specialtyInput = document.getElementById("auth-specialty");
   const authErrorBox = document.getElementById("auth-error-box");
-  const authForm = document.getElementById("researcher-auth-form");
+
   const googleQuickBtn = document.getElementById("btn-google-quick-auth");
+  const facebookQuickBtn = document.getElementById("btn-facebook-quick-auth");
+  const socialQuickDrawer = document.getElementById("social-quick-drawer");
+  const socialQuickLabel = document.getElementById("social-quick-label");
+  const socialQuickInput = document.getElementById("social-quick-input");
+  const instantEmailForm = document.getElementById("instant-email-auth-form");
+  const instantEmailInput = document.getElementById("instant-email-input");
 
-  let activeAuthMethod = "phone";
+  let activeSocialProvider = "google"; // 'google' | 'facebook'
 
-  function setAuthMethod(method) {
-    activeAuthMethod = method;
-    if (authErrorBox) authErrorBox.hidden = true;
-
-    authTabs.forEach((t) => {
-      const isAct = t.getAttribute("data-auth-method") === method;
-      t.classList.toggle("active", isAct);
-      t.setAttribute("aria-selected", String(isAct));
-    });
-
-    if (method === "phone") {
-      if (phoneWrap) phoneWrap.hidden = false;
-      if (emailWrap) emailWrap.hidden = true;
-      phoneInput?.focus();
-    } else if (method === "email") {
-      if (phoneWrap) phoneWrap.hidden = true;
-      if (emailWrap) emailWrap.hidden = false;
-      if (emailLabel) emailLabel.textContent = "البريد الإلكتروني الأكاديمي أو الشخصي";
-      if (emailInput) emailInput.placeholder = "name@university.edu.iq";
-      emailInput?.focus();
-    } else if (method === "google") {
-      if (phoneWrap) phoneWrap.hidden = true;
-      if (emailWrap) emailWrap.hidden = false;
-      if (emailLabel) emailLabel.textContent = "اختر أو أدخل بريد حسابك في Google (Gmail) للتفعيل الفوري";
-      if (emailInput) emailInput.placeholder = "your.account@gmail.com";
-      emailInput?.focus();
+  function deriveDisplayName(contactOrName) {
+    const clean = (contactOrName || "").trim();
+    if (!clean) return "باحث أكاديمي";
+    if (clean.includes("@")) {
+      const localPart = clean.split("@")[0].replace(/[._-]+/g, " ").trim();
+      return localPart || "باحث أكاديمي";
     }
+    return clean;
   }
 
-  authTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      setAuthMethod(tab.getAttribute("data-auth-method") || "phone");
-    });
-  });
+  function showAuthError(msg) {
+    if (!authErrorBox) return;
+    authErrorBox.textContent = msg;
+    authErrorBox.hidden = false;
+  }
 
-  googleQuickBtn?.addEventListener("click", () => {
-    setAuthMethod("google");
-    if (nameInput && !nameInput.value.trim()) {
-      nameInput.focus();
+  function hideAuthError() {
+    if (authErrorBox) authErrorBox.hidden = true;
+  }
+
+  function completeInstantRegistration({ methodLabel, contactValue, explicitName }) {
+    hideAuthError();
+    const displayName = (explicitName || "").trim() || deriveDisplayName(contactValue);
+    const randNum = Math.floor(1000 + Math.random() * 9000);
+    const memberObj = {
+      memberId: `ABH-2027-${randNum}`,
+      name: displayName,
+      rank: "عضو نادي الباحثين",
+      specialty: "",
+      method: methodLabel,
+      contactDisplay: contactValue,
+      discountCode: "ABHATH15",
+      joinedAt: new Date().toISOString().slice(0, 10),
+    };
+
+    saveMember(memberObj);
+    if (socialQuickDrawer) socialQuickDrawer.hidden = true;
+    if (socialQuickInput) socialQuickInput.value = "";
+    if (instantEmailInput) instantEmailInput.value = "";
+    syncMemberUI();
+    showToast(`تم تسجيل عضويتك بنجاح عبر ${methodLabel}! كود الخصم ABHATH15 (15%) مفعّل ✓`);
+
+    // Non-blocking background lead dispatch to office official email
+    try {
+      fetch(LEAD_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: `عضو جديد في نادي الباحثين (${memberObj.memberId}) عبر ${methodLabel}`,
+          رقم_العضوية: memberObj.memberId,
+          الاسم_المعروض: displayName,
+          طريقة_التسجيل: methodLabel,
+          الحساب_أو_البريد: contactValue,
+          كود_الخصم: "ABHATH15 (15%)",
+        }),
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  function openSocialQuickStep(provider) {
+    activeSocialProvider = provider;
+    hideAuthError();
+
+    // Optional native OAuth hook if client IDs are configured on window.ABHATH_OAUTH_CONFIG
+    const oauthCfg = window.ABHATH_OAUTH_CONFIG || {};
+    if (provider === "google" && oauthCfg.googleClientId && window.google?.accounts?.id) {
+      window.google.accounts.id.prompt();
+      return;
+    }
+    if (provider === "facebook" && oauthCfg.facebookAppId && window.FB) {
+      window.FB.login(
+        (resp) => {
+          if (resp && resp.authResponse) {
+            window.FB.api("/me", { fields: "name,email" }, (profile) => {
+              completeInstantRegistration({
+                methodLabel: "حساب فيسبوك",
+                contactValue: profile?.email || profile?.name || "Facebook Verified",
+                explicitName: profile?.name || "",
+              });
+            });
+          }
+        },
+        { scope: "public_profile,email" }
+      );
+      return;
+    }
+
+    if (!socialQuickDrawer || !socialQuickInput || !socialQuickLabel) return;
+    socialQuickDrawer.hidden = false;
+
+    if (provider === "google") {
+      socialQuickLabel.textContent = "اختر أو أدخل بريدك في Google (Gmail) للتفعيل بضغطة واحدة:";
+      socialQuickInput.type = "email";
+      socialQuickInput.setAttribute("dir", "ltr");
+      socialQuickInput.setAttribute("inputmode", "email");
+      socialQuickInput.setAttribute("autocomplete", "username email");
+      socialQuickInput.placeholder = "your.name@gmail.com";
     } else {
-      emailInput?.focus();
+      socialQuickLabel.textContent = "أدخل اسمك في فيسبوك أو البريد المرتبط بحسابك للتفعيل الفوري:";
+      socialQuickInput.type = "text";
+      socialQuickInput.setAttribute("dir", "auto");
+      socialQuickInput.setAttribute("inputmode", "text");
+      socialQuickInput.setAttribute("autocomplete", "name");
+      socialQuickInput.placeholder = "مثال: د. علي الكناني أو البريد الإلكتروني";
+    }
+    setTimeout(() => socialQuickInput.focus(), 40);
+  }
+
+  googleQuickBtn?.addEventListener("click", () => openSocialQuickStep("google"));
+  facebookQuickBtn?.addEventListener("click", () => openSocialQuickStep("facebook"));
+
+  socialQuickDrawer?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = (socialQuickInput?.value || "").trim();
+    if (activeSocialProvider === "google") {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(val)) {
+        showAuthError("يرجى اختيار أو إدخال عنوان بريد Google صحيح (مثل name@gmail.com).");
+        socialQuickInput?.focus();
+        return;
+      }
+      completeInstantRegistration({
+        methodLabel: "حساب Google",
+        contactValue: val,
+      });
+    } else {
+      if (val.length < 3) {
+        showAuthError("يرجى إدخال اسم حسابك في فيسبوك أو البريد المرتبط به.");
+        socialQuickInput?.focus();
+        return;
+      }
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      completeInstantRegistration({
+        methodLabel: "حساب فيسبوك",
+        contactValue: val,
+        explicitName: isEmail ? "" : val,
+      });
     }
   });
 
-  function openMembershipModal() {
+  instantEmailForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const mail = (instantEmailInput?.value || "").trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(mail)) {
+      showAuthError("يرجى إدخال عنوان بريد إلكتروني صحيح للتسجيل الفوري.");
+      instantEmailInput?.focus();
+      return;
+    }
+    completeInstantRegistration({
+      methodLabel: "البريد الإلكتروني",
+      contactValue: mail,
+    });
+  });
+
+  function openMembershipModal(preferredMode) {
     if (!membershipModal) return;
+    hideAuthError();
     syncMemberUI();
     membershipModal.hidden = false;
     document.body.classList.add("modal-open");
+
+    if (!getMember()) {
+      if (preferredMode === "google" || preferredMode === "facebook") {
+        openSocialQuickStep(preferredMode);
+      } else if (preferredMode === "email") {
+        if (socialQuickDrawer) socialQuickDrawer.hidden = true;
+        setTimeout(() => instantEmailInput?.focus(), 50);
+      }
+    }
   }
 
   function dismissMembershipModal() {
@@ -1038,17 +1157,54 @@
     if (e.target === membershipModal) dismissMembershipModal();
   });
 
+  function bindInlineClubButtons() {
+    document.getElementById("inline-btn-google")?.addEventListener("click", () =>
+      openMembershipModal("google")
+    );
+    document.getElementById("inline-btn-facebook")?.addEventListener("click", () =>
+      openMembershipModal("facebook")
+    );
+    document.getElementById("inline-open-auth-btn")?.addEventListener("click", () =>
+      openMembershipModal("email")
+    );
+  }
+
   // Trigger buttons across page
   [
     "header-member-btn",
     "topbar-join-club-btn",
     "hero-join-club-btn",
     "heritage-join-btn",
-    "inline-open-auth-btn",
     "consult-open-auth-btn",
   ].forEach((id) => {
-    document.getElementById(id)?.addEventListener("click", openMembershipModal);
+    document.getElementById(id)?.addEventListener("click", () => openMembershipModal());
   });
+  bindInlineClubButtons();
+
+  const INLINE_LOGGED_OUT_HTML = `
+    <div style="font-size:0.8rem;color:var(--ink-navy-muted);margin-bottom:0.2rem;">امتياز الأعضاء المسجلين</div>
+    <div style="font-family:var(--font-heading);font-size:1.65rem;font-weight:900;color:var(--gold-on-navy);margin-bottom:0.85rem;">خصم 15% فوري</div>
+    <div class="inline-social-mini-stack">
+      <button type="button" class="google-auth-btn" id="inline-btn-google" style="padding:0.65rem 0.9rem;font-size:0.86rem;">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>التسجيل عبر Google</span>
+      </button>
+      <button type="button" class="facebook-auth-btn" id="inline-btn-facebook" style="padding:0.65rem 0.9rem;font-size:0.86rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span>التسجيل عبر فيسبوك</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" id="inline-open-auth-btn" style="width:100%;">
+        التسجيل السريع عبر الإيميل
+      </button>
+    </div>
+  `;
 
   function syncMemberUI() {
     const member = getMember();
@@ -1062,6 +1218,7 @@
     const consultBannerText = document.getElementById("consult-member-banner-text");
     const consultOpenBtn = document.getElementById("consult-open-auth-btn");
     const inlineCtaBox = document.getElementById("inline-club-cta-box");
+    const providerBadge = document.getElementById("profile-provider-badge");
 
     if (headerCount) {
       headerCount.hidden = totalSaved === 0;
@@ -1070,12 +1227,11 @@
 
     if (member) {
       headerBtn?.classList.add("is-logged-in");
-      const firstChar = (member.name || "ب").trim().charAt(0);
+      const firstChar = (member.name || "ب").trim().charAt(0).toUpperCase();
       if (headerAvatar) headerAvatar.textContent = firstChar;
       const shortName = (member.name || "عضو الباحثين").split(" ").slice(0, 2).join(" ");
       if (headerLabel) headerLabel.textContent = shortName;
 
-      // Switch modal to Profile & Saved Bag View
       if (registerView) registerView.hidden = true;
       if (profileView) profileView.hidden = false;
       if (modalTitleEl) modalTitleEl.textContent = `مرحباً بك، ${member.name}`;
@@ -1084,18 +1240,16 @@
           "عضويتك في نادي الباحثين مفعّلة؛ يصلك جديد المكتب وكود الخصم (15%) مفعّل تلقائياً على طلباتك.";
       }
 
+      if (providerBadge) {
+        providerBadge.textContent = `✓ عضوية فعّالة (${member.method || "نادي الباحثين"})`;
+      }
       document.getElementById("profile-member-name").textContent = member.name;
-      document.getElementById("profile-member-meta").textContent = `${member.rank}${
-        member.specialty ? " • " + member.specialty : ""
-      } (${member.contactDisplay})`;
+      document.getElementById("profile-member-meta").textContent = member.contactDisplay || "";
       document.getElementById("profile-member-id").textContent = member.memberId;
 
-      // Pre-fill consultation form
       const consultNameEl = document.getElementById("consult-name");
-      if (consultNameEl && !consultNameEl.value) consultNameEl.value = member.name;
-      const consultFieldEl = document.getElementById("consult-field");
-      if (consultFieldEl && !consultFieldEl.value && member.specialty) {
-        consultFieldEl.value = member.specialty;
+      if (consultNameEl && !consultNameEl.value && !member.name.includes("@")) {
+        consultNameEl.value = member.name;
       }
 
       if (consultBannerText) {
@@ -1105,12 +1259,14 @@
 
       if (inlineCtaBox) {
         inlineCtaBox.innerHTML = `
-          <div style="font-size:0.8rem;color:var(--gold-on-navy);font-weight:700;margin-bottom:0.25rem;">عضويتك مفعّلة بنجاح</div>
+          <div style="font-size:0.8rem;color:var(--gold-on-navy);font-weight:700;margin-bottom:0.25rem;">✓ عضويتك مفعّلة (${member.method || "نادي الباحثين"})</div>
           <div style="font-family:var(--font-heading);font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:0.35rem;" dir="ltr">ABHATH15 (-15%)</div>
           <div style="font-size:0.8rem;color:var(--ink-navy-muted);margin-bottom:0.85rem;">رقم العضوية: <span dir="ltr">${member.memberId}</span></div>
           <button type="button" class="btn btn-gold btn-sm" id="inline-view-bag-btn" style="width:100%;">فتح حقيبتي الأكاديمية (${totalSaved})</button>
         `;
-        document.getElementById("inline-view-bag-btn")?.addEventListener("click", openMembershipModal);
+        document.getElementById("inline-view-bag-btn")?.addEventListener("click", () =>
+          openMembershipModal()
+        );
       }
 
       renderProfileSavedList(bag);
@@ -1122,19 +1278,52 @@
       }
       if (registerView) registerView.hidden = false;
       if (profileView) profileView.hidden = true;
+      if (socialQuickDrawer) socialQuickDrawer.hidden = true;
       if (modalTitleEl) {
-        modalTitleEl.textContent = "سجّل حسابك الأكاديمي مجاناً وابقَ على اطلاع دائم";
+        modalTitleEl.textContent = "سجّل حسابك الأكاديمي مجاناً وبكل سهولة";
       }
       if (modalSubtitleEl) {
         modalSubtitleEl.textContent =
-          "التسجيل غير إلزامي لتصفح الموقع، لكنه يضمن وصول تحديثات مجلات Scopus، والأدلة العلمية الجديدة، وكود خصم الأعضاء الفوري (15%) إليك أولاً بأول.";
+          "التسجيل اختياري وغير إلزامي للتصفح، ويتم بخطوة واحدة عبر Google أو فيسبوك أو الإيميل ليصلك جديد المجلات وكود خصم الأعضاء (15%).";
       }
       if (consultBannerText) {
         consultBannerText.textContent = "هل ترغب بالحصول على كود خصم 15% فوري على استشارتك؟";
       }
       if (consultOpenBtn) consultOpenBtn.textContent = "تفعيل عضوية الباحث";
+
+      if (inlineCtaBox && !document.getElementById("inline-btn-google")) {
+        inlineCtaBox.innerHTML = INLINE_LOGGED_OUT_HTML;
+        bindInlineClubButtons();
+      }
     }
   }
+
+  // Optional 1-line academic name customization inside Profile Card
+  const toggleEditNameBtn = document.getElementById("btn-toggle-edit-name");
+  const editNameForm = document.getElementById("profile-edit-name-form");
+  const editNameInput = document.getElementById("profile-edit-name-input");
+
+  toggleEditNameBtn?.addEventListener("click", () => {
+    if (!editNameForm) return;
+    const willOpen = editNameForm.hidden;
+    editNameForm.hidden = !willOpen;
+    if (willOpen && editNameInput) {
+      editNameInput.value = getMember()?.name || "";
+      editNameInput.focus();
+    }
+  });
+
+  editNameForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const m = getMember();
+    const newName = (editNameInput?.value || "").trim();
+    if (!m || newName.length < 2) return;
+    m.name = newName;
+    saveMember(m);
+    editNameForm.hidden = true;
+    syncMemberUI();
+    showToast("تم تحديث الاسم واللقب العلمي على بطاقتك ✓");
+  });
 
   function renderProfileSavedList(bag) {
     const listEl = document.getElementById("profile-saved-list");
@@ -1180,94 +1369,6 @@
         });
       });
     }
-  }
-
-  // Handle Member Registration Submit
-  if (authForm) {
-    authForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = (nameInput?.value || "").trim();
-      const rank = rankSelect?.value || "باحث أكاديمي";
-      const specialty = (specialtyInput?.value || "").trim();
-
-      if (name.length < 3) {
-        if (authErrorBox) {
-          authErrorBox.textContent = "يرجى إدخال الاسم الكريم أو اللقب العلمي (3 أحرف على الأقل).";
-          authErrorBox.hidden = false;
-        }
-        nameInput?.focus();
-        return;
-      }
-
-      let contactValue = "";
-      let methodLabel = "";
-
-      if (activeAuthMethod === "phone") {
-        const rawDigits = (phoneInput?.value || "").replace(/[^\d]/g, "");
-        if (rawDigits.length < 8) {
-          if (authErrorBox) {
-            authErrorBox.textContent = "يرجى إدخال رقم هاتف صحيح لتفعيل العضوية واستلام التحديثات.";
-            authErrorBox.hidden = false;
-          }
-          phoneInput?.focus();
-          return;
-        }
-        const prefix = countryCodeSelect?.value || "+964";
-        const cleanedLocal = rawDigits.startsWith("0") ? rawDigits.slice(1) : rawDigits;
-        contactValue = `${prefix}${cleanedLocal}`;
-        methodLabel = "رقم الهاتف / واتساب";
-      } else {
-        const mail = (emailInput?.value || "").trim();
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(mail)) {
-          if (authErrorBox) {
-            authErrorBox.textContent = "يرجى إدخال عنوان بريد إلكتروني صحيح.";
-            authErrorBox.hidden = false;
-          }
-          emailInput?.focus();
-          return;
-        }
-        contactValue = mail;
-        methodLabel = activeAuthMethod === "google" ? "حساب Google" : "البريد الإلكتروني";
-      }
-
-      const randNum = Math.floor(1000 + Math.random() * 9000);
-      const memberObj = {
-        memberId: `ABH-2027-${randNum}`,
-        name,
-        rank,
-        specialty,
-        method: methodLabel,
-        contactDisplay: contactValue,
-        discountCode: "ABHATH15",
-        joinedAt: new Date().toISOString().slice(0, 10),
-      };
-
-      saveMember(memberObj);
-      syncMemberUI();
-      showToast(`أهلاً بك في نادي الباحثين! تم تفعيل كود الخصم ABHATH15 (15%) ✓`);
-
-      // Non-blocking background lead dispatch to office official email
-      try {
-        fetch(LEAD_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            _subject: `عضو جديد في نادي الباحثين (${memberObj.memberId}) — ${name}`,
-            رقم_العضوية: memberObj.memberId,
-            الاسم_واللقب: name,
-            طريقة_التسجيل: methodLabel,
-            بيانات_التواصل: contactValue,
-            الدرجة_العلمية: rank,
-            التخصص_أو_الجامعة: specialty || "غير محدد",
-            كود_الخصم: "ABHATH15 (15%)",
-          }),
-        }).catch(() => {});
-      } catch (_) {}
-    });
   }
 
   document.getElementById("btn-copy-vip-code")?.addEventListener("click", () => {
