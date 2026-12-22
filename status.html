@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصّة حالة واتساب اليومية | مكتب أبحاث للخدمات الأكاديمية</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حالات أبحاث" />
+  <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #081223;
+      --bg-card: #10213d;
+      --bg-elevated: #172e54;
+      --border: rgba(255, 255, 255, 0.13);
+      --gold: #facc15;
+      --wa: #1ea855;
+      --wa-dark: #15803d;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #17335e 0%, var(--bg-dark) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.25rem 1rem 3rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 3px;
+      border: 2px solid var(--gold);
+    }
+    .brand-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .date-pill {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(250, 204, 21, 0.38);
+      border-radius: 22px;
+      padding: 1.15rem;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+      margin-bottom: 1.75rem;
+    }
+    .today-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: #081223;
+      background: var(--gold);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .preview-frame {
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 1rem;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      background: #060d1a;
+      aspect-ratio: 9 / 16;
+    }
+    .preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .status-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 0.65rem;
+      text-align: center;
+    }
+    .caption-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.95rem;
+    }
+    .btn-share-wa {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, var(--wa), var(--wa-dark));
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 0.95rem 1.1rem;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(30, 168, 85, 0.35);
+      margin-bottom: 0.65rem;
+      transition: transform 0.15s ease;
+    }
+    .btn-share-wa:active {
+      transform: scale(0.98);
+    }
+    .sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+    .btn-sub {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.65rem 0.75rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .how-tip {
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .toast {
+      display: none;
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(30, 168, 85, 0.2);
+      border: 1px solid rgba(30, 168, 85, 0.5);
+      color: #bbf7d0;
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .toast.show {
+      display: block;
+    }
+    .gallery-hdr {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+    .mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+      cursor: pointer;
+      transition: border-color 0.16s ease;
+    }
+    .mini-card.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+    .mini-card img {
+      width: 100%;
+      border-radius: 10px;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      display: block;
+    }
+    .mini-meta {
+      font-size: 0.73rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .mini-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/logo.jpg" alt="شعار مكتب أبحاث" />
+        <div>
+          <div class="brand-title">منصّة حالات واتساب الأعمال</div>
+          <div class="brand-sub">مكتب أبحاث للخدمات الأكاديمية</div>
+        </div>
+      </div>
+      <div class="date-pill" id="baghdad-date-pill">توقيت بغداد</div>
+    </header>
+
+    <section class="hero-card" aria-live="polite">
+      <div class="today-tag" id="selected-badge">🌟 حالة اليوم الجاهزة للنشر</div>
+      <div class="preview-frame">
+        <img id="hero-img" src="status/status_01.jpg" alt="تصميم حالة واتساب اليوم" />
+      </div>
+      <h1 class="status-title" id="hero-title">جاري تحميل حالة اليوم...</h1>
+      <div class="caption-box" id="hero-caption"></div>
+
+      <button type="button" class="btn-share-wa" id="btn-one-tap-share">
+        📲 مشاركة مباشرة إلى حالة واتساب الأعمال
+      </button>
+
+      <div class="sub-actions">
+        <button type="button" class="btn-sub" id="btn-copy-caption">📋 نسخ نص الحالة</button>
+        <a class="btn-sub" id="btn-download-img" href="status/status_01.jpg" download="abhath_whatsapp_status.jpg">⬇ حفظ الصورة HD</a>
+      </div>
+
+      <div class="toast" id="status-toast"></div>
+
+      <div class="how-tip">
+        💡 عند الضغط على الزر الأخضر من هاتفك: يتم نسخ النص تلقائياً وفتح قائمة المشاركة — اختر <strong>WhatsApp Business ← حالتي (My Status) ← إرسال</strong> في 3 ثوانٍ!
+      </div>
+    </section>
+
+    <h2 class="gallery-hdr">📅 مكتبة الحالات اليومية المصمّمة (اضغط على أي حالة لمعاينتها أو نشرها)</h2>
+    <div class="gallery-grid" id="gallery-container"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const datePill = document.getElementById("baghdad-date-pill");
+      const badgeEl = document.getElementById("selected-badge");
+      const imgEl = document.getElementById("hero-img");
+      const titleEl = document.getElementById("hero-title");
+      const capEl = document.getElementById("hero-caption");
+      const shareBtn = document.getElementById("btn-one-tap-share");
+      const copyBtn = document.getElementById("btn-copy-caption");
+      const dlBtn = document.getElementById("btn-download-img");
+      const toastEl = document.getElementById("status-toast");
+      const galleryEl = document.getElementById("gallery-container");
+
+      const baghdadISO = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Baghdad",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+
+      const baghdadReadable = new Intl.DateTimeFormat("ar-IQ", {
+        timeZone: "Asia/Baghdad",
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+      }).format(new Date());
+
+      if (datePill) datePill.textContent = baghdadReadable;
+
+      let items = [];
+      let currentItem = null;
+      let todayIndex = 0;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 4200);
+      }
+
+      function selectItem(idx) {
+        currentItem = items[idx];
+        if (!currentItem) return;
+        const isToday = idx === todayIndex;
+        badgeEl.textContent = isToday
+          ? "🌟 حالة اليوم الجاهزة للنشر (" + currentItem.category + ")"
+          : "📌 حالة مختارة #" + currentItem.id + " (" + currentItem.category + ")";
+        imgEl.src = currentItem.image + "?v=" + encodeURIComponent(currentItem.date || currentItem.id);
+        titleEl.textContent = currentItem.headline;
+        capEl.textContent = currentItem.caption;
+        dlBtn.href = currentItem.image;
+        dlBtn.setAttribute("download", "abhath_status_" + currentItem.id + ".jpg");
+
+        document.querySelectorAll(".mini-card").forEach((c, cIdx) => {
+          c.classList.toggle("active", cIdx === idx);
+        });
+      }
+
+      fetch("status/manifest.json?t=" + Date.now())
+        .then((r) => r.json())
+        .then((data) => {
+          items = data;
+          const exactIdx = items.findIndex((x) => x.date === baghdadISO);
+          if (exactIdx >= 0) {
+            todayIndex = exactIdx;
+          } else if (items.length > 0) {
+            const epochDays = Math.floor(Date.now() / 86400000);
+            todayIndex = epochDays % items.length;
+          }
+
+          galleryEl.innerHTML = items
+            .map(
+              (it, idx) => `
+              <article class="mini-card ${idx === todayIndex ? "active" : ""}" data-idx="${idx}">
+                <img src="${it.image}" loading="lazy" alt="${it.headline}" />
+                <div>
+                  <div class="mini-meta">${idx === todayIndex ? "🌟 حالة اليوم" : "حالة #" + it.id} • ${it.category}</div>
+                  <div class="mini-title">${it.headline}</div>
+                </div>
+              </article>`
+            )
+            .join("");
+
+          galleryEl.querySelectorAll(".mini-card").forEach((card) => {
+            card.addEventListener("click", () => {
+              const i = parseInt(card.getAttribute("data-idx"), 10);
+              selectItem(i);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          });
+
+          selectItem(todayIndex);
+        });
+
+      copyBtn.addEventListener("click", () => {
+        if (!currentItem) return;
+        navigator.clipboard.writeText(currentItem.caption).then(() => {
+          showToast("✓ تم نسخ النص المرافق للحالة إلى الحافظة!");
+        });
+      });
+
+      shareBtn.addEventListener("click", async () => {
+        if (!currentItem) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(currentItem.caption).catch(() => {});
+          }
+          const resp = await fetch(currentItem.image);
+          const blob = await resp.blob();
+          const file = new File([blob], currentItem.filename || "abhath_status.jpg", { type: "image/jpeg" });
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              text: currentItem.caption,
+              title: currentItem.headline,
+            });
+            showToast("✓ تم تجهيز الصورة ونسخ النص! اختر WhatsApp Business ← حالتي");
+          } else {
+            // Desktop fallback: trigger download + clipboard copy
+            dlBtn.click();
+            showToast("✓ تم تحميل صورة الحالة HD ونسخ النص! ارفعها مباشرة في حالة واتساب");
+          }
+        } catch (err) {
+          if (err && err.name !== "AbortError") {
+            dlBtn.click();
+            showToast("✓ تم حفظ الصورة ونسخ النص إلى الحافظة لنشرها في واتساب");
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
