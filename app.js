@@ -957,13 +957,8 @@
 
   const googleQuickBtn = document.getElementById("btn-google-quick-auth");
   const facebookQuickBtn = document.getElementById("btn-facebook-quick-auth");
-  const socialQuickDrawer = document.getElementById("social-quick-drawer");
-  const socialQuickLabel = document.getElementById("social-quick-label");
-  const socialQuickInput = document.getElementById("social-quick-input");
   const instantEmailForm = document.getElementById("instant-email-auth-form");
   const instantEmailInput = document.getElementById("instant-email-input");
-
-  let activeSocialProvider = "google"; // 'google' | 'facebook'
 
   function deriveDisplayName(contactOrName) {
     const clean = (contactOrName || "").trim();
@@ -985,7 +980,23 @@
     if (authErrorBox) authErrorBox.hidden = true;
   }
 
-  function completeInstantRegistration({ methodLabel, contactValue, explicitName }) {
+  function decodeJwtPayload(jwt) {
+    try {
+      const base64Url = jwt.split(".")[1];
+      const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split("")
+          .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+          .join("")
+      );
+      return JSON.parse(jsonPayload);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function completeInstantRegistration({ methodLabel, contactValue, explicitName, avatarUrl }) {
     hideAuthError();
     const displayName = (explicitName || "").trim() || deriveDisplayName(contactValue);
     const randNum = Math.floor(1000 + Math.random() * 9000);
@@ -996,16 +1007,15 @@
       specialty: "",
       method: methodLabel,
       contactDisplay: contactValue,
+      avatarUrl: avatarUrl || "",
       discountCode: "ABHATH15",
       joinedAt: new Date().toISOString().slice(0, 10),
     };
 
     saveMember(memberObj);
-    if (socialQuickDrawer) socialQuickDrawer.hidden = true;
-    if (socialQuickInput) socialQuickInput.value = "";
     if (instantEmailInput) instantEmailInput.value = "";
     syncMemberUI();
-    showToast(`تم تسجيل عضويتك بنجاح عبر ${methodLabel}! كود الخصم ABHATH15 (15%) مفعّل ✓`);
+    showToast(`مرحباً ${displayName}! تم تسجيل دخولك عبر ${methodLabel} وتفعيل خصم ABHATH15 (15%) ✓`);
 
     // Non-blocking background lead dispatch to office official email
     try {
@@ -1027,86 +1037,187 @@
     } catch (_) {}
   }
 
-  function openSocialQuickStep(provider) {
-    activeSocialProvider = provider;
-    hideAuthError();
+  // --------------------------------------------------------------------------
+  // Eager Initialization of Real OAuth 2.0 SDKs (Firebase / Google GIS / Facebook SDK)
+  // --------------------------------------------------------------------------
+  const oauthCfg = window.ABHATH_OAUTH_CONFIG || {};
+  let googleTokenClient = null;
+  let fbSdkReady = false;
+  let firebaseAuthCtx = null;
 
-    // Optional native OAuth hook if client IDs are configured on window.ABHATH_OAUTH_CONFIG
-    const oauthCfg = window.ABHATH_OAUTH_CONFIG || {};
-    if (provider === "google" && oauthCfg.googleClientId && window.google?.accounts?.id) {
-      window.google.accounts.id.prompt();
-      return;
+  // 1) Optional Firebase Auth SDK preload (enables 1-click Google & Facebook OAuth popups + cloud member table)
+  if (oauthCfg.firebaseConfig && oauthCfg.firebaseConfig.apiKey) {
+    Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+    ])
+      .then(([fbAppMod, fbAuthMod]) => {
+        const app = fbAppMod.initializeApp(oauthCfg.firebaseConfig);
+        const auth = fbAuthMod.getAuth(app);
+        auth.languageCode = "ar";
+        firebaseAuthCtx = { auth, fbAuthMod };
+      })
+      .catch(() => {});
+  }
+
+  // 2) Official Google Identity Services (accounts.google.com) preload
+  function ensureGoogleSdkInitialized() {
+    if (!oauthCfg.googleClientId || !window.google?.accounts) return false;
+    if (!googleTokenClient && window.google.accounts.oauth2) {
+      googleTokenClient = window.google.accounts.oauth2.initTokenClient({
+        client_id: oauthCfg.googleClientId,
+        scope: "openid email profile",
+        callback: async (tokenResponse) => {
+          if (!tokenResponse || tokenResponse.error || !tokenResponse.access_token) {
+            showAuthError("تم إلغاء نافذة تسجيل الدخول عبر Google أو تعذّر إكمال التفويض.");
+            return;
+          }
+          try {
+            const r = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+              headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
+            });
+            const info = await r.json();
+            completeInstantRegistration({
+              methodLabel: "حساب Google",
+              contactValue: info.email || "Google Verified Account",
+              explicitName: info.name || "",
+              avatarUrl: info.picture || "",
+            });
+          } catch (_) {
+            showAuthError("تعذّر قراءة بيانات ملف Google، يرجى المحاولة مرة أخرى.");
+          }
+        },
+      });
     }
-    if (provider === "facebook" && oauthCfg.facebookAppId && window.FB) {
-      window.FB.login(
-        (resp) => {
-          if (resp && resp.authResponse) {
-            window.FB.api("/me", { fields: "name,email" }, (profile) => {
-              completeInstantRegistration({
-                methodLabel: "حساب فيسبوك",
-                contactValue: profile?.email || profile?.name || "Facebook Verified",
-                explicitName: profile?.name || "",
-              });
+    if (window.google.accounts.id && !window.__abhathGoogleOneTapInit) {
+      window.__abhathGoogleOneTapInit = true;
+      window.google.accounts.id.initialize({
+        client_id: oauthCfg.googleClientId,
+        callback: (credResp) => {
+          const payload = decodeJwtPayload(credResp?.credential || "");
+          if (payload) {
+            completeInstantRegistration({
+              methodLabel: "حساب Google",
+              contactValue: payload.email || "Google Verified",
+              explicitName: payload.name || "",
+              avatarUrl: payload.picture || "",
             });
           }
         },
-        { scope: "public_profile,email" }
-      );
+      });
+    }
+    return Boolean(googleTokenClient);
+  }
+
+  // Poll briefly on startup until async Google GIS script finishes loading
+  let gisTries = 0;
+  const gisTimer = setInterval(() => {
+    gisTries += 1;
+    if (ensureGoogleSdkInitialized() || gisTries > 25) {
+      clearInterval(gisTimer);
+    }
+  }, 300);
+
+  // 3) Official Facebook Login JS SDK preload
+  if (oauthCfg.facebookAppId && !document.getElementById("facebook-jssdk")) {
+    window.fbAsyncInit = function () {
+      window.FB.init({
+        appId: oauthCfg.facebookAppId,
+        cookie: true,
+        xfbml: false,
+        version: "v21.0",
+      });
+      fbSdkReady = true;
+    };
+    const fjs = document.createElement("script");
+    fjs.id = "facebook-jssdk";
+    fjs.async = true;
+    fjs.defer = true;
+    fjs.crossOrigin = "anonymous";
+    fjs.src = "https://connect.facebook.net/ar_AR/sdk.js";
+    document.head.appendChild(fjs);
+  }
+
+  function launchRealOAuth(provider) {
+    hideAuthError();
+
+    // Path A: Firebase Auth OAuth Popup (if configured)
+    if (firebaseAuthCtx) {
+      const { auth, fbAuthMod } = firebaseAuthCtx;
+      const authProvider =
+        provider === "google"
+          ? new fbAuthMod.GoogleAuthProvider()
+          : new fbAuthMod.FacebookAuthProvider();
+      if (provider === "google") {
+        authProvider.setCustomParameters({ prompt: "select_account" });
+      }
+      fbAuthMod
+        .signInWithPopup(auth, authProvider)
+        .then((result) => {
+          const u = result.user;
+          completeInstantRegistration({
+            methodLabel: provider === "google" ? "حساب Google" : "حساب فيسبوك",
+            contactValue: u.email || u.displayName || "حساب موثّق",
+            explicitName: u.displayName || "",
+            avatarUrl: u.photoURL || "",
+          });
+        })
+        .catch((err) => {
+          if (err?.code === "auth/popup-closed-by-user") return;
+          openMembershipModal();
+          showAuthError("تعذّر فتح نافذة المصادقة؛ تأكد من السماح بالنوافذ المنبثقة أو جرّب البريد المباشر.");
+        });
       return;
     }
 
-    if (!socialQuickDrawer || !socialQuickInput || !socialQuickLabel) return;
-    socialQuickDrawer.hidden = false;
-
+    // Path B: Direct Google Identity Services OAuth 2.0 Popup
     if (provider === "google") {
-      socialQuickLabel.textContent = "اختر أو أدخل بريدك في Google (Gmail) للتفعيل بضغطة واحدة:";
-      socialQuickInput.type = "email";
-      socialQuickInput.setAttribute("dir", "ltr");
-      socialQuickInput.setAttribute("inputmode", "email");
-      socialQuickInput.setAttribute("autocomplete", "username email");
-      socialQuickInput.placeholder = "your.name@gmail.com";
-    } else {
-      socialQuickLabel.textContent = "أدخل اسمك في فيسبوك أو البريد المرتبط بحسابك للتفعيل الفوري:";
-      socialQuickInput.type = "text";
-      socialQuickInput.setAttribute("dir", "auto");
-      socialQuickInput.setAttribute("inputmode", "text");
-      socialQuickInput.setAttribute("autocomplete", "name");
-      socialQuickInput.placeholder = "مثال: د. علي الكناني أو البريد الإلكتروني";
+      if (ensureGoogleSdkInitialized() && googleTokenClient) {
+        googleTokenClient.requestAccessToken({ prompt: "select_account" });
+        return;
+      }
+      openMembershipModal();
+      showAuthError(
+        "بوابة الربط المباشر مع نافذة Google قيد استكمال معرّف العميل (Client ID)؛ يمكنك التسجيل الفوري ببريدك أدناه ريثما يكتمل التفعيل."
+      );
+      instantEmailInput?.focus();
+      return;
     }
-    setTimeout(() => socialQuickInput.focus(), 40);
+
+    // Path C: Direct Facebook Official JS SDK OAuth Popup
+    if (provider === "facebook") {
+      if (oauthCfg.facebookAppId && window.FB && fbSdkReady) {
+        window.FB.login(
+          (resp) => {
+            if (resp && resp.authResponse) {
+              window.FB.api(
+                "/me",
+                { fields: "id,name,picture.type(large)" },
+                (profile) => {
+                  completeInstantRegistration({
+                    methodLabel: "حساب فيسبوك",
+                    contactValue: profile?.name ? `فيسبوك • ${profile.name}` : "حساب فيسبوك موثّق",
+                    explicitName: profile?.name || "باحث أكاديمي",
+                    avatarUrl: profile?.picture?.data?.url || "",
+                  });
+                }
+              );
+            }
+          },
+          { scope: "public_profile" }
+        );
+        return;
+      }
+      openMembershipModal();
+      showAuthError(
+        "تعذّر تحميل نافذة فيسبوك الرسمية (قد يكون مانع الإعلانات في المتصفح يحجب نطاق facebook.net)؛ يمكنك التسجيل الفوري ببريدك أدناه."
+      );
+      instantEmailInput?.focus();
+    }
   }
 
-  googleQuickBtn?.addEventListener("click", () => openSocialQuickStep("google"));
-  facebookQuickBtn?.addEventListener("click", () => openSocialQuickStep("facebook"));
-
-  socialQuickDrawer?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const val = (socialQuickInput?.value || "").trim();
-    if (activeSocialProvider === "google") {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(val)) {
-        showAuthError("يرجى اختيار أو إدخال عنوان بريد Google صحيح (مثل name@gmail.com).");
-        socialQuickInput?.focus();
-        return;
-      }
-      completeInstantRegistration({
-        methodLabel: "حساب Google",
-        contactValue: val,
-      });
-    } else {
-      if (val.length < 3) {
-        showAuthError("يرجى إدخال اسم حسابك في فيسبوك أو البريد المرتبط به.");
-        socialQuickInput?.focus();
-        return;
-      }
-      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-      completeInstantRegistration({
-        methodLabel: "حساب فيسبوك",
-        contactValue: val,
-        explicitName: isEmail ? "" : val,
-      });
-    }
-  });
+  googleQuickBtn?.addEventListener("click", () => launchRealOAuth("google"));
+  facebookQuickBtn?.addEventListener("click", () => launchRealOAuth("facebook"));
 
   instantEmailForm?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1130,13 +1241,8 @@
     membershipModal.hidden = false;
     document.body.classList.add("modal-open");
 
-    if (!getMember()) {
-      if (preferredMode === "google" || preferredMode === "facebook") {
-        openSocialQuickStep(preferredMode);
-      } else if (preferredMode === "email") {
-        if (socialQuickDrawer) socialQuickDrawer.hidden = true;
-        setTimeout(() => instantEmailInput?.focus(), 50);
-      }
+    if (!getMember() && preferredMode === "email") {
+      setTimeout(() => instantEmailInput?.focus(), 50);
     }
   }
 
@@ -1160,10 +1266,10 @@
 
   function bindInlineClubButtons() {
     document.getElementById("inline-btn-google")?.addEventListener("click", () =>
-      openMembershipModal("google")
+      launchRealOAuth("google")
     );
     document.getElementById("inline-btn-facebook")?.addEventListener("click", () =>
-      openMembershipModal("facebook")
+      launchRealOAuth("facebook")
     );
     document.getElementById("inline-open-auth-btn")?.addEventListener("click", () =>
       openMembershipModal("email")
@@ -1193,13 +1299,13 @@
           <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
           <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
         </svg>
-        <span>التسجيل عبر Google</span>
+        <span>المتابعة عبر Google</span>
       </button>
       <button type="button" class="facebook-auth-btn" id="inline-btn-facebook" style="padding:0.65rem 0.9rem;font-size:0.86rem;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
         </svg>
-        <span>التسجيل عبر فيسبوك</span>
+        <span>المتابعة عبر فيسبوك</span>
       </button>
       <button type="button" class="btn btn-primary btn-sm" id="inline-open-auth-btn" style="width:100%;">
         التسجيل السريع عبر الإيميل
@@ -1220,6 +1326,7 @@
     const consultOpenBtn = document.getElementById("consult-open-auth-btn");
     const inlineCtaBox = document.getElementById("inline-club-cta-box");
     const providerBadge = document.getElementById("profile-provider-badge");
+    const profilePhotoEl = document.getElementById("profile-member-photo");
 
     if (headerCount) {
       headerCount.hidden = totalSaved === 0;
@@ -1229,7 +1336,21 @@
     if (member) {
       headerBtn?.classList.add("is-logged-in");
       const firstChar = (member.name || "ب").trim().charAt(0).toUpperCase();
-      if (headerAvatar) headerAvatar.textContent = firstChar;
+      if (headerAvatar) {
+        if (member.avatarUrl) {
+          headerAvatar.innerHTML = `<img src="${member.avatarUrl.replace(/"/g, "&quot;")}" alt="" referrerpolicy="no-referrer" />`;
+        } else {
+          headerAvatar.textContent = firstChar;
+        }
+      }
+      if (profilePhotoEl) {
+        if (member.avatarUrl) {
+          profilePhotoEl.src = member.avatarUrl;
+          profilePhotoEl.hidden = false;
+        } else {
+          profilePhotoEl.hidden = true;
+        }
+      }
       const shortName = (member.name || "عضو الباحثين").split(" ").slice(0, 2).join(" ");
       if (headerLabel) headerLabel.textContent = shortName;
 
@@ -1274,18 +1395,18 @@
     } else {
       headerBtn?.classList.remove("is-logged-in");
       if (headerAvatar) headerAvatar.textContent = "ع";
+      if (profilePhotoEl) profilePhotoEl.hidden = true;
       if (headerLabel) {
         headerLabel.innerHTML = `دخول<span class="member-btn-text-long"> الباحث</span>`;
       }
       if (registerView) registerView.hidden = false;
       if (profileView) profileView.hidden = true;
-      if (socialQuickDrawer) socialQuickDrawer.hidden = true;
       if (modalTitleEl) {
         modalTitleEl.textContent = "سجّل حسابك الأكاديمي مجاناً وبكل سهولة";
       }
       if (modalSubtitleEl) {
         modalSubtitleEl.textContent =
-          "التسجيل اختياري وغير إلزامي للتصفح، ويتم بخطوة واحدة عبر Google أو فيسبوك أو الإيميل ليصلك جديد المجلات وكود خصم الأعضاء (15%).";
+          "التسجيل اختياري وغير إلزامي للتصفح، ويتم بضغطة واحدة عبر حسابك في Google أو فيسبوك أو الإيميل لتفعيل خصم الأعضاء (15%).";
       }
       if (consultBannerText) {
         consultBannerText.textContent = "هل ترغب بالحصول على كود خصم 15% فوري على استشارتك؟";

@@ -289,6 +289,14 @@ button {
   font-size: 0.74rem;
   font-weight: 800;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.member-avatar-dot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .member-header-btn.is-logged-in .member-avatar-dot {

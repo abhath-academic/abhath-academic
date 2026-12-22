@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 
   <!-- Comprehensive Structured Data (Schema.org @graph) for Google Search Rich Results -->
   <script type="application/ld+json">
@@ -912,7 +912,7 @@
       <!-- View A: Effortless 1-Step Registration (Google / Facebook / Single-Field Email) -->
       <div class="modal-body" id="auth-register-view">
         <div class="social-auth-stack">
-          <!-- 1. Google Registration -->
+          <!-- 1. Official Google OAuth 2.0 Popup Sign-In -->
           <button type="button" class="google-auth-btn" id="btn-google-quick-auth">
             <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
               <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -920,29 +920,16 @@
               <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
               <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
             </svg>
-            <span>التسجيل السريع عبر حساب Google</span>
+            <span id="google-auth-btn-label">المتابعة عبر حساب Google</span>
           </button>
 
-          <!-- 2. Facebook Registration -->
+          <!-- 2. Official Facebook OAuth Popup Login -->
           <button type="button" class="facebook-auth-btn" id="btn-facebook-quick-auth">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
             </svg>
-            <span>التسجيل السريع عبر حساب فيسبوك</span>
+            <span id="facebook-auth-btn-label">المتابعة عبر حساب فيسبوك</span>
           </button>
-
-          <!-- Instant 1-Line Social Autofill Strip (opens seamlessly when Google or Facebook is clicked) -->
-          <form class="social-quick-drawer" id="social-quick-drawer" novalidate hidden>
-            <label for="social-quick-input" class="social-quick-label" id="social-quick-label">
-              اختر أو أدخل بريدك في Google للتفعيل الفوري:
-            </label>
-            <div class="instant-input-row">
-              <input id="social-quick-input" type="text" dir="ltr" autocomplete="username email" class="field-control" placeholder="your.name@gmail.com" />
-              <button type="submit" class="btn btn-primary btn-sm instant-submit-btn" id="btn-social-quick-confirm">
-                متابعة ←
-              </button>
-            </div>
-          </form>
         </div>
 
         <div class="auth-divider">أو التسجيل الفوري بالبريد الإلكتروني</div>
@@ -965,7 +952,7 @@
         <div class="auth-perks-mini">
           <span>✓ خصم فوري <strong>15%</strong></span>
           <span>✓ تنبيهات Scopus</span>
-          <span>✓ حفظ المقالات والروابط</span>
+          <span>✓ <a href="privacy.html" style="color:inherit;text-decoration:underline;">سياسة الخصوصية</a></span>
         </div>
 
         <button type="button" class="skip-auth-btn" id="btn-skip-auth">
@@ -977,10 +964,13 @@
       <div class="modal-body" id="auth-profile-view" hidden>
         <div class="vip-membership-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
-            <div>
-              <div style="font-size:0.76rem;color:var(--gold-on-navy);font-weight:700;" id="profile-provider-badge">بطاقة عضوية نادي الباحثين الفعّالة</div>
-              <div style="font-family:var(--font-heading);font-size:1.15rem;font-weight:800;margin-top:0.15rem;" id="profile-member-name"></div>
-              <div style="font-size:0.81rem;color:var(--ink-navy-muted);" id="profile-member-meta"></div>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <img id="profile-member-photo" src="" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-on-navy);" hidden />
+              <div>
+                <div style="font-size:0.76rem;color:var(--gold-on-navy);font-weight:700;" id="profile-provider-badge">بطاقة عضوية نادي الباحثين الفعّالة</div>
+                <div style="font-family:var(--font-heading);font-size:1.15rem;font-weight:800;margin-top:0.15rem;" id="profile-member-name"></div>
+                <div style="font-size:0.81rem;color:var(--ink-navy-muted);" id="profile-member-meta"></div>
+              </div>
             </div>
             <span style="font-size:0.76rem;background:hsla(210,40%,98%,0.12);padding:0.25rem 0.6rem;border-radius:7px;" dir="ltr" id="profile-member-id"></span>
           </div>
@@ -1073,7 +1063,9 @@
   <!-- Toast Feedback -->
   <div class="portal-toast" id="portal-toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="oauth-config.js?v=9"></script>
   <script src="portal-data.js?v=6"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
