@@ -5,24 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الصفحة غير موجودة | مكتب أبحاث للخدمات الأكاديمية</title>
   <meta name="robots" content="noindex, follow" />
-  <link rel="icon" href="https://abhath-academic.github.io/abhath-academic/assets/logo.jpg" type="image/jpeg" />
+  <script>
+    (function () {
+      var base = location.hostname.endsWith("github.io") ? "/abhath-academic/" : "/";
+      document.write('<base href="' + base + '" />');
+    })();
+  </script>
+  <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://abhath-academic.github.io/abhath-academic/styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="https://abhath-academic.github.io/abhath-academic/" class="brand-link">
-        <img src="https://abhath-academic.github.io/abhath-academic/assets/logo.jpg" alt="شعار مكتب أبحاث للخدمات الأكاديمية" class="brand-logo" />
+      <a href="./" class="brand-link">
+        <img src="assets/logo.jpg" alt="شعار مكتب أبحاث للخدمات الأكاديمية" class="brand-logo" />
         <div class="brand-text">
           <div class="brand-title">مكتب أبحاث للخدمات الأكاديمية</div>
           <div class="brand-subtitle">منذ 2011 • بغداد – العراق</div>
         </div>
       </a>
       <div class="header-actions">
-        <a href="https://abhath-academic.github.io/abhath-academic/" class="btn btn-primary btn-sm">البوابة الرئيسية</a>
+        <a href="./" class="btn btn-primary btn-sm">البوابة الرئيسية</a>
       </div>
     </div>
   </header>
@@ -36,8 +42,8 @@
           يمكنك الانتقال مباشرةً إلى البوابة الرسمية لـ «مكتب أبحاث للخدمات الأكاديمية» لتصفح خدمات النشر الدولي والتحليل الإحصائي ومختبر أدوات الباحث المجانية والمدونة العلمية:
         </p>
         <div class="action-row" style="justify-content:center;margin-top:0.5rem;">
-          <a href="https://abhath-academic.github.io/abhath-academic/" class="btn btn-primary">العودة إلى البوابة الرئيسية</a>
-          <a href="https://abhath-academic.github.io/abhath-academic/articles/" class="btn btn-secondary">تصفح المدونة العلمية</a>
+          <a href="./" class="btn btn-primary">العودة إلى البوابة الرئيسية</a>
+          <a href="articles/" class="btn btn-secondary">تصفح المدونة العلمية</a>
           <a href="https://wa.me/9647717603358" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">استشارة واتساب فورية</a>
         </div>
       </div>
