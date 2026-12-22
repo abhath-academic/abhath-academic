@@ -7,10 +7,64 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://abhath-academic.github.io/abhath-academic/articles/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://abhath-academic.github.io/abhath-academic/links.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://abhath-academic.github.io/abhath-academic/articles/predatory-hijacked-journals-2027.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://abhath-academic.github.io/abhath-academic/articles/smartpls4-vs-amos-sem-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://abhath-academic.github.io/abhath-academic/articles/avoid-desk-rejection-q1-q2.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://abhath-academic.github.io/abhath-academic/articles/inverted-funnel-research-gap.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://abhath-academic.github.io/abhath-academic/articles/response-to-reviewers-protocol.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://abhath-academic.github.io/abhath-academic/articles/seven-statistical-errors-effect-size.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://abhath-academic.github.io/abhath-academic/articles/iraqi-academic-promotion-checklist.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://abhath-academic.github.io/abhath-academic/articles/thesis-to-academic-book-roadmap.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://abhath-academic.github.io/abhath-academic/guides/scopus-and-predatory-check-2027.pdf</loc>
