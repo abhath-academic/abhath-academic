@@ -1,13 +1,99 @@
 /* ==========================================================================
-   مكتب أبحاث للخدمات الأكاديمية — Interactive Researcher Tools & Consultation
+   مكتب أبحاث للخدمات الأكاديمية — المنظومة التفاعلية للبوابة v3.0
+   +15 عاماً من الخبرة | المدونة العلمية | مراصد الباحثين | عضوية نادي الباحثين
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const WA_NUMBER = "9647717603358";
+  const LEAD_ENDPOINT = "https://formsubmit.co/ajax/abhath.ed@gmail.com";
+  const STORAGE_MEMBER_KEY = "abhath_member_v1";
+  const STORAGE_SAVED_KEY = "abhath_saved_bag_v1";
+  const SESSION_GATE_DISMISSED = "abhath_gate_dismissed_v1";
+  const DATA = window.ABHATH_PORTAL_DATA || {};
 
+  // --------------------------------------------------------------------------
+  // Toast Helper
+  // --------------------------------------------------------------------------
+  const toastEl = document.getElementById("portal-toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 3400);
+  }
+
+  // --------------------------------------------------------------------------
+  // State: Member Account & Saved Academic Bag (Articles + Researcher Links)
+  // --------------------------------------------------------------------------
+  function getMember() {
+    try {
+      const raw = localStorage.getItem(STORAGE_MEMBER_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveMember(memberObj) {
+    try {
+      localStorage.setItem(STORAGE_MEMBER_KEY, JSON.stringify(memberObj));
+    } catch (_) {}
+  }
+
+  function clearMember() {
+    try {
+      localStorage.removeItem(STORAGE_MEMBER_KEY);
+    } catch (_) {}
+  }
+
+  function getSavedBag() {
+    try {
+      const raw = localStorage.getItem(STORAGE_SAVED_KEY);
+      const parsed = raw ? JSON.parse(raw) : { posts: [], links: [] };
+      return {
+        posts: Array.isArray(parsed.posts) ? parsed.posts : [],
+        links: Array.isArray(parsed.links) ? parsed.links : [],
+      };
+    } catch (_) {
+      return { posts: [], links: [] };
+    }
+  }
+
+  function setSavedBag(bag) {
+    try {
+      localStorage.setItem(STORAGE_SAVED_KEY, JSON.stringify(bag));
+    } catch (_) {}
+    syncMemberUI();
+  }
+
+  function toggleSavedItem(type, id) {
+    const bag = getSavedBag();
+    const arr = type === "post" ? bag.posts : bag.links;
+    const idx = arr.indexOf(id);
+    let added = false;
+    if (idx === -1) {
+      arr.push(id);
+      added = true;
+      showToast("تم الحفظ في حقيبتك الأكاديمية ✓");
+    } else {
+      arr.splice(idx, 1);
+      showToast("تمت الإزالة من حقيبتك الأكاديمية");
+    }
+    setSavedBag(bag);
+    renderBlogSection();
+    renderLinksDirectory();
+    return added;
+  }
+
+  // --------------------------------------------------------------------------
   // 1. Mobile Navigation Toggle
+  // --------------------------------------------------------------------------
   const menuBtn = document.getElementById("mobile-menu-toggle");
   const primaryNav = document.getElementById("primary-nav");
   function closeMobileMenu() {
@@ -27,29 +113,122 @@
       link.addEventListener("click", closeMobileMenu);
     });
     document.addEventListener("click", (e) => {
-      if (primaryNav.classList.contains("open") && !primaryNav.contains(e.target) && !menuBtn.contains(e.target)) {
+      if (
+        primaryNav.classList.contains("open") &&
+        !primaryNav.contains(e.target) &&
+        !menuBtn.contains(e.target)
+      ) {
         closeMobileMenu();
       }
     });
   }
 
-  // 2. Service Cards -> Pre-select Consultation Form
+  // --------------------------------------------------------------------------
+  // 2. Render 15-Year Heritage Milestones, Disciplines, Testimonials & FAQ
+  // --------------------------------------------------------------------------
+  const milestonesBox = document.getElementById("heritage-milestones-list");
+  if (milestonesBox && Array.isArray(DATA.heritageMilestones)) {
+    milestonesBox.innerHTML = DATA.heritageMilestones
+      .map(
+        (m) => `
+        <div class="milestone-item">
+          <span class="milestone-year" dir="ltr">${m.year}</span>
+          <div>
+            <div class="milestone-title">${m.title}</div>
+            <div class="milestone-desc">${m.desc}</div>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  const disciplinesBox = document.getElementById("disciplines-grid-container");
+  if (disciplinesBox && Array.isArray(DATA.disciplines)) {
+    disciplinesBox.innerHTML = DATA.disciplines
+      .map(
+        (d) => `
+        <article class="discipline-card">
+          <div class="discipline-top">
+            <span class="discipline-code">قطاع ${d.code}</span>
+            <span class="discipline-tags">${d.tags}</span>
+          </div>
+          <h4 class="discipline-name">${d.name}</h4>
+          <p class="discipline-detail">${d.detail}</p>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  const testimonialsBox = document.getElementById("testimonials-container");
+  if (testimonialsBox && Array.isArray(DATA.testimonials)) {
+    testimonialsBox.innerHTML = DATA.testimonials
+      .map(
+        (t) => `
+        <article class="testimonial-card">
+          <p class="testimonial-quote">«${t.quote}»</p>
+          <div>
+            <div class="testimonial-author">${t.author}</div>
+            <div class="testimonial-affil">${t.affiliation}</div>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  const faqBox = document.getElementById("faq-accordion-container");
+  if (faqBox && Array.isArray(DATA.faqs)) {
+    faqBox.innerHTML = DATA.faqs
+      .map(
+        (f, i) => `
+        <details class="faq-item" id="faq-item-${i}" ${i === 0 ? "open" : ""}>
+          <summary class="faq-question">
+            <span>${f.q}</span>
+            <span class="faq-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-answer">${f.a}</div>
+        </details>
+      `
+      )
+      .join("");
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. Service Cards -> Pre-select Consultation Form
+  // --------------------------------------------------------------------------
   const consultServiceSelect = document.getElementById("consult-service");
+  function jumpToConsultation(serviceName) {
+    if (consultServiceSelect && serviceName) {
+      const exists = Array.from(consultServiceSelect.options).some(
+        (opt) => opt.value === serviceName || opt.text === serviceName
+      );
+      if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = serviceName;
+        opt.textContent = serviceName;
+        consultServiceSelect.appendChild(opt);
+      }
+      consultServiceSelect.value = serviceName;
+    }
+    const section = document.getElementById("consultation");
+    if (section) section.scrollIntoView({ behavior: "smooth" });
+  }
+
   document.querySelectorAll("[data-service]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const targetService = btn.getAttribute("data-service");
-      if (consultServiceSelect && targetService) {
-        consultServiceSelect.value = targetService;
-      }
-      const section = document.getElementById("consultation");
-      if (section) section.scrollIntoView({ behavior: "smooth" });
+      jumpToConsultation(btn.getAttribute("data-service"));
     });
   });
 
-  // 3. Researcher Lab Tabs
+  // --------------------------------------------------------------------------
+  // 4. Interactive Researcher Lab (4 Tools)
+  // --------------------------------------------------------------------------
   const labTabs = document.querySelectorAll(".lab-tab");
   const panels = {
     stat: document.getElementById("tab-panel-stat"),
+    sample: document.getElementById("tab-panel-sample"),
     scopus: document.getElementById("tab-panel-scopus"),
     timeline: document.getElementById("tab-panel-timeline"),
   };
@@ -68,7 +247,7 @@
     });
   });
 
-  // 4. Tool 1: Statistical Test Selection Advisor
+  // Tool 1: Statistical Test Selection Advisor
   const goalEl = document.getElementById("stat-goal-select");
   const distEl = document.getElementById("stat-dist-select");
   const sampleEl = document.getElementById("stat-sample-select");
@@ -213,7 +392,11 @@
       <div class="action-row">
         <button type="button" class="btn btn-primary btn-sm" id="btn-copy-stat-just">نسخ نص التبرير المنهجي</button>
         <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
-          "السلام عليكم مكتب أبحاث، أرغب باستشارة لتنفيذ التحليل الإحصائي وتفسير النتائج (" + rec.test + " - " + rec.software + ")."
+          "السلام عليكم مكتب أبحاث، أرغب باستشارة لتنفيذ التحليل الإحصائي وتفسير النتائج (" +
+            rec.test +
+            " - " +
+            rec.software +
+            ")."
         )}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">اطلب تنفيذ هذا التحليل عبر واتساب</a>
       </div>
     `;
@@ -222,10 +405,7 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
         navigator.clipboard.writeText(rec.justification).then(() => {
-          copyBtn.textContent = "تم نسخ التبرير بنجاح ✓";
-          setTimeout(() => {
-            copyBtn.textContent = "نسخ نص التبرير المنهجي";
-          }, 2200);
+          showToast("تم نسخ نص التبرير المنهجي ✓");
         });
       });
     }
@@ -236,7 +416,80 @@
   });
   updateStatAdvisor();
 
-  // 5. Tool 2: 10-Point Scopus Readiness Checker
+  // Tool 2: Sample Size Calculator (Stephen Thompson & Cochran)
+  const popInput = document.getElementById("sample-pop-input");
+  const confSelect = document.getElementById("sample-conf-select");
+  const errSelect = document.getElementById("sample-err-select");
+  const sampleOut = document.getElementById("sample-size-output");
+
+  function computeSampleSize() {
+    if (!popInput || !confSelect || !errSelect || !sampleOut) return;
+    const N = Math.max(0, parseInt(popInput.value, 10) || 0);
+    const conf = parseFloat(confSelect.value) || 0.95;
+    const d = parseFloat(errSelect.value) || 0.05;
+    const p = 0.5;
+    const zMap = { "0.95": 1.96, "0.99": 2.576, "0.90": 1.645 };
+    const z = zMap[confSelect.value] || 1.96;
+    const confPct = Math.round(conf * 100);
+    const errPct = Math.round(d * 100);
+
+    let n = 0;
+    let formulaName = "";
+    let paragraph = "";
+
+    if (N > 0) {
+      const numerator = N * p * (1 - p);
+      const denominator = (N - 1) * ((d * d) / (z * z)) + p * (1 - p);
+      n = Math.ceil(numerator / denominator);
+      formulaName = "معادلة ستيفن ثامبسون (Stephen Thompson, 2012) للمجتمعات المعلومة";
+      paragraph = `تم تحديد الحد الأدنى لحجم العينة الممثلة لمجتمع الدراسة البالغ (${N.toLocaleString("en-US")}) مفردة بالاعتماد على معادلة ستيفن ثامبسون (Thompson, 2012) عند مستوى ثقة (${confPct}%) ودرجة معيارية (Z = ${z}) وهامش خطأ مسموح به (${errPct}%) ونسبة توفر الخاصية (p = 0.50)، ليبلغ حجم العينة المطلوب إحصائياً (${n.toLocaleString("en-US")}) مفردة على الأقل.`;
+    } else {
+      n = Math.ceil((z * z * p * (1 - p)) / (d * d));
+      formulaName = "معادلة كوكران (Cochran, 1977) للمجتمعات الكبيرة أو غير المحددة";
+      paragraph = `نظراً لكون حجم مجتمع الدراسة الأصلي كبيراً وغير محدد بدقة، تم احتساب الحد الأدنى لحجم العينة الممثلة وفق معادلة كوكران (Cochran, 1977) عند مستوى ثقة (${confPct}%) ودرجة معيارية (Z = ${z}) وهامش خطأ (${errPct}%)، ليبلغ حجم العينة المطلوب إحصائياً (${n.toLocaleString("en-US")}) مفردة.`;
+    }
+
+    const recommendedDist = Math.ceil(n * 1.15);
+
+    sampleOut.innerHTML = `
+      <div style="font-size:0.82rem;font-weight:700;color:var(--ink-muted);">الحد الأدنى الإحصائي المعتمد لحجم العينة (n):</div>
+      <div class="sample-kpi-row">
+        <div class="sample-kpi-number" dir="ltr">${n.toLocaleString("en-US")} مفردة</div>
+        <div>
+          <div style="font-weight:800;font-size:0.95rem;color:var(--ink-primary);">${formulaName}</div>
+          <div style="font-size:0.84rem;color:var(--ink-secondary);">نصيحة ميدانية: يُفضّل توزيع <strong>${recommendedDist.toLocaleString("en-US")}</strong> استبانة (+15% احتياطي) لتعويض الاستبانات غير المكتملة.</div>
+        </div>
+      </div>
+      <p style="font-size:0.92rem;color:var(--ink-secondary);margin-bottom:1rem;">
+        <strong style="color:var(--ink-primary);">فقرة التوثيق الجاهزة للفصل الثالث (مجتمع وعينة الدراسة):</strong><br/>
+        «${paragraph}»
+      </p>
+      <div class="action-row">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-copy-sample-text">نسخ فقرة توثيق العينة</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-consult-sample">طلب تحكيم الأداة والتحليل الإحصائي</button>
+      </div>
+    `;
+
+    document.getElementById("btn-copy-sample-text")?.addEventListener("click", () => {
+      navigator.clipboard.writeText(paragraph).then(() => {
+        showToast("تم نسخ فقرة توثيق حجم العينة بنجاح ✓");
+      });
+    });
+
+    document.getElementById("btn-consult-sample")?.addEventListener("click", () => {
+      jumpToConsultation("التحليل الإحصائي وتفسير النتائج (SPSS / SmartPLS / AMOS)");
+    });
+  }
+
+  [popInput, confSelect, errSelect].forEach((el) => {
+    if (el) {
+      el.addEventListener("input", computeSampleSize);
+      el.addEventListener("change", computeSampleSize);
+    }
+  });
+  computeSampleSize();
+
+  // Tool 3: 10-Point Scopus Readiness Checker
   const SCOPUS_CRITERIA = [
     "التحقق من استمرار فهرسة المجلة برقم ISSN داخل موقع Scopus أو Master Journal List الرسمي.",
     "التأكد من الدخول للرابط الرسمي للمجلة من داخل المستوعب لتجنب المواقع المختطفة (Hijacked).",
@@ -304,7 +557,7 @@
     });
   }
 
-  // 6. Tool 3: Academic Milestone Timeline Planner
+  // Tool 4: Academic Milestone Timeline Planner
   const tlTypeEl = document.getElementById("tl-project-type");
   const tlWeeksEl = document.getElementById("tl-weeks-input");
   const tlOutput = document.getElementById("timeline-output");
@@ -331,9 +584,13 @@
     let cursor = 1;
     tlOutput.innerHTML = phases
       .map((ph, idx) => {
-        const span = idx === phases.length - 1 ? Math.max(1, totalWeeks - cursor + 1) : Math.max(1, Math.round(totalWeeks * ph.pct));
+        const span =
+          idx === phases.length - 1
+            ? Math.max(1, totalWeeks - cursor + 1)
+            : Math.max(1, Math.round(totalWeeks * ph.pct));
         const endWeek = Math.min(totalWeeks, cursor + span - 1);
-        const label = cursor === endWeek ? `الأسبوع ${cursor}` : `من الأسبوع ${cursor} إلى ${endWeek}`;
+        const label =
+          cursor === endWeek ? `الأسبوع ${cursor}` : `من الأسبوع ${cursor} إلى ${endWeek}`;
         cursor = endWeek + 1;
         return `
         <div class="timeline-step">
@@ -350,28 +607,753 @@
   if (tlWeeksEl) tlWeeksEl.addEventListener("input", renderTimeline);
   renderTimeline();
 
-  // 7. Consultation Form -> Direct WhatsApp Composer
+  // --------------------------------------------------------------------------
+  // 5. Academic Blog Section + Full Article Reader Modal
+  // --------------------------------------------------------------------------
+  let activeBlogCat = "all";
+  let blogQuery = "";
+
+  const blogCatPillsBox = document.getElementById("blog-category-pills");
+  const blogSearchInput = document.getElementById("blog-search-input");
+  const blogFeaturedSlot = document.getElementById("blog-featured-slot");
+  const blogCardsGrid = document.getElementById("blog-cards-grid");
+
+  function renderBlogPills() {
+    if (!blogCatPillsBox || !Array.isArray(DATA.blogCategories)) return;
+    blogCatPillsBox.innerHTML = DATA.blogCategories
+      .map(
+        (c) => `
+        <button type="button" class="filter-pill ${c.id === activeBlogCat ? "active" : ""}" id="blog-pill-${c.id}" data-blog-cat="${c.id}">
+          ${c.label}
+        </button>
+      `
+      )
+      .join("");
+    blogCatPillsBox.querySelectorAll("[data-blog-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeBlogCat = btn.getAttribute("data-blog-cat") || "all";
+        renderBlogPills();
+        renderBlogSection();
+      });
+    });
+  }
+
+  function renderBlogSection() {
+    if (!blogCardsGrid || !Array.isArray(DATA.blogPosts)) return;
+    const bag = getSavedBag();
+    const q = blogQuery.trim().toLowerCase();
+
+    const filtered = DATA.blogPosts.filter((p) => {
+      const catOk = activeBlogCat === "all" || p.category === activeBlogCat;
+      if (!catOk) return false;
+      if (!q) return true;
+      const hay = `${p.title} ${p.excerpt} ${p.categoryLabel}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    // Show featured card when viewing 'all' with no search query
+    const showFeatured = activeBlogCat === "all" && !q && filtered.length > 0;
+    const featuredPost = showFeatured ? filtered.find((p) => p.featured) || filtered[0] : null;
+    const gridPosts = featuredPost
+      ? filtered.filter((p) => p.id !== featuredPost.id)
+      : filtered;
+
+    if (blogFeaturedSlot) {
+      if (featuredPost) {
+        const isSaved = bag.posts.includes(featuredPost.id);
+        blogFeaturedSlot.innerHTML = `
+          <article class="blog-featured-card">
+            <div class="blog-featured-media">
+              <img src="assets/journal-illustration.jpg" alt="${featuredPost.title}" />
+            </div>
+            <div class="blog-featured-content">
+              <div>
+                <div class="blog-meta-row">
+                  <span class="blog-cat-badge">مقال مرجعي مميز • ${featuredPost.categoryLabel}</span>
+                  <span class="blog-read-meta">${featuredPost.readTime} • ${featuredPost.date}</span>
+                </div>
+                <h3 class="blog-featured-title">${featuredPost.title}</h3>
+                <p class="blog-card-excerpt" style="margin-bottom:0.9rem;">${featuredPost.excerpt}</p>
+                <div style="font-size:0.83rem;color:var(--ink-muted);">إعداد: ${featuredPost.author}</div>
+              </div>
+              <div class="action-row" style="justify-content:space-between;padding-top:0.85rem;border-top:1px solid var(--line-hairline);">
+                <button type="button" class="btn btn-primary btn-sm" data-open-post="${featuredPost.id}" id="btn-read-featured-post">
+                  قراءة المقال المرجعي كاملاً ←
+                </button>
+                <button type="button" class="bookmark-btn ${isSaved ? "is-saved" : ""}" data-save-post="${featuredPost.id}">
+                  ${isSaved ? "★ محفوظ في حقيبتي" : "☆ حفظ في حقيبتي"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      } else {
+        blogFeaturedSlot.innerHTML = "";
+      }
+    }
+
+    if (gridPosts.length === 0 && !featuredPost) {
+      blogCardsGrid.innerHTML = `
+        <div class="empty-filter-state">
+          لا توجد مقالات مطابقة لعبارة البحث الحالية. جرّب اختيار تصنيف «جميع المقالات» أو مسح خانة البحث.
+        </div>
+      `;
+    } else {
+      blogCardsGrid.innerHTML = gridPosts
+        .map((post) => {
+          const isSaved = bag.posts.includes(post.id);
+          return `
+            <article class="blog-card">
+              <div>
+                <div class="blog-meta-row">
+                  <span class="blog-cat-badge">${post.categoryLabel}</span>
+                  <span class="blog-read-meta">${post.readTime}</span>
+                </div>
+                <h3 class="blog-card-title">${post.title}</h3>
+                <p class="blog-card-excerpt">${post.excerpt}</p>
+              </div>
+              <div class="blog-card-footer">
+                <button type="button" class="service-link" data-open-post="${post.id}" id="open-post-${post.id}">
+                  اقرأ المقال كاملاً ←
+                </button>
+                <button type="button" class="bookmark-btn ${isSaved ? "is-saved" : ""}" data-save-post="${post.id}">
+                  ${isSaved ? "★ محفوظ" : "☆ حفظ"}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Bind open & bookmark handlers
+    document.querySelectorAll("[data-open-post]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openArticleReader(btn.getAttribute("data-open-post"));
+      });
+    });
+    document.querySelectorAll("[data-save-post]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleSavedItem("post", btn.getAttribute("data-save-post"));
+      });
+    });
+  }
+
+  if (blogSearchInput) {
+    blogSearchInput.addEventListener("input", () => {
+      blogQuery = blogSearchInput.value || "";
+      renderBlogSection();
+    });
+  }
+
+  // Full Article Reader Modal Logic
+  const readerModal = document.getElementById("article-reader-modal");
+  const closeReaderBtn = document.getElementById("close-article-reader");
+  const readerBookmarkBtn = document.getElementById("reader-bookmark-btn");
+  const readerShareWaBtn = document.getElementById("reader-share-wa-btn");
+  const readerConsultBtn = document.getElementById("reader-consult-cta-btn");
+  let currentOpenPost = null;
+
+  function openArticleReader(postId) {
+    if (!readerModal || !Array.isArray(DATA.blogPosts)) return;
+    const post = DATA.blogPosts.find((p) => p.id === postId);
+    if (!post) return;
+    currentOpenPost = post;
+
+    document.getElementById("reader-article-cat").textContent = post.categoryLabel;
+    document.getElementById("reader-article-readtime").textContent = `${post.readTime} • ${post.date}`;
+    document.getElementById("reader-article-title").textContent = post.title;
+    document.getElementById("reader-article-byline").textContent = `إعداد: ${post.author} — مكتب أبحاث للخدمات الأكاديمية (بغداد)`;
+
+    const takeawaysEl = document.getElementById("reader-article-takeaways");
+    if (takeawaysEl) {
+      takeawaysEl.innerHTML = (post.keyTakeaways || [])
+        .map((item) => `<li>${item}</li>`)
+        .join("");
+    }
+
+    const sectionsEl = document.getElementById("reader-article-sections");
+    if (sectionsEl) {
+      sectionsEl.innerHTML = (post.sections || [])
+        .map((sec) => {
+          let content = "";
+          if (sec.body) content += `<p>${sec.body}</p>`;
+          if (Array.isArray(sec.bullets)) {
+            content += `<ul>${sec.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`;
+          }
+          return `
+            <div class="article-section-block">
+              <h3>${sec.heading}</h3>
+              ${content}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    syncReaderBookmarkBtn();
+    readerModal.hidden = false;
+    document.body.classList.add("modal-open");
+    readerModal.querySelector(".article-modal-card")?.scrollTo(0, 0);
+
+    try {
+      history.replaceState(null, "", `#post-${post.id}`);
+    } catch (_) {}
+  }
+
+  function syncReaderBookmarkBtn() {
+    if (!readerBookmarkBtn || !currentOpenPost) return;
+    const isSaved = getSavedBag().posts.includes(currentOpenPost.id);
+    readerBookmarkBtn.classList.toggle("is-saved", isSaved);
+    readerBookmarkBtn.textContent = isSaved ? "★ محفوظ في حقيبتي" : "☆ حفظ في حقيبتي";
+  }
+
+  function closeArticleReader() {
+    if (!readerModal) return;
+    readerModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (window.location.hash.startsWith("#post-")) {
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (_) {}
+    }
+  }
+
+  closeReaderBtn?.addEventListener("click", closeArticleReader);
+  readerModal?.addEventListener("click", (e) => {
+    if (e.target === readerModal) closeArticleReader();
+  });
+
+  readerBookmarkBtn?.addEventListener("click", () => {
+    if (!currentOpenPost) return;
+    toggleSavedItem("post", currentOpenPost.id);
+    syncReaderBookmarkBtn();
+  });
+
+  readerShareWaBtn?.addEventListener("click", () => {
+    if (!currentOpenPost) return;
+    const shareUrl = `${window.location.origin}${window.location.pathname}#post-${currentOpenPost.id}`;
+    const text = `مقال علمي مرجعي مفيد من مدونة «مكتب أبحاث للخدمات الأكاديمية»:\n«${currentOpenPost.title}»\n${shareUrl}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  });
+
+  readerConsultBtn?.addEventListener("click", () => {
+    const topic = currentOpenPost?.consultTopic;
+    closeArticleReader();
+    jumpToConsultation(topic);
+  });
+
+  // --------------------------------------------------------------------------
+  // 6. Important Links for Researchers Hub (#researcher-links)
+  // --------------------------------------------------------------------------
+  let activeLinkCat = "all";
+  let linkQuery = "";
+
+  const linksCatPillsBox = document.getElementById("links-category-pills");
+  const linksSearchInput = document.getElementById("links-search-input");
+  const linksGridBox = document.getElementById("links-directory-container");
+
+  function renderLinksPills() {
+    if (!linksCatPillsBox || !Array.isArray(DATA.linkCategories)) return;
+    linksCatPillsBox.innerHTML = DATA.linkCategories
+      .map(
+        (c) => `
+        <button type="button" class="filter-pill ${c.id === activeLinkCat ? "active" : ""}" id="link-pill-${c.id}" data-link-cat="${c.id}">
+          ${c.label}
+        </button>
+      `
+      )
+      .join("");
+    linksCatPillsBox.querySelectorAll("[data-link-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeLinkCat = btn.getAttribute("data-link-cat") || "all";
+        renderLinksPills();
+        renderLinksDirectory();
+      });
+    });
+  }
+
+  function renderLinksDirectory() {
+    if (!linksGridBox || !Array.isArray(DATA.importantLinks)) return;
+    const bag = getSavedBag();
+    const q = linkQuery.trim().toLowerCase();
+
+    const filtered = DATA.importantLinks.filter((item) => {
+      const catOk = activeLinkCat === "all" || item.category === activeLinkCat;
+      if (!catOk) return false;
+      if (!q) return true;
+      const hay = `${item.name} ${item.domain} ${item.desc} ${item.badge} ${item.categoryLabel}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (filtered.length === 0) {
+      linksGridBox.innerHTML = `
+        <div class="empty-filter-state">
+          لم يتم العثور على رابط مطابق للبحث الحالي. جرّب اختيار «جميع الروابط» أو البحث بكلمة أخرى.
+        </div>
+      `;
+      return;
+    }
+
+    linksGridBox.innerHTML = filtered
+      .map((item) => {
+        const isSaved = bag.links.includes(item.id);
+        return `
+          <article class="resource-link-card">
+            <div>
+              <div class="resource-top-row">
+                <span class="resource-badge">${item.badge}</span>
+                <button type="button" class="bookmark-btn ${isSaved ? "is-saved" : ""}" data-save-link="${item.id}">
+                  ${isSaved ? "★ محفوظ" : "☆ حفظ"}
+                </button>
+              </div>
+              <h3 class="resource-title">${item.name}</h3>
+              <span class="resource-domain" dir="ltr">${item.domain}</span>
+              <p class="resource-desc">${item.desc}</p>
+            </div>
+            <div class="resource-footer">
+              <span style="font-size:0.76rem;color:var(--ink-muted);">${item.categoryLabel}</span>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="resource-open-link" id="visit-${item.id}">
+                <span>زيارة البوابة الرسمية</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    linksGridBox.querySelectorAll("[data-save-link]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleSavedItem("link", btn.getAttribute("data-save-link"));
+      });
+    });
+  }
+
+  if (linksSearchInput) {
+    linksSearchInput.addEventListener("input", () => {
+      linkQuery = linksSearchInput.value || "";
+      renderLinksDirectory();
+    });
+  }
+
+  renderBlogPills();
+  renderBlogSection();
+  renderLinksPills();
+  renderLinksDirectory();
+
+  // --------------------------------------------------------------------------
+  // 7. Non-Mandatory Visitor Registration & Researcher Membership System
+  // --------------------------------------------------------------------------
+  const membershipModal = document.getElementById("membership-modal");
+  const closeMembershipBtn = document.getElementById("close-membership-modal");
+  const skipAuthBtn = document.getElementById("btn-skip-auth");
+  const registerView = document.getElementById("auth-register-view");
+  const profileView = document.getElementById("auth-profile-view");
+  const modalTitleEl = document.getElementById("membership-modal-title");
+  const modalSubtitleEl = document.getElementById("membership-modal-subtitle");
+
+  const authTabs = document.querySelectorAll(".auth-method-tab");
+  const phoneWrap = document.getElementById("auth-field-phone-wrap");
+  const emailWrap = document.getElementById("auth-field-email-wrap");
+  const emailLabel = document.getElementById("auth-email-label");
+  const emailInput = document.getElementById("auth-email-input");
+  const phoneInput = document.getElementById("auth-phone-input");
+  const countryCodeSelect = document.getElementById("auth-country-code");
+  const nameInput = document.getElementById("auth-fullname");
+  const rankSelect = document.getElementById("auth-rank");
+  const specialtyInput = document.getElementById("auth-specialty");
+  const authErrorBox = document.getElementById("auth-error-box");
+  const authForm = document.getElementById("researcher-auth-form");
+  const googleQuickBtn = document.getElementById("btn-google-quick-auth");
+
+  let activeAuthMethod = "phone";
+
+  function setAuthMethod(method) {
+    activeAuthMethod = method;
+    if (authErrorBox) authErrorBox.hidden = true;
+
+    authTabs.forEach((t) => {
+      const isAct = t.getAttribute("data-auth-method") === method;
+      t.classList.toggle("active", isAct);
+      t.setAttribute("aria-selected", String(isAct));
+    });
+
+    if (method === "phone") {
+      if (phoneWrap) phoneWrap.hidden = false;
+      if (emailWrap) emailWrap.hidden = true;
+      phoneInput?.focus();
+    } else if (method === "email") {
+      if (phoneWrap) phoneWrap.hidden = true;
+      if (emailWrap) emailWrap.hidden = false;
+      if (emailLabel) emailLabel.textContent = "البريد الإلكتروني الأكاديمي أو الشخصي";
+      if (emailInput) emailInput.placeholder = "name@university.edu.iq";
+      emailInput?.focus();
+    } else if (method === "google") {
+      if (phoneWrap) phoneWrap.hidden = true;
+      if (emailWrap) emailWrap.hidden = false;
+      if (emailLabel) emailLabel.textContent = "اختر أو أدخل بريد حسابك في Google (Gmail) للتفعيل الفوري";
+      if (emailInput) emailInput.placeholder = "your.account@gmail.com";
+      emailInput?.focus();
+    }
+  }
+
+  authTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      setAuthMethod(tab.getAttribute("data-auth-method") || "phone");
+    });
+  });
+
+  googleQuickBtn?.addEventListener("click", () => {
+    setAuthMethod("google");
+    if (nameInput && !nameInput.value.trim()) {
+      nameInput.focus();
+    } else {
+      emailInput?.focus();
+    }
+  });
+
+  function openMembershipModal() {
+    if (!membershipModal) return;
+    syncMemberUI();
+    membershipModal.hidden = false;
+    document.body.classList.add("modal-open");
+  }
+
+  function dismissMembershipModal() {
+    if (!membershipModal) return;
+    membershipModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    try {
+      sessionStorage.setItem(SESSION_GATE_DISMISSED, "1");
+    } catch (_) {}
+  }
+
+  closeMembershipBtn?.addEventListener("click", dismissMembershipModal);
+  skipAuthBtn?.addEventListener("click", () => {
+    dismissMembershipModal();
+    showToast("يمكنك تصفح كامل الموقع بحرية، والتسجيل متاح في أي وقت من أعلى الصفحة.");
+  });
+  membershipModal?.addEventListener("click", (e) => {
+    if (e.target === membershipModal) dismissMembershipModal();
+  });
+
+  // Trigger buttons across page
+  [
+    "header-member-btn",
+    "topbar-join-club-btn",
+    "hero-join-club-btn",
+    "heritage-join-btn",
+    "inline-open-auth-btn",
+    "consult-open-auth-btn",
+  ].forEach((id) => {
+    document.getElementById(id)?.addEventListener("click", openMembershipModal);
+  });
+
+  function syncMemberUI() {
+    const member = getMember();
+    const bag = getSavedBag();
+    const totalSaved = bag.posts.length + bag.links.length;
+
+    const headerBtn = document.getElementById("header-member-btn");
+    const headerAvatar = document.getElementById("header-member-avatar");
+    const headerLabel = document.getElementById("header-member-label");
+    const headerCount = document.getElementById("header-saved-count");
+    const consultBannerText = document.getElementById("consult-member-banner-text");
+    const consultOpenBtn = document.getElementById("consult-open-auth-btn");
+    const inlineCtaBox = document.getElementById("inline-club-cta-box");
+
+    if (headerCount) {
+      headerCount.hidden = totalSaved === 0;
+      headerCount.textContent = String(totalSaved);
+    }
+
+    if (member) {
+      headerBtn?.classList.add("is-logged-in");
+      const firstChar = (member.name || "ب").trim().charAt(0);
+      if (headerAvatar) headerAvatar.textContent = firstChar;
+      const shortName = (member.name || "عضو الباحثين").split(" ").slice(0, 2).join(" ");
+      if (headerLabel) headerLabel.textContent = shortName;
+
+      // Switch modal to Profile & Saved Bag View
+      if (registerView) registerView.hidden = true;
+      if (profileView) profileView.hidden = false;
+      if (modalTitleEl) modalTitleEl.textContent = `مرحباً بك، ${member.name}`;
+      if (modalSubtitleEl) {
+        modalSubtitleEl.textContent =
+          "عضويتك في نادي الباحثين مفعّلة؛ يصلك جديد المكتب وكود الخصم (15%) مفعّل تلقائياً على طلباتك.";
+      }
+
+      document.getElementById("profile-member-name").textContent = member.name;
+      document.getElementById("profile-member-meta").textContent = `${member.rank}${
+        member.specialty ? " • " + member.specialty : ""
+      } (${member.contactDisplay})`;
+      document.getElementById("profile-member-id").textContent = member.memberId;
+
+      // Pre-fill consultation form
+      const consultNameEl = document.getElementById("consult-name");
+      if (consultNameEl && !consultNameEl.value) consultNameEl.value = member.name;
+      const consultFieldEl = document.getElementById("consult-field");
+      if (consultFieldEl && !consultFieldEl.value && member.specialty) {
+        consultFieldEl.value = member.specialty;
+      }
+
+      if (consultBannerText) {
+        consultBannerText.textContent = `✓ عضويتك مفعّلة (${member.memberId}) — سيتم إرفاق كود خصم الأعضاء 15% (ABHATH15) تلقائياً بطلبك.`;
+      }
+      if (consultOpenBtn) consultOpenBtn.textContent = "عرض حقيبتي الأكاديمية";
+
+      if (inlineCtaBox) {
+        inlineCtaBox.innerHTML = `
+          <div style="font-size:0.8rem;color:var(--gold-on-navy);font-weight:700;margin-bottom:0.25rem;">عضويتك مفعّلة بنجاح</div>
+          <div style="font-family:var(--font-heading);font-size:1.35rem;font-weight:900;color:#fff;margin-bottom:0.35rem;" dir="ltr">ABHATH15 (-15%)</div>
+          <div style="font-size:0.8rem;color:var(--ink-navy-muted);margin-bottom:0.85rem;">رقم العضوية: <span dir="ltr">${member.memberId}</span></div>
+          <button type="button" class="btn btn-gold btn-sm" id="inline-view-bag-btn" style="width:100%;">فتح حقيبتي الأكاديمية (${totalSaved})</button>
+        `;
+        document.getElementById("inline-view-bag-btn")?.addEventListener("click", openMembershipModal);
+      }
+
+      renderProfileSavedList(bag);
+    } else {
+      headerBtn?.classList.remove("is-logged-in");
+      if (headerAvatar) headerAvatar.textContent = "ع";
+      if (headerLabel) {
+        headerLabel.innerHTML = `دخول<span class="member-btn-text-long"> الباحث</span>`;
+      }
+      if (registerView) registerView.hidden = false;
+      if (profileView) profileView.hidden = true;
+      if (modalTitleEl) {
+        modalTitleEl.textContent = "سجّل حسابك الأكاديمي مجاناً وابقَ على اطلاع دائم";
+      }
+      if (modalSubtitleEl) {
+        modalSubtitleEl.textContent =
+          "التسجيل غير إلزامي لتصفح الموقع، لكنه يضمن وصول تحديثات مجلات Scopus، والأدلة العلمية الجديدة، وكود خصم الأعضاء الفوري (15%) إليك أولاً بأول.";
+      }
+      if (consultBannerText) {
+        consultBannerText.textContent = "هل ترغب بالحصول على كود خصم 15% فوري على استشارتك؟";
+      }
+      if (consultOpenBtn) consultOpenBtn.textContent = "تفعيل عضوية الباحث";
+    }
+  }
+
+  function renderProfileSavedList(bag) {
+    const listEl = document.getElementById("profile-saved-list");
+    if (!listEl) return;
+
+    const rows = [];
+    (bag.posts || []).forEach((pid) => {
+      const p = (DATA.blogPosts || []).find((x) => x.id === pid);
+      if (p) {
+        rows.push(`
+          <div class="saved-item-row">
+            <span style="font-weight:700;">مقال: ${p.title}</span>
+            <button type="button" class="service-link" data-bag-open-post="${p.id}" style="flex-shrink:0;">قراءة ←</button>
+          </div>
+        `);
+      }
+    });
+    (bag.links || []).forEach((lid) => {
+      const l = (DATA.importantLinks || []).find((x) => x.id === lid);
+      if (l) {
+        rows.push(`
+          <div class="saved-item-row">
+            <span style="font-weight:700;">مرصد: ${l.name}</span>
+            <a href="${l.url}" target="_blank" rel="noopener" class="service-link" style="flex-shrink:0;">فتح ↗</a>
+          </div>
+        `);
+      }
+    });
+
+    if (rows.length === 0) {
+      listEl.innerHTML = `
+        <div style="font-size:0.84rem;color:var(--ink-muted);padding:0.85rem;background:var(--bg-page);border-radius:10px;">
+          لم تحفظ أي مقال أو رابط بعد؛ اضغط «☆ حفظ» على أي مقال في المدونة أو أي رابط في بوابة الباحثين ليظهر هنا دائماً.
+        </div>
+      `;
+    } else {
+      listEl.innerHTML = rows.join("");
+      listEl.querySelectorAll("[data-bag-open-post]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pid = btn.getAttribute("data-bag-open-post");
+          dismissMembershipModal();
+          openArticleReader(pid);
+        });
+      });
+    }
+  }
+
+  // Handle Member Registration Submit
+  if (authForm) {
+    authForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = (nameInput?.value || "").trim();
+      const rank = rankSelect?.value || "باحث أكاديمي";
+      const specialty = (specialtyInput?.value || "").trim();
+
+      if (name.length < 3) {
+        if (authErrorBox) {
+          authErrorBox.textContent = "يرجى إدخال الاسم الكريم أو اللقب العلمي (3 أحرف على الأقل).";
+          authErrorBox.hidden = false;
+        }
+        nameInput?.focus();
+        return;
+      }
+
+      let contactValue = "";
+      let methodLabel = "";
+
+      if (activeAuthMethod === "phone") {
+        const rawDigits = (phoneInput?.value || "").replace(/[^\d]/g, "");
+        if (rawDigits.length < 8) {
+          if (authErrorBox) {
+            authErrorBox.textContent = "يرجى إدخال رقم هاتف صحيح لتفعيل العضوية واستلام التحديثات.";
+            authErrorBox.hidden = false;
+          }
+          phoneInput?.focus();
+          return;
+        }
+        const prefix = countryCodeSelect?.value || "+964";
+        const cleanedLocal = rawDigits.startsWith("0") ? rawDigits.slice(1) : rawDigits;
+        contactValue = `${prefix}${cleanedLocal}`;
+        methodLabel = "رقم الهاتف / واتساب";
+      } else {
+        const mail = (emailInput?.value || "").trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(mail)) {
+          if (authErrorBox) {
+            authErrorBox.textContent = "يرجى إدخال عنوان بريد إلكتروني صحيح.";
+            authErrorBox.hidden = false;
+          }
+          emailInput?.focus();
+          return;
+        }
+        contactValue = mail;
+        methodLabel = activeAuthMethod === "google" ? "حساب Google" : "البريد الإلكتروني";
+      }
+
+      const randNum = Math.floor(1000 + Math.random() * 9000);
+      const memberObj = {
+        memberId: `ABH-2027-${randNum}`,
+        name,
+        rank,
+        specialty,
+        method: methodLabel,
+        contactDisplay: contactValue,
+        discountCode: "ABHATH15",
+        joinedAt: new Date().toISOString().slice(0, 10),
+      };
+
+      saveMember(memberObj);
+      syncMemberUI();
+      showToast(`أهلاً بك في نادي الباحثين! تم تفعيل كود الخصم ABHATH15 (15%) ✓`);
+
+      // Non-blocking background lead dispatch to office official email
+      try {
+        fetch(LEAD_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `عضو جديد في نادي الباحثين (${memberObj.memberId}) — ${name}`,
+            رقم_العضوية: memberObj.memberId,
+            الاسم_واللقب: name,
+            طريقة_التسجيل: methodLabel,
+            بيانات_التواصل: contactValue,
+            الدرجة_العلمية: rank,
+            التخصص_أو_الجامعة: specialty || "غير محدد",
+            كود_الخصم: "ABHATH15 (15%)",
+          }),
+        }).catch(() => {});
+      } catch (_) {}
+    });
+  }
+
+  document.getElementById("btn-copy-vip-code")?.addEventListener("click", () => {
+    navigator.clipboard.writeText("ABHATH15").then(() => {
+      showToast("تم نسخ كود خصم الأعضاء (ABHATH15) ✓");
+    });
+  });
+
+  document.getElementById("btn-vip-whatsapp-consult")?.addEventListener("click", () => {
+    dismissMembershipModal();
+  });
+
+  document.getElementById("btn-logout-member")?.addEventListener("click", () => {
+    clearMember();
+    syncMemberUI();
+    showToast("تم تسجيل الخروج من حساب الباحث");
+  });
+
+  // Global ESC key closes open modal
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (readerModal && !readerModal.hidden) closeArticleReader();
+      else if (membershipModal && !membershipModal.hidden) dismissMembershipModal();
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // 8. Consultation Form -> Direct WhatsApp Composer (Auto-attaches Member Discount)
+  // --------------------------------------------------------------------------
   const consultForm = document.getElementById("consultation-form");
   if (consultForm) {
     consultForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = (document.getElementById("consult-name")?.value || "").trim() || "باحث أكاديمي";
+      const member = getMember();
+      const name =
+        (document.getElementById("consult-name")?.value || "").trim() ||
+        member?.name ||
+        "باحث أكاديمي";
       const stage = document.getElementById("consult-stage")?.value || "";
       const service = document.getElementById("consult-service")?.value || "";
-      const field = (document.getElementById("consult-field")?.value || "").trim() || "غير محدد";
+      const field =
+        (document.getElementById("consult-field")?.value || "").trim() ||
+        member?.specialty ||
+        "غير محدد";
       const notes = (document.getElementById("consult-notes")?.value || "").trim();
 
       let message =
-        `السلام عليكم «مكتب أبحاث للخدمات الأكاديمية» 🎓\n` +
+        `السلام عليكم «مكتب أبحاث للخدمات الأكاديمية»\n` +
         `أرغب بطلب استشارة عبر البوابة الرسمية:\n` +
         `• الاسم: ${name}\n` +
         `• المرحلة/الغرض: ${stage}\n` +
         `• التخصص الدقيق: ${field}\n` +
         `• الخدمة المطلوبة: ${service}`;
+
+      if (member) {
+        message += `\n• عضوية نادي الباحثين: ${member.memberId} (كود الخصم الفعّال: ABHATH15 — 15%)`;
+      }
       if (notes) {
         message += `\n• تفاصيل إضافية: ${notes}`;
       }
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
     });
+  }
+
+  // --------------------------------------------------------------------------
+  // 9. Initialization: Deep-link Article Hash & Gentle Non-Mandatory Gate Prompt
+  // --------------------------------------------------------------------------
+  syncMemberUI();
+
+  const initialHash = window.location.hash || "";
+  if (initialHash.startsWith("#post-")) {
+    const postId = initialHash.replace("#post-", "");
+    setTimeout(() => openArticleReader(postId), 150);
+  } else if (!getMember()) {
+    let alreadyDismissed = false;
+    try {
+      alreadyDismissed = sessionStorage.getItem(SESSION_GATE_DISMISSED) === "1";
+    } catch (_) {}
+
+    if (!alreadyDismissed) {
+      setTimeout(() => {
+        const readerOpen = readerModal && !readerModal.hidden;
+        if (!getMember() && !readerOpen) {
+          openMembershipModal();
+        }
+      }, 4500);
+    }
   }
 })();
