@@ -22,6 +22,7 @@
       --gold: #facc15;
       --wa: #1ea855;
       --wa-dark: #15803d;
+      --royal: #2563eb;
       --text: #f8fafc;
       --muted: #cbd5e1;
     }
@@ -48,8 +49,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
       border-bottom: 1px solid var(--border);
     }
     .brand {
@@ -68,31 +69,64 @@
     .brand-title {
       font-family: 'Cairo', sans-serif;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1.25;
     }
     .brand-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
     .date-pill {
       font-family: 'Cairo', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       color: var(--gold);
       background: rgba(250, 204, 21, 0.14);
       border: 1px solid rgba(250, 204, 21, 0.35);
-      padding: 0.28rem 0.7rem;
+      padding: 0.28rem 0.68rem;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .hero-card {
+    .alarm-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      background: rgba(250, 204, 21, 0.11);
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      border-radius: 14px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+    .alarm-text {
+      font-size: 0.8rem;
+      color: #fef08a;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .btn-alarm {
+      background: var(--gold);
+      color: #081223;
+      border: none;
+      border-radius: 10px;
+      padding: 0.48rem 0.8rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hero-card, .studio-card {
       background: var(--bg-card);
       border: 1.5px solid rgba(250, 204, 21, 0.38);
       border-radius: 22px;
       padding: 1.15rem;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.4rem;
+    }
+    .studio-card {
+      border-color: var(--border);
     }
     .today-tag {
       display: inline-flex;
@@ -109,7 +143,7 @@
     }
     .preview-frame {
       width: 100%;
-      max-width: 310px;
+      max-width: 300px;
       margin: 0 auto 1rem;
       border-radius: 18px;
       overflow: hidden;
@@ -118,7 +152,7 @@
       background: #060d1a;
       aspect-ratio: 9 / 16;
     }
-    .preview-frame img {
+    .preview-frame img, .preview-frame canvas {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -126,7 +160,7 @@
     }
     .status-title {
       font-family: 'Cairo', sans-serif;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 900;
       line-height: 1.4;
       margin-bottom: 0.65rem;
@@ -137,7 +171,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 0.75rem 0.9rem;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-bottom: 0.95rem;
     }
@@ -151,17 +185,13 @@
       color: #ffffff;
       font-family: 'Cairo', sans-serif;
       font-weight: 900;
-      font-size: 1rem;
-      padding: 0.95rem 1.1rem;
+      font-size: 0.98rem;
+      padding: 0.92rem 1.1rem;
       border: none;
       border-radius: 14px;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(30, 168, 85, 0.35);
       margin-bottom: 0.65rem;
-      transition: transform 0.15s ease;
-    }
-    .btn-share-wa:active {
-      transform: scale(0.98);
     }
     .sub-actions {
       display: grid;
@@ -180,13 +210,13 @@
       padding: 0.65rem 0.75rem;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       text-decoration: none;
       cursor: pointer;
     }
     .how-tip {
-      margin-top: 0.85rem;
-      font-size: 0.78rem;
+      margin-top: 0.8rem;
+      font-size: 0.77rem;
       color: #94a3b8;
       text-align: center;
     }
@@ -205,9 +235,36 @@
     .toast.show {
       display: block;
     }
+    details.studio-toggle summary {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--gold);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .studio-body {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .inp {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+    }
     .gallery-hdr {
       font-family: 'Cairo', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--gold);
       margin-bottom: 0.85rem;
@@ -227,7 +284,6 @@
       justify-content: space-between;
       gap: 0.55rem;
       cursor: pointer;
-      transition: border-color 0.16s ease;
     }
     .mini-card.active {
       border-color: var(--gold);
@@ -241,13 +297,13 @@
       display: block;
     }
     .mini-meta {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--gold);
       font-weight: 700;
     }
     .mini-title {
       font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 800;
       line-height: 1.35;
     }
@@ -265,6 +321,11 @@
       </div>
       <div class="date-pill" id="baghdad-date-pill">توقيت بغداد</div>
     </header>
+
+    <div class="alarm-strip">
+      <div class="alarm-text">⏰ منبّه يومي الساعة 8:00 مساءً على هاتفك مع رابط حالة اليوم مباشرة</div>
+      <button type="button" class="btn-alarm" id="btn-install-alarm">تفعيل المنبّه</button>
+    </div>
 
     <section class="hero-card" aria-live="polite">
       <div class="today-tag" id="selected-badge">🌟 حالة اليوم الجاهزة للنشر</div>
@@ -286,11 +347,35 @@
       <div class="toast" id="status-toast"></div>
 
       <div class="how-tip">
-        💡 عند الضغط على الزر الأخضر من هاتفك: يتم نسخ النص تلقائياً وفتح قائمة المشاركة — اختر <strong>WhatsApp Business ← حالتي (My Status) ← إرسال</strong> في 3 ثوانٍ!
+        💡 المس الزر الأخضر من هاتفك ← اختر <strong>WhatsApp Business ← حالتي (My Status) ← إرسال</strong> في 3 ثوانٍ!
       </div>
     </section>
 
-    <h2 class="gallery-hdr">📅 مكتبة الحالات اليومية المصمّمة (اضغط على أي حالة لمعاينتها أو نشرها)</h2>
+    <!-- Instant Custom Status Designer -->
+    <section class="studio-card">
+      <details class="studio-toggle" id="custom-studio-details">
+        <summary>
+          <span>✨ مصمّم حالة فورية مخصّصة (إعلان قبول بحث أو عرض سريع)</span>
+          <span>▾</span>
+        </summary>
+        <div class="studio-body">
+          <input id="cst-badge" class="inp" type="text" value="بشرى قبول نشر دولي" placeholder="شارة العنوان (مثال: بشرى قبول نشر دولي)" />
+          <input id="cst-title" class="inp" type="text" value="مبارك قبول نشر بحث جديد في مجلة Scopus Q1!" placeholder="العنوان الرئيسي للحالة" />
+          <textarea id="cst-lines" class="inp" rows="3" placeholder="اكتب 3 نقاط (كل نقطة في سطر)">تقييم وتدقيق المخطوطة وفق معايير المجلة.
+اختيار مجلة مفهرسة ورصينة بعيداً عن المجلات المفترسة.
+مرافقة علمية في الرد على المحكّمين حتى القبول الرسمي.</textarea>
+          <input id="cst-cta" class="inp" type="text" value="اسحب للأعلى وتواصل معنا لبدء رحلة نشر بحثك القادم!" placeholder="سطر الدعوة للتواصل أسفل البطاقة" />
+          <div class="preview-frame" style="max-width:240px;margin-top:0.35rem;">
+            <canvas id="cst-canvas" width="1080" height="1920"></canvas>
+          </div>
+          <button type="button" class="btn-share-wa" id="btn-share-custom">
+            📲 مشاركة التصميم المخصّص إلى حالة واتساب
+          </button>
+        </div>
+      </details>
+    </section>
+
+    <h2 class="gallery-hdr">📅 مكتبة الـ 30 حالة اليومية المصمّمة لشهر كامل (تتبدّل تلقائياً كل يوم)</h2>
     <div class="gallery-grid" id="gallery-container"></div>
   </div>
 
@@ -308,6 +393,7 @@
       const dlBtn = document.getElementById("btn-download-img");
       const toastEl = document.getElementById("status-toast");
       const galleryEl = document.getElementById("gallery-container");
+      const alarmBtn = document.getElementById("btn-install-alarm");
 
       const baghdadISO = new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Baghdad",
@@ -325,16 +411,52 @@
 
       if (datePill) datePill.textContent = baghdadReadable;
 
-      let items = [];
-      let currentItem = null;
-      let todayIndex = 0;
-
       function showToast(msg) {
         if (!toastEl) return;
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         setTimeout(() => toastEl.classList.remove("show"), 4200);
       }
+
+      // 1-Tap Daily 8:00 PM Baghdad Calendar Reminder (.ics)
+      alarmBtn.addEventListener("click", () => {
+        const dtCompact = baghdadISO.replace(/-/g, "");
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Abhath Academic Office//Daily WhatsApp Status//AR",
+          "BEGIN:VEVENT",
+          "UID:abhath-daily-status-8pm@abhath-academic.github.io",
+          "DTSTART;TZID=Asia/Baghdad:" + dtCompact + "T200000",
+          "DTEND;TZID=Asia/Baghdad:" + dtCompact + "T200500",
+          "RRULE:FREQ=DAILY",
+          "SUMMARY:📲 نشر حالة واتساب الأعمال اليومية — مكتب أبحاث",
+          "DESCRIPTION:اضغط الرابط لنشر حالة اليوم المصمّمة جاهزة بضغطة واحدة:\\nhttps://abhath-academic.github.io/abhath-academic/status.html",
+          "URL:https://abhath-academic.github.io/abhath-academic/status.html",
+          "BEGIN:VALARM",
+          "TRIGGER:-PT0M",
+          "ACTION:DISPLAY",
+          "DESCRIPTION:موعد نشر حالة واتساب الأعمال اليومية لمكتب أبحاث",
+          "END:VALARM",
+          "END:VEVENT",
+          "END:VCALENDAR",
+        ].join("\r\n");
+
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "abhath_daily_8pm_whatsapp_status.ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        showToast("✓ افتح ملف التقويم المحمّل واضغط «إضافة/حفظ» لتفعيل تنبيه 8:00 مساءً يومياً!");
+      });
+
+      let items = [];
+      let currentItem = null;
+      let todayIndex = 0;
 
       function selectItem(idx) {
         currentItem = items[idx];
@@ -362,8 +484,11 @@
           if (exactIdx >= 0) {
             todayIndex = exactIdx;
           } else if (items.length > 0) {
-            const epochDays = Math.floor(Date.now() / 86400000);
-            todayIndex = epochDays % items.length;
+            const startMs = Date.UTC(2026, 11, 22);
+            const [y, m, d] = baghdadISO.split("-").map(Number);
+            const curMs = Date.UTC(y, m - 1, d);
+            const diffDays = Math.max(0, Math.round((curMs - startMs) / 86400000));
+            todayIndex = diffDays % items.length;
           }
 
           galleryEl.innerHTML = items
@@ -372,7 +497,7 @@
               <article class="mini-card ${idx === todayIndex ? "active" : ""}" data-idx="${idx}">
                 <img src="${it.image}" loading="lazy" alt="${it.headline}" />
                 <div>
-                  <div class="mini-meta">${idx === todayIndex ? "🌟 حالة اليوم" : "حالة #" + it.id} • ${it.category}</div>
+                  <div class="mini-meta">${idx === todayIndex ? "🌟 حالة اليوم" : "يوم " + it.id} • ${it.category}</div>
                   <div class="mini-title">${it.headline}</div>
                 </div>
               </article>`
@@ -397,34 +522,200 @@
         });
       });
 
+      async function shareBlobToWhatsApp(blob, filename, caption, title) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(caption).catch(() => {});
+        }
+        const file = new File([blob], filename, { type: "image/jpeg" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: caption, title: title });
+          showToast("✓ اختر WhatsApp Business ← حالتي (My Status) ← إرسال!");
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 3000);
+          showToast("✓ تم حفظ صورة الحالة HD ونسخ النص إلى الحافظة!");
+        }
+      }
+
       shareBtn.addEventListener("click", async () => {
         if (!currentItem) return;
         try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(currentItem.caption).catch(() => {});
-          }
           const resp = await fetch(currentItem.image);
           const blob = await resp.blob();
-          const file = new File([blob], currentItem.filename || "abhath_status.jpg", { type: "image/jpeg" });
-
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              files: [file],
-              text: currentItem.caption,
-              title: currentItem.headline,
-            });
-            showToast("✓ تم تجهيز الصورة ونسخ النص! اختر WhatsApp Business ← حالتي");
-          } else {
-            // Desktop fallback: trigger download + clipboard copy
-            dlBtn.click();
-            showToast("✓ تم تحميل صورة الحالة HD ونسخ النص! ارفعها مباشرة في حالة واتساب");
-          }
+          await shareBlobToWhatsApp(blob, currentItem.filename || "abhath_status.jpg", currentItem.caption, currentItem.headline);
         } catch (err) {
           if (err && err.name !== "AbortError") {
             dlBtn.click();
-            showToast("✓ تم حفظ الصورة ونسخ النص إلى الحافظة لنشرها في واتساب");
           }
         }
+      });
+
+      // Live Custom Status Canvas Designer (1080x1920)
+      const canvas = document.getElementById("cst-canvas");
+      const ctx = canvas.getContext("2d");
+      const logoImg = new Image();
+      const qrImg = new Image();
+      logoImg.src = "assets/logo.jpg";
+      qrImg.src = "assets/qr-links.png";
+
+      function wrapArabicLines(context, text, maxWidth) {
+        const words = text.trim().split(/\s+/);
+        const lines = [];
+        let cur = "";
+        words.forEach((w) => {
+          const test = cur ? cur + " " + w : w;
+          if (context.measureText(test).width > maxWidth && cur) {
+            lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        });
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function drawCustomStatus() {
+        const badge = document.getElementById("cst-badge").value || "إعلان أكاديمي";
+        const headline = document.getElementById("cst-title").value || "";
+        const rawLines = (document.getElementById("cst-lines").value || "").split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 3);
+        const cta = document.getElementById("cst-cta").value || "";
+
+        const grad = ctx.createRadialGradient(900, 260, 80, 540, 960, 1400);
+        grad.addColorStop(0, "#1e3a8a");
+        grad.addColorStop(0.68, "#0b192e");
+        grad.addColorStop(1, "#060d1a");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        ctx.direction = "rtl";
+        ctx.textAlign = "right";
+
+        // Brand bar (y=170)
+        if (logoImg.complete && logoImg.naturalWidth) {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.roundRect(934, 165, 84, 84, 20);
+          ctx.fill();
+          ctx.drawImage(logoImg, 939, 170, 74, 74);
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 32px Cairo, sans-serif";
+        ctx.fillText("مكتب أبحاث للخدمات الأكاديمية", 912, 202);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 20px Cairo, sans-serif";
+        ctx.fillText("بغداد – العراق • استشارات النشر والبحث العلمي", 912, 236);
+
+        // Badge
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 2;
+        ctx.fillStyle = "rgba(250, 204, 21, 0.14)";
+        ctx.beginPath();
+        ctx.roundRect(62, 178, 290, 54, 27);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#facc15";
+        ctx.textAlign = "center";
+        ctx.font = "800 22px Cairo, sans-serif";
+        ctx.fillText(badge, 207, 213);
+
+        // Headline
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(1008, 305, 10, 145);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 50px Cairo, sans-serif";
+        const hLines = wrapArabicLines(ctx, headline, 910).slice(0, 3);
+        let hy = 355;
+        hLines.forEach((ln) => {
+          ctx.fillText(ln, 986, hy);
+          hy += 68;
+        });
+
+        // Points
+        let py = Math.max(560, hy + 40);
+        rawLines.forEach((pt, i) => {
+          const pLines = wrapArabicLines(ctx, pt, 820).slice(0, 2);
+          const boxH = pLines.length > 1 ? 156 : 114;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.07)";
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(62, py, 956, boxH, 24);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath();
+          ctx.roundRect(944, py + 28, 44, 44, 12);
+          ctx.fill();
+          ctx.fillStyle = "#0b192e";
+          ctx.textAlign = "center";
+          ctx.font = "900 24px Cairo, sans-serif";
+          ctx.fillText(String(i + 1), 966, py + 58);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "700 30px Cairo, sans-serif";
+          pLines.forEach((pln, li) => {
+            ctx.fillText(pln, 922, py + 58 + li * 46);
+          });
+          py += boxH + 24;
+        });
+
+        // Bottom CTA & QR box
+        ctx.fillStyle = "rgba(255, 255, 255, 0.09)";
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(62, 1515, 956, 195, 30);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#facc15";
+        ctx.textAlign = "right";
+        ctx.font = "900 28px Cairo, sans-serif";
+        const ctaLines = wrapArabicLines(ctx, "💬 " + cta, 740).slice(0, 2);
+        ctaLines.forEach((cl, ci) => {
+          ctx.fillText(cl, 984, 1572 + ci * 40);
+        });
+        ctx.direction = "ltr";
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 26px Cairo, sans-serif";
+        ctx.fillText("+964 771 760 3358  |  abhath-academic.github.io", 984, 1676);
+
+        if (qrImg.complete && qrImg.naturalWidth) {
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.roundRect(92, 1542, 140, 140, 18);
+          ctx.fill();
+          ctx.drawImage(qrImg, 100, 1550, 124, 124);
+        }
+      }
+
+      [logoImg, qrImg].forEach((im) => im.addEventListener("load", drawCustomStatus));
+      ["cst-badge", "cst-title", "cst-lines", "cst-cta"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", drawCustomStatus);
+      });
+      document.getElementById("custom-studio-details").addEventListener("toggle", drawCustomStatus);
+
+      document.getElementById("btn-share-custom").addEventListener("click", () => {
+        drawCustomStatus();
+        const headline = document.getElementById("cst-title").value || "مكتب أبحاث للخدمات الأكاديمية";
+        canvas.toBlob(
+          (blob) => {
+            if (blob) {
+              shareBlobToWhatsApp(blob, "abhath_custom_status.jpg", headline + "\n📞 واتساب: 07717603358", headline);
+            }
+          },
+          "image/jpeg",
+          0.93
+        );
       });
     })();
   </script>
