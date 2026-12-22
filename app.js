@@ -1141,31 +1141,26 @@
   function launchRealOAuth(provider) {
     hideAuthError();
 
-    // Path A: Firebase Auth OAuth Popup (if configured)
-    if (firebaseAuthCtx) {
+    // Path A: Firebase Auth OAuth Popup for Google (1-click real accounts.google.com popup)
+    if (provider === "google" && firebaseAuthCtx) {
       const { auth, fbAuthMod } = firebaseAuthCtx;
-      const authProvider =
-        provider === "google"
-          ? new fbAuthMod.GoogleAuthProvider()
-          : new fbAuthMod.FacebookAuthProvider();
-      if (provider === "google") {
-        authProvider.setCustomParameters({ prompt: "select_account" });
-      }
+      const authProvider = new fbAuthMod.GoogleAuthProvider();
+      authProvider.setCustomParameters({ prompt: "select_account" });
       fbAuthMod
         .signInWithPopup(auth, authProvider)
         .then((result) => {
           const u = result.user;
           completeInstantRegistration({
-            methodLabel: provider === "google" ? "حساب Google" : "حساب فيسبوك",
-            contactValue: u.email || u.displayName || "حساب موثّق",
+            methodLabel: "حساب Google",
+            contactValue: u.email || u.displayName || "حساب Google موثّق",
             explicitName: u.displayName || "",
             avatarUrl: u.photoURL || "",
           });
         })
         .catch((err) => {
-          if (err?.code === "auth/popup-closed-by-user") return;
+          if (err?.code === "auth/popup-closed-by-user" || err?.code === "auth/cancelled-popup-request") return;
           openMembershipModal();
-          showAuthError("تعذّر فتح نافذة المصادقة؛ تأكد من السماح بالنوافذ المنبثقة أو جرّب البريد المباشر.");
+          showAuthError("تعذّر فتح نافذة Google؛ تأكد من السماح بالنوافذ المنبثقة وإضافة abhath-office.com في Authorized domains.");
         });
       return;
     }
