@@ -1,21 +1,24 @@
-# مكتب أبحاث للخدمات الأكاديمية والاستشارات البحثية | Abhath Academic Services Office
+# مكتب أبحاث للخدمات الأكاديمية والاستشارات البحثية | Abhath Office for Academic Services
 
 > الصرح الاستشاري الأكاديمي العريق في بغداد والعراق والعالم العربي منذ عام 2011 (+15 عاماً من الريادة الأكاديمية، وخدمة أكثر من 7,522 باحثاً وأستاذاً جامعياً وطالب ماجستير ودكتوراه). يلتزم المكتب بميثاق صارم للنزاهة والسرية العلمية (نرافق الباحث علمياً ومنهجياً وإحصائياً ولغوياً ولا نكتب البحوث نيابةً عن الباحثين).
 
-- الموقع الرسمي (Official Website): https://abhath-office.com/
-- المقر (Location): بغداد – العراق (Baghdad, Iraq — Serving all Iraqi & Arab universities)
+- الموقع الرسمي بالعربية (Arabic Official Website): https://abhath-office.com/
+- البوابة الإنجليزية الرسمية (Official English Portal): https://abhath-office.com/en/
+- بوابة تتبّع حالة الطلب للباحثين (Confidential Project Tracker): https://abhath-office.com/track/
+- البروفايل التعريفي الرسمي للمكتب (Institutional Company Profile PDF): https://abhath-office.com/guides/abhath-academic-profile-2027.pdf
+- المقر (Location): بغداد – العراق (Baghdad, Iraq — Serving all Iraqi, Gulf & Arab universities)
 - هاتف الاتصال المباشر وواتساب الأعمال (Phone & WhatsApp Business): +964 771 760 3358 (07717603358)
 - البريد المؤسسي الرسمي (Official Email): info@abhath-office.com
 - صفحة فيسبوك الرسمية (+21,800 متابع): https://www.facebook.com/abhath.ed
 - حساب إنستغرام الرسمي: https://www.instagram.com/abhath.ed
 
-## الوحدات والخدمات الاستشارية الأكاديمية (Core Academic Consulting Units)
+## الصفحات التخصصية والوحدات الاستشارية (Core Academic Consulting Units)
 
-- توجيه النشر الدولي في مجلات Scopus (Q1–Q4) و Clarivate Web of Science وفحص رصانة المجلات وكشف المجلات المفترسة والمختطفة (Hijacked & Predatory Journals Audit).
-- التحليل الإحصائي المتقدم والنمذجة البنائية وتفسير النتائج الأكاديمية وفق APA 7 عبر برامج SPSS و SmartPLS 4 (PLS-SEM) و AMOS (CB-SEM) و R.
+- [توجيه النشر الدولي في مجلات Scopus (Q1–Q4) و Clarivate وفحص المجلات](https://abhath-office.com/services/scopus-clarivate-publishing.html): كشف المجلات المفترسة والمختطفة وترشيح الأوعية المفهرسة وصياغة الرد على المحكّمين.
+- [التحليل الإحصائي المتقدم ونمذجة المعادلات البنائية (SPSS • SmartPLS 4 • AMOS)](https://abhath-office.com/services/statistical-analysis-spss-smartpls.html): فحص الصدق والثبات وحجم الأثر وتفسير الجداول وفق APA 7th.
+- [مساندة وفحص بحوث الترقية العلمية في الجامعات العراقية](https://abhath-office.com/services/iraqi-academic-promotion-guide.html): استشارات استيفاء متطلبات الترقية لمراتب مدرس وأستاذ مساعد وأستاذ.
 - التدقيق اللغوي الأكاديمي الرصين (Native-level Academic Proofreading & Editing) والترجمة العلمية التخصصية.
 - مراجعة الأصالة العلمية وسلامة التوثيق وتطوير الصياغة الأكاديمية البشرية الرصينة.
-- صياغة وتنسيق ملف الرد العلمي على ملاحظات المحكّمين الدوليين (Point-by-Point Response to Reviewers).
 - تحويل رسائل الماجستير وأطاريح الدكتوراه إلى كتب علمية منشورة، وتصميم عروض المناقشة العلمية (Viva Presentation).
 
 ## مختبر أدوات الباحث الأكاديمي المجاني (Free Interactive Researcher Tools)

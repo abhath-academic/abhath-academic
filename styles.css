@@ -234,6 +234,15 @@ button {
   color: var(--brand-primary);
 }
 
+.mobile-only-link {
+  display: none;
+}
+@media (max-width: 1040px) {
+  .mobile-only-link {
+    display: block;
+  }
+}
+
 .header-actions {
   display: flex;
   align-items: center;

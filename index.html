@@ -9,6 +9,9 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="application-name" content="مكتب أبحاث للخدمات الأكاديمية" />
   <link rel="canonical" href="https://abhath-office.com/" />
+  <link rel="alternate" hreflang="ar" href="https://abhath-office.com/" />
+  <link rel="alternate" hreflang="en" href="https://abhath-office.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://abhath-office.com/" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://abhath-office.com/sitemap.xml" />
 
   <!-- Open Graph / WhatsApp / Facebook / Telegram Rich Preview -->
@@ -27,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 
   <!-- Structured Data (Schema.org @graph) for Google Rich Results -->
   <script type="application/ld+json">
@@ -121,8 +124,9 @@
         <a href="#services" class="nav-link" id="nav-services">الخدمات</a>
         <a href="#consultation" class="nav-link" id="nav-consult">طريقة التواصل</a>
         <a href="#researcher-lab" class="nav-link" id="nav-lab">أدوات الباحث</a>
-        <a href="#blog" class="nav-link" id="nav-blog">المدونة العلمية</a>
-        <a href="#researcher-links" class="nav-link" id="nav-links-hub">روابط مهمة</a>
+        <a href="#blog" class="nav-link" id="nav-blog">المدونة</a>
+        <a href="track/index.html" class="nav-link" id="nav-track">تتبّع طلبك</a>
+        <a href="en/index.html" class="nav-link mobile-only-link" id="nav-en-mobile" dir="ltr">English</a>
         <a href="https://wa.me/9647717603358" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-nav-cta" id="mobile-nav-whatsapp">
           <span>محادثة واتساب</span>
           <span dir="ltr">0771 760 3358</span>
@@ -134,6 +138,8 @@
       </nav>
 
       <div class="header-actions">
+        <a href="en/index.html" class="btn btn-secondary btn-sm desktop-header-cta" id="header-lang-en" dir="ltr" style="padding-inline:0.75rem;">EN</a>
+
         <button type="button" class="member-header-btn" id="header-member-btn" aria-label="حساب الباحث">
           <span class="member-avatar-dot" id="header-member-avatar">ع</span>
           <span id="header-member-label">دخول الباحث</span>
@@ -680,23 +686,25 @@
         </div>
 
         <div>
-          <div class="footer-col-title">أقسام الموقع</div>
+          <div class="footer-col-title">الخدمات والأدوات</div>
           <ul class="footer-nav-list">
-            <li><a href="#services" id="ftr-nav-services">مجموعة الخدمات الأكاديمية</a></li>
-            <li><a href="#consultation" id="ftr-nav-contact">التواصل وطلب استشارة</a></li>
+            <li><a href="services/scopus-clarivate-publishing.html" id="ftr-srv-scopus">النشر الدولي في Scopus و Clarivate</a></li>
+            <li><a href="services/statistical-analysis-spss-smartpls.html" id="ftr-srv-stats">التحليل الإحصائي (SPSS • SmartPLS • AMOS)</a></li>
+            <li><a href="services/iraqi-academic-promotion-guide.html" id="ftr-srv-promo">استشارات الترقية العلمية في العراق</a></li>
             <li><a href="tools/index.html" id="ftr-nav-tools-hub">مختبر أدوات الباحث المجاني</a></li>
             <li><a href="articles/index.html" id="ftr-nav-articles-archive">المدونة العلمية المحكّمة</a></li>
-            <li><a href="#researcher-links" id="ftr-nav-links">روابط الباحثين المعتمدة</a></li>
+            <li><a href="track/index.html" id="ftr-nav-track">تتبّع حالة طلبك البحثي</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-col-title">القنوات الرسمية</div>
+          <div class="footer-col-title">إصدارات وقنوات رسمية</div>
           <ul class="footer-nav-list">
+            <li><a href="guides/abhath-academic-profile-2027.pdf" target="_blank" rel="noopener" id="ftr-company-profile">البروفايل التعريفي الرسمي للمكتب (PDF)</a></li>
+            <li><a href="en/index.html" id="ftr-en-portal">English Portal (النسخة الإنجليزية)</a></li>
             <li><a href="https://wa.me/9647717603358" target="_blank" rel="noopener" id="ftr-wa">واتساب الأعمال الرسمي</a></li>
             <li><a href="https://www.facebook.com/abhath.ed" target="_blank" rel="noopener" id="ftr-facebook">صفحة فيسبوك الرسمية</a></li>
             <li><a href="https://www.instagram.com/abhath.ed" target="_blank" rel="noopener" id="ftr-instagram">حساب إنستغرام (@abhath.ed)</a></li>
-            <li><a href="links.html" id="ftr-smart-links">البطاقة الرقمية الموحدة</a></li>
             <li><a href="privacy.html" id="ftr-privacy">سياسة الخصوصية</a></li>
           </ul>
         </div>
