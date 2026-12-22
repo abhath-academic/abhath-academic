@@ -15,6 +15,6 @@
 
 ## قنوات التواصل الرسمية
 - **هاتف وواتساب الأعمال:** `+964 771 760 3358`
-- **البريد الإلكتروني:** `abhath.ed@gmail.com`
+- **البريد الإلكتروني:** `info@abhath-office.com`
 - **صفحة فيسبوك الرسمية:** https://www.facebook.com/abhath.ed
 - **حساب إنستغرام الرسمي:** https://www.instagram.com/abhath.ed
