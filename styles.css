@@ -50,6 +50,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
   font-size: 16px;
 }
 
@@ -58,6 +59,7 @@ body {
   background-color: var(--bg-page);
   color: var(--ink-primary);
   line-height: 1.75;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -82,8 +84,9 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: hsla(40, 28%, 98%, 0.92);
+  background: hsla(40, 28%, 98%, 0.96);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line-hairline);
 }
 
@@ -91,19 +94,25 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
-  min-height: 78px;
+  gap: 1.15rem;
+  min-height: 76px;
 }
 
 .brand-link {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.brand-text {
+  min-width: 0;
 }
 
 .brand-logo {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
   border-radius: 12px;
   box-shadow: var(--shadow-sm);
   border: 1px solid var(--line-hairline);
@@ -113,27 +122,38 @@ a {
 .brand-title {
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   line-height: 1.25;
   color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .brand-subtitle {
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--ink-muted);
   font-weight: 500;
+  line-height: 1.35;
+}
+
+.sub-compact {
+  display: none;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.4rem;
+}
+
+.mobile-nav-cta {
+  display: none;
 }
 
 .nav-link {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--ink-secondary);
+  white-space: nowrap;
   transition: color 0.18s ease;
 }
 
@@ -145,20 +165,45 @@ a {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.mobile-wa-icon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--whatsapp);
+  color: #ffffff;
+  box-shadow: 0 4px 12px hsla(145, 68%, 34%, 0.24);
 }
 
 .mobile-menu-btn {
   display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 38px;
   background: var(--bg-surface);
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  padding: 0.5rem 0.75rem;
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
+  border-radius: 10px;
   color: var(--ink-primary);
   cursor: pointer;
+}
+
+.mobile-menu-btn .icon-menu-close {
+  display: none;
+}
+
+.mobile-menu-btn.is-open .icon-menu-bars {
+  display: none;
+}
+
+.mobile-menu-btn.is-open .icon-menu-close {
+  display: block;
 }
 
 /* Buttons */
@@ -176,6 +221,10 @@ a {
   cursor: pointer;
   border: 1px solid transparent;
   transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.btn.mobile-nav-cta {
+  display: none;
 }
 
 .btn:hover {
@@ -528,20 +577,43 @@ a {
 
 .field-control {
   width: 100%;
+  max-width: 100%;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--ink-primary);
-  background: var(--bg-page);
+  background-color: var(--bg-page);
   border: 1px solid var(--line-strong);
   border-radius: 10px;
-  padding: 0.68rem 0.85rem;
+  padding: 0.72rem 0.9rem;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+select.field-control {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-left: 2.35rem;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233b4a66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 0.85rem center;
+  background-size: 16px 16px;
 }
 
 .field-control:focus {
   outline: none;
   border-color: var(--brand-primary);
-  background: #ffffff;
+  background-color: #ffffff;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.metric-num {
+  text-align: right;
 }
 
 .result-banner {
@@ -733,6 +805,7 @@ a {
   background: var(--bg-page);
   border-radius: 10px;
   border: 1px solid var(--line-hairline);
+  word-break: break-word;
 }
 
 /* Footer */
@@ -767,9 +840,13 @@ a {
   bottom: 1.35rem;
   left: 1.35rem;
   z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   background: var(--whatsapp);
   color: #ffffff;
-  padding: 0.78rem 1.2rem;
+  padding: 0.76rem 1.2rem;
   border-radius: 999px;
   font-family: var(--font-heading);
   font-weight: 800;
@@ -784,7 +861,40 @@ a {
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    background: var(--bg-surface);
+    padding: 1rem 1.15rem 1.2rem;
+    border-bottom: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-lg);
+  }
+  .main-nav.open {
+    display: flex;
+  }
+  .main-nav .nav-link {
+    padding: 0.72rem 0.95rem;
+    border-radius: 10px;
+    background: var(--bg-page);
+    border: 1px solid var(--line-hairline);
+    font-size: 0.95rem;
+  }
+  .btn.mobile-nav-cta {
+    display: inline-flex;
+    margin-top: 0.35rem;
+    width: 100%;
+    font-size: 0.92rem;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
   .hero-grid,
   .consult-box {
     grid-template-columns: 1fr;
@@ -800,26 +910,123 @@ a {
   }
 }
 
-@media (max-width: 720px) {
-  .main-nav {
+@media (max-width: 680px) {
+  html {
+    scroll-padding-top: 68px;
+  }
+  .container {
+    width: calc(100% - 1.75rem);
+  }
+  /* Crisp single-row mobile header */
+  .header-inner {
+    min-height: 62px;
+    padding-block: 0.4rem;
+    gap: 0.5rem;
+  }
+  .brand-link {
+    gap: 0.55rem;
+    flex: 1;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .brand-title {
+    font-size: 0.89rem;
+    line-height: 1.25;
+  }
+  .brand-subtitle {
+    font-size: 0.67rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sub-full {
     display: none;
-    position: absolute;
-    top: 78px;
-    right: 0;
-    left: 0;
+  }
+  .sub-compact {
+    display: inline;
+  }
+  .desktop-wa-btn {
+    display: none;
+  }
+  .mobile-wa-icon {
+    display: inline-flex;
+  }
+
+  /* Hero section mobile polish */
+  .hero-section {
+    padding: 1.65rem 0 2rem;
+  }
+  .hero-overline {
+    font-size: 0.8rem;
+    margin-bottom: 0.55rem;
+  }
+  .hero-title {
+    font-size: 1.5rem;
+    line-height: 1.38;
+    margin-bottom: 0.85rem;
+  }
+  .hero-lead {
+    font-size: 0.95rem;
+    line-height: 1.72;
+    margin-bottom: 1.35rem;
+  }
+  .hero-cta-group {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.5rem;
-    background: var(--bg-surface);
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--line-strong);
-    box-shadow: var(--shadow-md);
+    gap: 0.65rem;
+    margin-bottom: 1.35rem;
   }
-  .main-nav.open {
-    display: flex;
+  .hero-cta-group .btn {
+    width: 100%;
+    padding: 0.85rem 1.1rem;
   }
-  .mobile-menu-btn {
-    display: inline-flex;
+  .integrity-quote {
+    padding: 0.9rem 1rem;
+    font-size: 0.86rem;
+    line-height: 1.68;
+  }
+  .hero-panel {
+    padding: 1.35rem 1.15rem;
+    border-radius: 18px;
+  }
+  .hero-panel-title {
+    font-size: 1.08rem;
+  }
+  .hero-panel-sub {
+    font-size: 0.82rem;
+    margin-bottom: 1.1rem;
+  }
+  .metrics-grid {
+    gap: 0.65rem;
+    margin-bottom: 1.1rem;
+  }
+  .metric-box {
+    padding: 0.85rem 0.8rem;
+    border-radius: 12px;
+  }
+  .metric-num {
+    font-size: 1.3rem;
+  }
+  .metric-label {
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  /* Grids & cards */
+  .section {
+    padding: 2.35rem 0;
+  }
+  .section-header {
+    margin-bottom: 1.65rem;
+  }
+  .section-title {
+    font-size: 1.32rem;
+  }
+  .section-desc {
+    font-size: 0.9rem;
   }
   .services-grid,
   .guides-grid,
@@ -828,15 +1035,95 @@ a {
   .form-grid-2,
   .process-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
-  .hero-section {
-    padding: 2.5rem 0 2.25rem;
+  .service-card,
+  .guide-card,
+  .process-step {
+    padding: 1.25rem;
   }
-  .section {
-    padding: 3rem 0;
+
+  /* Interactive Researcher Lab mobile polish */
+  .lab-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem;
+    gap: 0.4rem;
+  }
+  .lab-tab {
+    width: 100%;
+    text-align: right;
+    padding: 0.68rem 0.9rem;
+    font-size: 0.87rem;
   }
   .lab-panel,
   .consult-box {
-    padding: 1.3rem;
+    padding: 1.15rem;
+  }
+  .result-banner {
+    padding: 1.1rem;
+  }
+  .result-heading {
+    font-size: 1.04rem;
+    line-height: 1.42;
+  }
+  .field-control {
+    font-size: 1rem; /* Prevents iOS Safari auto-zoom on tap */
+    padding: 0.72rem 0.85rem;
+  }
+  select.field-control {
+    padding-left: 2.25rem;
+    font-size: 0.94rem;
+  }
+  .action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .action-row .btn {
+    width: 100%;
+  }
+  .score-bar-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+  }
+  .progress-track {
+    width: 100%;
+  }
+
+  /* Footer & non-intrusive circular floating WhatsApp icon */
+  .site-footer {
+    padding: 2.2rem 0 4.75rem;
+    text-align: center;
+  }
+  .footer-inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.9rem;
+  }
+  .footer-links {
+    justify-content: center;
+    gap: 0.9rem 1.1rem;
+  }
+  .wa-float {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    bottom: 1rem;
+    left: 1rem;
+    border-radius: 50%;
+  }
+  .wa-float-label {
+    display: none;
+  }
+}
+
+@media (max-width: 355px) {
+  .brand-title {
+    font-size: 0.85rem;
+  }
+  .brand-subtitle {
+    display: none;
   }
 }

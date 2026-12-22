@@ -10,16 +10,26 @@
   // 1. Mobile Navigation Toggle
   const menuBtn = document.getElementById("mobile-menu-toggle");
   const primaryNav = document.getElementById("primary-nav");
+  function closeMobileMenu() {
+    if (!menuBtn || !primaryNav) return;
+    primaryNav.classList.remove("open");
+    menuBtn.classList.remove("is-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }
   if (menuBtn && primaryNav) {
-    menuBtn.addEventListener("click", () => {
+    menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       const isOpen = primaryNav.classList.toggle("open");
+      menuBtn.classList.toggle("is-open", isOpen);
       menuBtn.setAttribute("aria-expanded", String(isOpen));
     });
     primaryNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        primaryNav.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMobileMenu);
+    });
+    document.addEventListener("click", (e) => {
+      if (primaryNav.classList.contains("open") && !primaryNav.contains(e.target) && !menuBtn.contains(e.target)) {
+        closeMobileMenu();
+      }
     });
   }
 
@@ -200,7 +210,7 @@
         <strong style="color:var(--ink-primary);">نص التبرير المنهجي الجاهز لرسالتك أو يوم المناقشة:</strong><br/>
         «${rec.justification}»
       </p>
-      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+      <div class="action-row">
         <button type="button" class="btn btn-primary btn-sm" id="btn-copy-stat-just">نسخ نص التبرير المنهجي</button>
         <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
           "السلام عليكم مكتب أبحاث، أرغب باستشارة لتنفيذ التحليل الإحصائي وتفسير النتائج (" + rec.test + " - " + rec.software + ")."
