@@ -6,8 +6,9 @@ window.ABHATH_OAUTH_CONFIG = {
   // معرّف عميل Google OAuth 2.0 العام للويب
   googleClientId: "184708156506-ni3aonikhhimh07cgqqo4o8p57d99aja.apps.googleusercontent.com",
 
-  // معرّف تطبيق Meta الرسمي لتسجيل دخول زوار الموقع
+  // معرّف تطبيق Meta لتسجيل الدخول (معطّل مؤقتاً لحين رفع تقييد التحقق التجاري في ميتا)
   facebookAppId: "1930547808305404",
+  enableFacebookLogin: false,
 
   // إعدادات Firebase Authentication & Analytics الرسمية (مشروع abhath-office)
   firebaseConfig: {

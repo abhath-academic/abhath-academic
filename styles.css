@@ -304,6 +304,11 @@ button {
   color: var(--bg-navy-deep);
 }
 
+.facebook-auth-btn[hidden],
+.google-auth-btn[hidden] {
+  display: none !important;
+}
+
 .saved-count-pill {
   display: inline-flex;
   align-items: center;
