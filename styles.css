@@ -1628,21 +1628,93 @@ select.field-control {
   gap: 2.25rem;
 }
 
+.hero-direct-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: -0.75rem 0 1.55rem;
+}
+
+.direct-contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, color 0.16s ease, transform 0.15s ease, background-color 0.16s ease;
+}
+
+.direct-contact-chip strong {
+  color: var(--brand-primary);
+  font-weight: 800;
+}
+
+.direct-contact-chip:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-soft);
+  color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
 .contact-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.68rem;
   margin-top: 1.3rem;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
 }
 
 .contact-list li {
-  padding: 0.72rem 1rem;
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.contact-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.76rem 1rem;
   background: var(--bg-page);
-  border-radius: 10px;
   border: 1px solid var(--line-hairline);
-  word-break: break-word;
+  border-radius: 11px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+}
+
+.contact-card-link:hover {
+  border-color: var(--brand-primary);
+  background: var(--brand-soft);
+  transform: translateX(-2px);
+}
+
+.contact-card-value {
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.contact-action-pill {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.contact-action-pill.wa {
+  background: hsla(145, 68%, 33%, 0.12);
+  border-color: hsla(145, 68%, 33%, 0.3);
+  color: var(--whatsapp);
 }
 
 .member-discount-banner {
@@ -1669,6 +1741,33 @@ select.field-control {
   color: var(--ink-navy-muted);
   padding: 3rem 0 2.2rem;
   font-size: 0.87rem;
+}
+
+.footer-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+
+.footer-contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.44rem 0.85rem;
+  border-radius: 9px;
+  background: hsla(210, 40%, 98%, 0.08);
+  border: 1px solid hsla(210, 40%, 98%, 0.16);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.footer-contact-chip:hover {
+  background: hsla(42, 84%, 72%, 0.18);
+  border-color: var(--gold-on-navy);
+  color: var(--gold-on-navy);
 }
 
 .footer-grid {

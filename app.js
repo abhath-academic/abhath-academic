@@ -7,7 +7,8 @@
   "use strict";
 
   const WA_NUMBER = "9647717603358";
-  const LEAD_ENDPOINT = "https://formsubmit.co/ajax/abhath.ed@gmail.com";
+  const OFFICIAL_EMAIL = "info@abhath-office.com";
+  const LEAD_ENDPOINT = "https://formsubmit.co/ajax/info@abhath-office.com";
   const STORAGE_MEMBER_KEY = "abhath_member_v1";
   const STORAGE_SAVED_KEY = "abhath_saved_bag_v1";
   const SESSION_GATE_DISMISSED = "abhath_gate_dismissed_v1";
@@ -1396,40 +1397,55 @@
   });
 
   // --------------------------------------------------------------------------
-  // 8. Consultation Form -> Direct WhatsApp Composer (Auto-attaches Member Discount)
+  // 8. Consultation Form -> Direct WhatsApp & Official Email Composers
   // --------------------------------------------------------------------------
+  function buildConsultationDetails() {
+    const member = getMember();
+    const name =
+      (document.getElementById("consult-name")?.value || "").trim() ||
+      member?.name ||
+      "باحث أكاديمي";
+    const stage = document.getElementById("consult-stage")?.value || "";
+    const service = document.getElementById("consult-service")?.value || "";
+    const field =
+      (document.getElementById("consult-field")?.value || "").trim() ||
+      member?.specialty ||
+      "غير محدد";
+    const notes = (document.getElementById("consult-notes")?.value || "").trim();
+
+    let message =
+      `السلام عليكم «مكتب أبحاث للخدمات الأكاديمية»\n` +
+      `أرغب بطلب استشارة عبر البوابة الرسمية:\n` +
+      `• الاسم: ${name}\n` +
+      `• المرحلة/الغرض: ${stage}\n` +
+      `• التخصص الدقيق: ${field}\n` +
+      `• الخدمة المطلوبة: ${service}`;
+
+    if (member) {
+      message += `\n• عضوية نادي الباحثين: ${member.memberId} (كود الخصم الفعّال: ABHATH15 — 15%)`;
+    }
+    if (notes) {
+      message += `\n• تفاصيل إضافية: ${notes}`;
+    }
+
+    return { name, service, message };
+  }
+
   const consultForm = document.getElementById("consultation-form");
   if (consultForm) {
     consultForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const member = getMember();
-      const name =
-        (document.getElementById("consult-name")?.value || "").trim() ||
-        member?.name ||
-        "باحث أكاديمي";
-      const stage = document.getElementById("consult-stage")?.value || "";
-      const service = document.getElementById("consult-service")?.value || "";
-      const field =
-        (document.getElementById("consult-field")?.value || "").trim() ||
-        member?.specialty ||
-        "غير محدد";
-      const notes = (document.getElementById("consult-notes")?.value || "").trim();
-
-      let message =
-        `السلام عليكم «مكتب أبحاث للخدمات الأكاديمية»\n` +
-        `أرغب بطلب استشارة عبر البوابة الرسمية:\n` +
-        `• الاسم: ${name}\n` +
-        `• المرحلة/الغرض: ${stage}\n` +
-        `• التخصص الدقيق: ${field}\n` +
-        `• الخدمة المطلوبة: ${service}`;
-
-      if (member) {
-        message += `\n• عضوية نادي الباحثين: ${member.memberId} (كود الخصم الفعّال: ABHATH15 — 15%)`;
-      }
-      if (notes) {
-        message += `\n• تفاصيل إضافية: ${notes}`;
-      }
+      const { message } = buildConsultationDetails();
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+  }
+
+  const consultEmailBtn = document.getElementById("btn-submit-consultation-email");
+  if (consultEmailBtn) {
+    consultEmailBtn.addEventListener("click", () => {
+      const { name, service, message } = buildConsultationDetails();
+      const subject = `طلب استشارة أكاديمية (${service}) — ${name}`;
+      window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     });
   }
 
