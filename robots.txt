@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://haifaibrahimims-gif.github.io/abhath-academic/sitemap.xml
+Sitemap: https://abhath-academic.github.io/abhath-academic/sitemap.xml
