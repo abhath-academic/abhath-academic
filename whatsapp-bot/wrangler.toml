@@ -1,0 +1,7 @@
+name = "abhath-whatsapp-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+WEBHOOK_VERIFY_TOKEN = "abhath_verify_2027"
+OFFICE_ALERT_PHONE = "9647717603358"

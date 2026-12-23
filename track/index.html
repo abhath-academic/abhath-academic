@@ -320,6 +320,13 @@
       } catch (_) {}
 
       try {
+        const savedLocal = JSON.parse(localStorage.getItem("abhath_local_bookings_v1") || "[]");
+        (savedLocal || []).forEach((item) => {
+          if (item && item.code) map.set(String(item.code).toUpperCase(), item);
+        });
+      } catch (_) {}
+
+      try {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 3500);
         const sheetRes = await fetch(SHEET_CSV_URL + "&cb=" + Date.now(), { signal: ctrl.signal });
