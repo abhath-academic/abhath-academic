@@ -822,6 +822,104 @@ button {
   text-decoration: underline;
 }
 
+.service-card.is-training-showcase {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border-color: rgba(18, 91, 201, 0.22);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(245px, 0.75fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 2.1rem 2.15rem;
+}
+
+.training-axes-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.05rem;
+}
+
+.training-axis-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-hairline);
+  border-radius: 999px;
+  padding: 0.34rem 0.82rem;
+  line-height: 1.4;
+}
+
+.training-axis-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.training-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.9rem;
+  border-inline-start: 1px solid var(--line-hairline);
+  padding-inline-start: 2rem;
+}
+
+.training-cta-col .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.training-cta-col .service-link {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 920px) {
+  .service-card.is-training-showcase {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    padding: 1.75rem;
+  }
+  .training-cta-col {
+    border-inline-start: none;
+    padding-inline-start: 0;
+    border-top: 1px solid var(--line-hairline);
+    padding-top: 1.2rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .training-cta-col .btn,
+  .training-cta-col .service-link {
+    width: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .service-card.is-training-showcase {
+    padding: 1.5rem;
+  }
+  .training-cta-col {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .training-cta-col .btn,
+  .training-cta-col .service-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* ==========================================================================
    6B. Global Academic Platforms & Indexing Marquee (Right-to-Left Smooth Glide)
    ========================================================================== */
