@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=17" />
+  <link rel="stylesheet" href="../styles.css?v=18" />
   <style>
     :root {
       --font-arabic: 'Inter', system-ui, -apple-system, sans-serif;
@@ -37,11 +37,7 @@
       text-align: left;
     }
     .pathway-card:hover {
-      transform: translateX(3px);
-    }
-    .pathway-card.is-flagship {
-      border-right: 1px solid transparent;
-      border-left: 3.5px solid var(--brand-primary);
+      transform: translateY(-3px);
     }
     .pathway-card:hover .pathway-chevron {
       transform: translateX(3px);
@@ -53,16 +49,6 @@
       padding-left: 0.95rem;
       padding-right: 2.35rem;
       background-position: right 0.85rem center;
-    }
-    .hero-photo-frame::before {
-      left: auto;
-      right: -58px;
-      transform: rotate(-42deg);
-    }
-    .hero-photo-frame::after {
-      left: auto;
-      right: -72px;
-      transform: rotate(-42deg);
     }
     .lang-switch-pill {
       font-family: 'Cairo', sans-serif;
@@ -193,84 +179,82 @@
   <main id="top">
     <!-- 1. Hero — Core Mission & #1 Flagship Service -->
     <section class="hero-section">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-pill">
-            <span class="hero-pill-dot" aria-hidden="true"></span>
-            <span>Est. 2011 in Baghdad • Trusted by 7,522+ Professors &amp; Scholars</span>
-          </div>
+      <img class="hero-bg-photo" src="../assets/hero-researchers.jpg" alt="" aria-hidden="true" loading="eager" />
+      <div class="hero-bg-veil" aria-hidden="true"></div>
+      <div class="hero-bg-dots" aria-hidden="true"></div>
 
-          <h1 class="hero-title" style="max-width:18ch;">
-            Your Trusted Partner for Scopus &amp; Clarivate Publication
-          </h1>
-
-          <p class="hero-lead">
-            Our mission is guiding university faculty, medical &amp; engineering scholars, and PhD/Master's researchers to publish in reputable indexed journals with full methodological rigor and confidentiality.
-          </p>
-
-          <div class="hero-pathways">
-            <button type="button" class="pathway-card is-flagship" data-en-service="Scopus & Clarivate Publication Guidance">
-              <div class="pathway-main">
-                <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <line x1="3.6" y1="9" x2="20.4" y2="9"></line>
-                  <line x1="3.6" y1="15" x2="20.4" y2="15"></line>
-                  <path d="M11.5 3a17 17 0 0 0 0 18"></path>
-                  <path d="M12.5 3a17 17 0 0 1 0 18"></path>
-                </svg>
-                <div>
-                  <div class="pathway-title">
-                    <span>Scopus &amp; Clarivate Publishing</span>
-                    <span class="pathway-badge">Flagship</span>
-                  </div>
-                  <div class="pathway-sub">Journal verification, Q1–Q4 selection &amp; peer-review response</div>
-                </div>
-              </div>
-              <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-
-            <a href="#services" class="pathway-card">
-              <div class="pathway-main">
-                <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                </svg>
-                <div>
-                  <div class="pathway-title">Explore All 6 Academic Services</div>
-                  <div class="pathway-sub">Statistical modeling, native editing, theses &amp; academic books</div>
-                </div>
-              </div>
-              <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </a>
-
-            <a href="#consultation" class="pathway-card">
-              <div class="pathway-main">
-                <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                <div>
-                  <div class="pathway-title">Speak Directly with a Consultant</div>
-                  <div class="pathway-sub">WhatsApp Business, direct phone call, or institutional email</div>
-                </div>
-              </div>
-              <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </a>
-          </div>
+      <div class="container hero-center">
+        <div class="hero-pill">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          <span>Est. 2011 in Baghdad • Trusted by 7,522+ Professors &amp; Scholars</span>
         </div>
 
-        <div class="hero-visual-wrap">
-          <div class="hero-photo-frame">
-            <img src="../assets/hero-researchers.jpg" alt="Academic Research Consultation at Abhath Office" loading="eager" />
-          </div>
-          <div class="hero-trust-caption">
-            <span><strong>Academic Integrity Charter:</strong> Ethical scientific mentoring &amp; editing — we never ghostwrite papers.</span>
-          </div>
+        <h1 class="hero-title">
+          Your Trusted Scientific Partner for<br class="hero-br-desktop" />
+          <span class="hero-title-accent">Scopus</span> &amp; <span class="hero-title-accent">Clarivate</span> Publication
+        </h1>
+
+        <p class="hero-lead">
+          Our mission is guiding university faculty, medical &amp; engineering scholars, and PhD/Master's researchers to publish in reputable indexed journals with full methodological rigor and confidentiality.
+        </p>
+
+        <div class="hero-pathways">
+          <button type="button" class="pathway-card is-flagship" data-en-service="Scopus & Clarivate Publication Guidance">
+            <div class="pathway-main">
+              <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="3.6" y1="9" x2="20.4" y2="9"></line>
+                <line x1="3.6" y1="15" x2="20.4" y2="15"></line>
+                <path d="M11.5 3a17 17 0 0 0 0 18"></path>
+                <path d="M12.5 3a17 17 0 0 1 0 18"></path>
+              </svg>
+              <div>
+                <div class="pathway-title">
+                  <span>Scopus &amp; Clarivate Publishing</span>
+                  <span class="pathway-badge">Flagship</span>
+                </div>
+                <div class="pathway-sub">Journal verification, Q1–Q4 selection &amp; peer-review response</div>
+              </div>
+            </div>
+            <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <a href="#services" class="pathway-card">
+            <div class="pathway-main">
+              <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              <div>
+                <div class="pathway-title">Explore All 6 Academic Services</div>
+                <div class="pathway-sub">Statistical modeling, native editing, theses &amp; academic books</div>
+              </div>
+            </div>
+            <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+
+          <a href="#consultation" class="pathway-card">
+            <div class="pathway-main">
+              <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <div>
+                <div class="pathway-title">Speak Directly with a Consultant</div>
+                <div class="pathway-sub">WhatsApp Business, direct phone call, or institutional email</div>
+              </div>
+            </div>
+            <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-trust-caption">
+          <span><strong>Academic Integrity Charter:</strong> Ethical scientific mentoring &amp; editing — we never ghostwrite papers.</span>
         </div>
       </div>
     </section>

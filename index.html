@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 
   <!-- Structured Data (Schema.org @graph) for Google Rich Results -->
   <script type="application/ld+json">
@@ -213,85 +213,82 @@
          1. الواجهة الرئيسية (Hero) — مهمة المكتب وأهم خدمة يقدمها
          ====================================================================== -->
     <section class="hero-section" aria-labelledby="hero-main-heading">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-pill">
-            <span class="hero-pill-dot" aria-hidden="true"></span>
-            <span>مكتب أبحاث • أكثر من 15 عاماً في خدمة 7,522 باحثاً وأستاذاً جامعياً</span>
-          </div>
+      <img class="hero-bg-photo" src="assets/hero-researchers.jpg" alt="" aria-hidden="true" loading="eager" />
+      <div class="hero-bg-veil" aria-hidden="true"></div>
+      <div class="hero-bg-dots" aria-hidden="true"></div>
 
-          <h1 class="hero-title" id="hero-main-heading">
-            مرافقك العلمي الموثوق للنشر الدولي في مجلات Scopus و Clarivate
-          </h1>
-
-          <p class="hero-lead">
-            مهمتنا مساندة الأساتذة الجامعيين وطلبة الماجستير والدكتوراه علمياً ومنهجياً وإحصائياً ولغوياً لوضع أبحاثهم في المجلات العالمية الرصينة بأمانة وسرية تامة.
-          </p>
-
-          <!-- Studyportals-style Clean White Pathway Cards (Flagship Service #1 First) -->
-          <div class="hero-pathways">
-            <button type="button" class="pathway-card is-flagship" id="hero-flagship-pathway" data-service="توجيه النشر الدولي في Scopus / Clarivate">
-              <div class="pathway-main">
-                <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <line x1="3.6" y1="9" x2="20.4" y2="9"></line>
-                  <line x1="3.6" y1="15" x2="20.4" y2="15"></line>
-                  <path d="M11.5 3a17 17 0 0 0 0 18"></path>
-                  <path d="M12.5 3a17 17 0 0 1 0 18"></path>
-                </svg>
-                <div>
-                  <div class="pathway-title">
-                    <span>النشر الدولي في Scopus و Clarivate</span>
-                    <span class="pathway-badge">الخدمة الأهم</span>
-                  </div>
-                  <div class="pathway-sub">فحص رصانة المجلات وترشيح الوعاء المعتمد للترقية والمناقشة</div>
-                </div>
-              </div>
-              <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-
-            <a href="#services" class="pathway-card" id="hero-services-pathway">
-              <div class="pathway-main">
-                <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                </svg>
-                <div>
-                  <div class="pathway-title">استعرض خدمات المكتب الأكاديمية</div>
-                  <div class="pathway-sub">التحليل الإحصائي، التدقيق اللغوي، الأصالة، والرسائل الجامعية</div>
-                </div>
-              </div>
-              <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </a>
-
-            <a href="#consultation" class="pathway-card" id="hero-contact-pathway">
-              <div class="pathway-main">
-                <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                <div>
-                  <div class="pathway-title">تواصل مباشر مع مستشار علمي</div>
-                  <div class="pathway-sub">واتساب الأعمال، اتصال هاتفي مباشر، أو البريد الرسمي</div>
-                </div>
-              </div>
-              <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </a>
-          </div>
+      <div class="container hero-center">
+        <div class="hero-pill">
+          <span class="hero-pill-dot" aria-hidden="true"></span>
+          <span>مكتب أبحاث • أكثر من 15 عاماً في خدمة 7,522 باحثاً وأستاذاً جامعياً</span>
         </div>
 
-        <div class="hero-visual-wrap">
-          <div class="hero-photo-frame">
-            <img src="assets/hero-researchers.jpg" alt="استشارات النشر الدولي والبحث العلمي في مكتب أبحاث للخدمات الأكاديمية" loading="eager" />
-          </div>
-          <div class="hero-trust-caption">
-            <span><strong>ميثاق النزاهة الأكاديمية:</strong> نساندك علمياً ومنهجياً ولا نكتب البحوث نيابةً عن الباحث.</span>
-          </div>
+        <h1 class="hero-title" id="hero-main-heading">
+          مرافقك العلمي الموثوق للنشر الدولي<br class="hero-br-desktop" />
+          في مجلات <span class="hero-title-accent" dir="ltr">Scopus</span> و <span class="hero-title-accent" dir="ltr">Clarivate</span>
+        </h1>
+
+        <p class="hero-lead">
+          مهمتنا مساندة الأساتذة الجامعيين وطلبة الماجستير والدكتوراه علمياً ومنهجياً وإحصائياً ولغوياً لوضع أبحاثهم في المجلات العالمية الرصينة بأمانة وسرية تامة.
+        </p>
+
+        <div class="hero-pathways">
+          <button type="button" class="pathway-card is-flagship" id="hero-flagship-pathway" data-service="توجيه النشر الدولي في Scopus / Clarivate">
+            <div class="pathway-main">
+              <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="3.6" y1="9" x2="20.4" y2="9"></line>
+                <line x1="3.6" y1="15" x2="20.4" y2="15"></line>
+                <path d="M11.5 3a17 17 0 0 0 0 18"></path>
+                <path d="M12.5 3a17 17 0 0 1 0 18"></path>
+              </svg>
+              <div>
+                <div class="pathway-title">
+                  <span>النشر الدولي في Scopus و Clarivate</span>
+                  <span class="pathway-badge">الخدمة الأهم</span>
+                </div>
+                <div class="pathway-sub">فحص رصانة المجلات وترشيح الوعاء المعتمد للترقية والمناقشة</div>
+              </div>
+            </div>
+            <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <a href="#services" class="pathway-card" id="hero-services-pathway">
+            <div class="pathway-main">
+              <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              <div>
+                <div class="pathway-title">استعرض خدمات المكتب الأكاديمية</div>
+                <div class="pathway-sub">التحليل الإحصائي، التدقيق اللغوي، الأصالة، والرسائل الجامعية</div>
+              </div>
+            </div>
+            <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </a>
+
+          <a href="#consultation" class="pathway-card" id="hero-contact-pathway">
+            <div class="pathway-main">
+              <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <div>
+                <div class="pathway-title">تواصل مباشر مع مستشار علمي</div>
+                <div class="pathway-sub">واتساب الأعمال، اتصال هاتفي مباشر، أو البريد الرسمي</div>
+              </div>
+            </div>
+            <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-trust-caption">
+          <span><strong>ميثاق النزاهة الأكاديمية:</strong> نساندك علمياً ومنهجياً ولا نكتب البحوث نيابةً عن الباحث.</span>
         </div>
       </div>
     </section>
