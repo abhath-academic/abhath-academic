@@ -21,6 +21,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=14" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"فاحص رصانة المجلات في Scopus و Clarivate وكشف المجلات المفترسة","url":"https://abhath-office.com/tools/scopus-journal-checker.html","applicationCategory":"EducationalApplication","operatingSystem":"All","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IQD"},"description":"أداة التحقق المنهجي من فهرسة المجلات العلمية في Scopus و Clarivate Web of Science وكشف المجلات المفترسة والمختطفة (Hijacked Journals) وفق بروتوكول الـ 7 خطوات المعتمد للترقيات العلمية والدراسات العليا.","provider":{"@type":"EducationalOrganization","name":"مكتب أبحاث للخدمات الأكاديمية","url":"https://abhath-office.com/","telephone":"+9647717603358","email":"info@abhath-office.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"مكتب أبحاث للخدمات الأكاديمية","item":"https://abhath-office.com/"},{"@type":"ListItem","position":2,"name":"مختبر أدوات الباحث المجاني","item":"https://abhath-office.com/tools/"},{"@type":"ListItem","position":3,"name":"فاحص رصانة المجلات في Scopus و Clarivate وكشف المجلات المفترسة","item":"https://abhath-office.com/tools/scopus-journal-checker.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"كيف أميّز بين المجلة الأصيلة في سكوبس والمجلة المختطفة (Hijacked Journal)؟","acceptedAnswer":{"@type":"Answer","text":"المجلة المختطفة تنشئ موقعاً إلكترونياً مزيفاً ينتحل اسم ورقم ISSN لمجلة رصينة حقيقية. الطريقة الوحيدة لكشفها هي الدخول لصفحة المجلة داخل موقع scopus.com/sources والضغط على رابط Source Homepage الموجود داخل سكوبس ومقارنة النطاق حرفياً، مع التأكد من أن الأبحاث المنشورة في الموقع تظهر فعلياً في أرشيف سكوبس الحديث."}},{"@type":"Question","name":"هل يقدم مكتب أبحاث خدمة الفحص الرسمي للمجلة قبل الإرسال أو الدفع؟","acceptedAnswer":{"@type":"Answer","text":"نعم، يوفر مكتب أبحاث للخدمات الأكاديمية فحصاً موثقاً لرصانة وفهرسة المجلات في Scopus و Clarivate ومطابقتها لتعليمات الترقيات العلمية والدراسات العليا قبل الإرسال."}}]}]}</script>
+  <!-- Meta Pixel Code (Abhath Office Dataset: 1970985790977335) -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1970985790977335');
+  fbq('track', 'PageView');
+  (function(){
+    var p = location.pathname || '/';
+    var cat = p.indexOf('/tools/') !== -1 ? 'ResearchTool' :
+              p.indexOf('/articles/') !== -1 ? 'AcademicArticle' :
+              p.indexOf('/services/') !== -1 ? 'AcademicService' :
+              p.indexOf('/book') !== -1 ? 'BookingPortal' :
+              p.indexOf('/track') !== -1 ? 'OrderTracking' : '';
+    if (cat) {
+      fbq('track', 'ViewContent', { content_category: cat, content_name: document.title });
+    }
+    document.addEventListener('click', function(ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a || !a.href) return;
+      var h = a.href.toLowerCase();
+      if (h.indexOf('wa.me/') !== -1 || h.indexOf('whatsapp.com') !== -1 || h.indexOf('tel:') === 0 || h.indexOf('mailto:') === 0) {
+        fbq('track', 'Contact', { content_name: h.split('?')[0] });
+      } else if (h.indexOf('.pdf') !== -1) {
+        fbq('track', 'Lead', { content_category: 'AcademicGuidePDF', content_name: a.href.split('/').pop() });
+      }
+    }, true);
+    document.addEventListener('submit', function(ev) {
+      if (location.pathname.indexOf('/book') !== -1) {
+        fbq('track', 'Lead', { content_category: 'ConsultationBooking', content_name: 'BookingPortalSubmit' });
+      }
+    }, true);
+  })();
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1970985790977335&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
   <div class="institutional-topbar">

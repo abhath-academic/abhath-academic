@@ -20,6 +20,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=15" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "مساندة ملفات وبحوث الترقية العلمية لتدريسيي الجامعات العراقية", "description": "مساندة علمية واستشارية لتدريسيي الجامعات العراقية في استيفاء متطلبات الترقية العلمية (مدرس، أستاذ مساعد، أستاذ): فحص رصانة مجلات سكوبس، التدقيق اللغوي، والتحليل الإحصائي.", "url": "https://abhath-office.com/services/iraqi-academic-promotion-guide.html", "provider": {"@type": "EducationalOrganization", "name": "مكتب أبحاث للخدمات الأكاديمية", "url": "https://abhath-office.com/", "telephone": "+9647717603358", "email": "info@abhath-office.com"}, "areaServed": ["IQ", "SA", "AE", "KW", "QA", "JO", "OM"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "لماذا يُرفض بحث منشور في مجلة سكوبس أحياناً عند التقديم للترقية العلمية؟", "acceptedAnswer": {"@type": "Answer", "text": "أبرز أسباب عدم الاحتساب هي النشر في موقع مختطف (Hijacked) ينتحل اسم مجلة أصيلة، أو خروج المجلة من فهرسة Scopus قبل تاريخ قبول/نشر البحث، أو النشر في عدد خاص غير معتمد؛ ولذلك نشدد على الفحص المسبق الدقيق قبل الإرسال."}}, {"@type": "Question", "name": "كيف أتحقق من جاهزية ملفي الحالي قبل رفع معاملة الترقية؟", "acceptedAnswer": {"@type": "Answer", "text": "وفّرنا أداة مجانية تفاعلية على موقعنا (مخطّط الترقية العلمية في العراق) تتيح لك مراجعة عدد البحوث والبحث المنفرد وفهرسة المجلات في أقل من دقيقة، ويمكنك بعدها مراسلتنا لتدقيق روابط المجلات مجاناً."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "مكتب أبحاث للخدمات الأكاديمية", "item": "https://abhath-office.com/"}, {"@type": "ListItem", "position": 2, "name": "مساندة ملفات وبحوث الترقية العلمية لتدريسيي الجامعات العراقية", "item": "https://abhath-office.com/services/iraqi-academic-promotion-guide.html"}]}]}</script>
+  <!-- Meta Pixel Code (Abhath Office Dataset: 1970985790977335) -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1970985790977335');
+  fbq('track', 'PageView');
+  (function(){
+    var p = location.pathname || '/';
+    var cat = p.indexOf('/tools/') !== -1 ? 'ResearchTool' :
+              p.indexOf('/articles/') !== -1 ? 'AcademicArticle' :
+              p.indexOf('/services/') !== -1 ? 'AcademicService' :
+              p.indexOf('/book') !== -1 ? 'BookingPortal' :
+              p.indexOf('/track') !== -1 ? 'OrderTracking' : '';
+    if (cat) {
+      fbq('track', 'ViewContent', { content_category: cat, content_name: document.title });
+    }
+    document.addEventListener('click', function(ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (!a || !a.href) return;
+      var h = a.href.toLowerCase();
+      if (h.indexOf('wa.me/') !== -1 || h.indexOf('whatsapp.com') !== -1 || h.indexOf('tel:') === 0 || h.indexOf('mailto:') === 0) {
+        fbq('track', 'Contact', { content_name: h.split('?')[0] });
+      } else if (h.indexOf('.pdf') !== -1) {
+        fbq('track', 'Lead', { content_category: 'AcademicGuidePDF', content_name: a.href.split('/').pop() });
+      }
+    }, true);
+    document.addEventListener('submit', function(ev) {
+      if (location.pathname.indexOf('/book') !== -1) {
+        fbq('track', 'Lead', { content_category: 'ConsultationBooking', content_name: 'BookingPortalSubmit' });
+      }
+    }, true);
+  })();
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1970985790977335&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
   <header class="site-header">
