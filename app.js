@@ -715,13 +715,13 @@
                   <span class="blog-cat-badge">${post.categoryLabel}</span>
                   <span class="blog-read-meta">${post.readTime}</span>
                 </div>
-                <h3 class="blog-card-title">${post.title}</h3>
+                <h3 class="blog-card-title"><a href="articles/${post.id}.html" data-open-post="${post.id}">${post.title}</a></h3>
                 <p class="blog-card-excerpt">${post.excerpt}</p>
               </div>
               <div class="blog-card-footer">
-                <button type="button" class="service-link" data-open-post="${post.id}" id="open-post-${post.id}">
+                <a href="articles/${post.id}.html" class="service-link" data-open-post="${post.id}" id="open-post-${post.id}">
                   اقرأ المقال ←
-                </button>
+                </a>
                 <button type="button" class="bookmark-btn ${isSaved ? "is-saved" : ""}" data-save-post="${post.id}">
                   ${isSaved ? "★ محفوظ" : "☆ حفظ"}
                 </button>
@@ -734,7 +734,9 @@
 
     // Bind open & bookmark handlers
     document.querySelectorAll("[data-open-post]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
         openArticleReader(btn.getAttribute("data-open-post"));
       });
     });
