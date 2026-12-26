@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="assets/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-dark: #081223;
@@ -32,7 +32,7 @@
       padding: 0;
     }
     body {
-      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+      font-family: 'Tajawal', system-ui, sans-serif;
       background: radial-gradient(circle at 50% 0%, #17335e 0%, var(--bg-dark) 60%);
       color: var(--text);
       min-height: 100vh;
@@ -67,7 +67,7 @@
       border: 2px solid var(--gold);
     }
     .brand-title {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-weight: 900;
       font-size: 0.98rem;
       line-height: 1.25;
@@ -77,7 +77,7 @@
       color: var(--muted);
     }
     .date-pill {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-size: 0.75rem;
       font-weight: 800;
       color: var(--gold);
@@ -110,7 +110,7 @@
       border: none;
       border-radius: 10px;
       padding: 0.48rem 0.8rem;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-weight: 900;
       font-size: 0.78rem;
       cursor: pointer;
@@ -132,7 +132,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-weight: 800;
       font-size: 0.8rem;
       color: #081223;
@@ -159,7 +159,7 @@
       display: block;
     }
     .status-title {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-size: 1.05rem;
       font-weight: 900;
       line-height: 1.4;
@@ -183,7 +183,7 @@
       gap: 0.55rem;
       background: linear-gradient(135deg, var(--wa), var(--wa-dark));
       color: #ffffff;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-weight: 900;
       font-size: 0.98rem;
       padding: 0.92rem 1.1rem;
@@ -208,7 +208,7 @@
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 0.65rem 0.75rem;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-weight: 700;
       font-size: 0.83rem;
       text-decoration: none;
@@ -236,7 +236,7 @@
       display: block;
     }
     details.studio-toggle summary {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-weight: 800;
       font-size: 0.96rem;
       color: var(--gold);
@@ -263,7 +263,7 @@
       font-size: 1rem;
     }
     .gallery-hdr {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-size: 1.02rem;
       font-weight: 800;
       color: var(--gold);
@@ -302,7 +302,7 @@
       font-weight: 700;
     }
     .mini-title {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Tajawal', sans-serif;
       font-size: 0.81rem;
       font-weight: 800;
       line-height: 1.35;
@@ -647,10 +647,10 @@
           ctx.drawImage(logoImg, 939, 170, 74, 74);
         }
         ctx.fillStyle = "#ffffff";
-        ctx.font = "900 32px Cairo, sans-serif";
+        ctx.font = "900 32px Tajawal, sans-serif";
         ctx.fillText("مكتب أبحاث للخدمات الأكاديمية", 912, 202);
         ctx.fillStyle = "#cbd5e1";
-        ctx.font = "600 20px Cairo, sans-serif";
+        ctx.font = "600 20px Tajawal, sans-serif";
         ctx.fillText("بغداد – العراق • استشارات النشر والبحث العلمي", 912, 236);
 
         // Badge
@@ -663,7 +663,7 @@
         ctx.stroke();
         ctx.fillStyle = "#facc15";
         ctx.textAlign = "center";
-        ctx.font = "800 22px Cairo, sans-serif";
+        ctx.font = "800 22px Tajawal, sans-serif";
         ctx.fillText(badge, 207, 213);
 
         // Headline
@@ -671,7 +671,7 @@
         ctx.fillStyle = "#facc15";
         ctx.fillRect(1008, 305, 10, 145);
         ctx.fillStyle = "#ffffff";
-        ctx.font = "900 50px Cairo, sans-serif";
+        ctx.font = "900 50px Tajawal, sans-serif";
         const hLines = wrapArabicLines(ctx, headline, 910).slice(0, 3);
         let hy = 355;
         hLines.forEach((ln) => {
@@ -698,12 +698,12 @@
           ctx.fill();
           ctx.fillStyle = "#0b192e";
           ctx.textAlign = "center";
-          ctx.font = "900 24px Cairo, sans-serif";
+          ctx.font = "900 24px Tajawal, sans-serif";
           ctx.fillText(String(i + 1), 966, py + 58);
 
           ctx.textAlign = "right";
           ctx.fillStyle = "#f8fafc";
-          ctx.font = "700 30px Cairo, sans-serif";
+          ctx.font = "700 30px Tajawal, sans-serif";
           pLines.forEach((pln, li) => {
             ctx.fillText(pln, 922, py + 58 + li * 46);
           });
@@ -721,7 +721,7 @@
 
         ctx.fillStyle = "#facc15";
         ctx.textAlign = "right";
-        ctx.font = "900 28px Cairo, sans-serif";
+        ctx.font = "900 28px Tajawal, sans-serif";
         const ctaLines = wrapArabicLines(ctx, "💬 " + cta, 740).slice(0, 2);
         ctaLines.forEach((cl, ci) => {
           ctx.fillText(cl, 984, 1572 + ci * 40);
@@ -729,7 +729,7 @@
         ctx.direction = "ltr";
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
-        ctx.font = "800 26px Cairo, sans-serif";
+        ctx.font = "800 26px Tajawal, sans-serif";
         ctx.fillText("+964 771 760 3358  |  www.abhath-office.com", 984, 1676);
 
         if (qrImg.complete && qrImg.naturalWidth) {

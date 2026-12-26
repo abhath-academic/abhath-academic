@@ -17,8 +17,8 @@
   <link rel="icon" href="../assets/logo.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=17" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=21" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -259,7 +259,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer is-dark-charcoal">
     <div class="container footer-inner">
       <div>© 2011–2027 مكتب أبحاث للخدمات الأكاديمية والاستشارات البحثية — بغداد، العراق.</div>
       <div style="display:flex;gap:1rem;flex-wrap:wrap;">
@@ -412,7 +412,7 @@
       const labels = AXES.map((ax, i) => {
         const [lx, ly] = polarPoint(cx, cy, maxR + 30, i, N);
         return `
-          <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-family="'Cairo', sans-serif" font-weight="800" font-size="11.5" fill="#18202c">
+          <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-family="'Tajawal', sans-serif" font-weight="800" font-size="11.5" fill="#18202c">
             ${ax.shortLabel} (${axisValues[i]}%)
           </text>
         `;

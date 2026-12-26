@@ -49,9 +49,22 @@
   --radius-md: 12px;
   --radius-lg: 16px;
 
-  --container-max: 1152px;
-  --font-arabic: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  --container-max: 1168px;
+  --font-arabic: 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Tajawal', sans-serif;
+
+  /* Enago-Inspired Executive Academic Palette */
+  --bg-cream: #f4ece6;
+  --bg-cream-soft: #faf6f2;
+  --cta-crimson: #d52b1e;
+  --cta-crimson-hover: #b52116;
+  --cta-action-blue: #147fd4;
+  --cta-action-bevel: #0b5fa3;
+  --cta-action-hover: #0f6ab4;
+  --nav-charcoal: #323842;
+  --nav-charcoal-deep: #252a32;
+  --footer-charcoal: #181b20;
+  --badge-gold: #ffe44d;
 }
 
 *,
@@ -1105,7 +1118,7 @@ button {
 }
 
 .platform-wordmark {
-  font-family: 'Plus Jakarta Sans', 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', 'Tajawal', system-ui, -apple-system, sans-serif;
   font-size: 1.02rem;
   font-weight: 800;
   line-height: 1.22;
@@ -2389,5 +2402,1327 @@ select.field-control {
   }
   .article-modal-body {
     padding: 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   13. Enago-Inspired Executive Academic Design System v5.0 (Tajawal Edition)
+   ========================================================================== */
+
+/* 13A. Top Dismissible Announcement / Member Offer Strip */
+.enago-promo-bar {
+  background: linear-gradient(90deg, #136f45 0%, #249e63 50%, #136f45 100%);
+  color: #ffffff;
+  font-size: 0.87rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 65;
+}
+
+.enago-promo-bar[hidden] {
+  display: none;
+}
+
+.enago-promo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 40px;
+  padding: 0.35rem 2.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.promo-yellow-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--badge-gold);
+  color: #111827;
+  font-weight: 900;
+  font-size: 0.79rem;
+  padding: 0.14rem 0.62rem;
+  border-radius: 5px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.promo-action-link {
+  color: #ffe44d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 800;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.promo-close-btn {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.promo-close-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* 13B. Two-Tier Institutional Header (White Utility Bar + Sticky Charcoal Nav) */
+.enago-utility-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--line-hairline);
+  position: relative;
+  z-index: 62;
+}
+
+.enago-utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 76px;
+  padding-block: 0.55rem;
+}
+
+.enago-brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--line-hairline);
+  object-fit: cover;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.enago-brand-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1.18rem;
+  color: #0e223d;
+  line-height: 1.22;
+}
+
+.enago-brand-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 0.1rem;
+}
+
+.enago-utility-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Dual Pill Language Toggle (sa.enago.com style) */
+.lang-dual-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f4f8;
+  border: 1px solid #dce3ec;
+  border-radius: 999px;
+  padding: 3px;
+  height: 38px;
+}
+
+.lang-dual-opt {
+  padding: 0.25rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #374151;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-dual-opt.is-active {
+  background: #17824f;
+  color: #ffffff;
+}
+
+.lang-dual-opt:not(.is-active):hover {
+  color: var(--cta-action-blue);
+}
+
+/* Contact Support Pill Dropdown */
+.contact-dropdown-wrap {
+  position: relative;
+}
+
+.contact-pill-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 40px;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d5dde7;
+  box-shadow: 0 2px 8px rgba(15, 30, 54, 0.05);
+  color: #1f2937;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.contact-pill-trigger:hover {
+  border-color: var(--cta-action-blue);
+  color: var(--cta-action-blue);
+}
+
+.contact-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  width: 268px;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 0 16px 38px rgba(15, 30, 54, 0.14);
+  padding: 0.55rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  z-index: 90;
+}
+
+.contact-dropdown-wrap.is-open .contact-dropdown-menu,
+.contact-dropdown-wrap:focus-within .contact-dropdown-menu {
+  display: flex;
+}
+
+.contact-drop-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  transition: background-color 0.14s ease;
+}
+
+.contact-drop-item:hover {
+  background: #f1f6fd;
+}
+
+.contact-drop-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0e223d;
+}
+
+.contact-drop-val {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cta-action-blue);
+  margin-top: 0.1rem;
+}
+
+/* Signature Enago Beveled Blue CTA Button */
+.btn-enago-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.55rem 1.35rem;
+  border-radius: 6px;
+  background: var(--cta-action-blue);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.92rem;
+  border: none;
+  border-bottom: 3px solid var(--cta-action-bevel);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.btn-enago-blue:hover {
+  background: var(--cta-action-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Signature Enago Crimson Hero CTA Button */
+.btn-enago-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.72rem 1.75rem;
+  border-radius: 6px;
+  background: var(--cta-crimson);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  border: none;
+  box-shadow: 0 8px 22px rgba(213, 43, 30, 0.28);
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.15s ease;
+}
+
+.btn-enago-red:hover {
+  background: var(--cta-crimson-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-hero-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 48px;
+  padding: 0.72rem 1.4rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-hero-outline:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+/* Sticky Dark Charcoal Navigation Bar */
+.enago-dark-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--nav-charcoal);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.enago-dark-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+
+.enago-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.14rem;
+  flex-wrap: nowrap;
+}
+
+.enago-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.66rem 0.68rem;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.enago-nav-item:hover,
+.enago-nav-item:focus-visible {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+
+.enago-nav-home {
+  padding-inline: 0.65rem;
+  color: #ffe44d;
+}
+
+/* Nav Dropdown for All 7 Services */
+.nav-dropdown-wrap {
+  position: relative;
+}
+
+.nav-dropdown-panel {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  min-width: 300px;
+  background: #ffffff;
+  color: var(--ink-primary);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(15, 25, 42, 0.18);
+  padding: 0.5rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 85;
+}
+
+.nav-dropdown-wrap:hover .nav-dropdown-panel,
+.nav-dropdown-wrap:focus-within .nav-dropdown-panel {
+  display: flex;
+}
+
+.nav-dropdown-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.58rem 0.85rem;
+  border-radius: 7px;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #182232;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.nav-dropdown-link:hover {
+  background: #f0f6ff;
+  color: var(--cta-action-blue);
+}
+
+/* 13C. Split Executive Hero Carousel (sa.enago.com Split Layout) */
+.enago-hero-carousel {
+  position: relative;
+  overflow: hidden;
+  background: #091b29;
+  color: #ffffff;
+}
+
+.enago-hero-slide {
+  display: none;
+  position: relative;
+  min-height: 468px;
+  align-items: center;
+}
+
+.enago-hero-slide.is-active {
+  display: flex;
+  animation: heroFadeIn 0.35s ease;
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+.enago-hero-slide.slide-theme-1 {
+  background:
+    radial-gradient(circle at 78% 45%, rgba(20, 127, 212, 0.22) 0%, transparent 54%),
+    linear-gradient(105deg, #091b29 0%, #0b2439 52%, #0e3152 100%);
+}
+
+.enago-hero-slide.slide-theme-2 {
+  background:
+    radial-gradient(circle at 78% 45%, rgba(24, 140, 88, 0.20) 0%, transparent 54%),
+    linear-gradient(105deg, #102230 0%, #132c41 52%, #163956 100%);
+}
+
+/* Subtle curved architectural arc behind copy (zero grid clutter) */
+.enago-hero-slide::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -12%;
+  top: -30%;
+  width: 68%;
+  height: 165%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+
+.enago-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: 3.1rem 2.9rem;
+}
+
+.enago-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.enago-hero-h1,
+.enago-hero-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.95rem, 3.25vw, 2.85rem);
+  font-weight: 900;
+  line-height: 1.32;
+  color: #ffffff;
+  margin-bottom: 1.05rem;
+}
+
+.hero-yellow-tag {
+  display: inline-flex;
+  align-items: center;
+  background: var(--badge-gold);
+  color: #111827;
+  font-size: 0.88rem;
+  font-weight: 900;
+  padding: 0.22rem 0.78rem;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-inline-start: 0.45rem;
+  line-height: 1.4;
+}
+
+.enago-hero-lead {
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.82;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 56ch;
+  margin-bottom: 1.75rem;
+}
+
+.enago-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.enago-hero-charter {
+  margin-top: 1.15rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+}
+
+/* Hero Visual Stage (Scholar Portrait + Crisp Floating Journal Covers) */
+.enago-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+
+.hero-portrait-frame {
+  position: relative;
+  z-index: 3;
+  width: 350px;
+  max-width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-portrait-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Crisp HTML/CSS Floating Journal Cover Badges flanking the scholar */
+.hero-journal-card {
+  position: absolute;
+  z-index: 4;
+  background: #ffffff;
+  color: #0e223d;
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  box-shadow: 0 14px 32px rgba(5, 15, 30, 0.32);
+  border-top: 4px solid var(--cta-action-blue);
+  min-width: 148px;
+  direction: ltr;
+  text-align: left;
+}
+
+.hero-journal-card.card-pos-top {
+  top: 14px;
+  inset-inline-end: -10px;
+  border-top-color: #16804c;
+}
+
+.hero-journal-card.card-pos-bottom {
+  bottom: 18px;
+  inset-inline-start: -12px;
+  border-top-color: var(--cta-crimson);
+}
+
+.hj-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  background: #0f294a;
+  color: #ffe44d;
+  margin-bottom: 0.28rem;
+}
+
+.hj-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0f2238;
+  line-height: 1.25;
+}
+
+.hj-sub {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #526175;
+  margin-top: 0.12rem;
+}
+
+/* Circular Hero Carousel Arrows & Dots */
+.hero-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  color: #182232;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.hero-nav-arrow:hover {
+  background: #ffe44d;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.hero-nav-prev {
+  inset-inline-start: 1.15rem;
+}
+
+.hero-nav-next {
+  inset-inline-end: 1.15rem;
+}
+
+.hero-dots-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-dot-btn {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-dot-btn.is-active {
+  width: 26px;
+  background: #ffe44d;
+}
+
+/* 13D. Warm Academic Cream Trust Marquee Right Below Hero (sa.enago.com #F4ECE6) */
+.platforms-marquee-section.is-cream-marquee {
+  background-color: var(--bg-cream);
+  border-top: none;
+  border-bottom: 1px solid #e7ddd4;
+  padding: 1.65rem 0 1.95rem;
+}
+
+.platforms-marquee-section.is-cream-marquee .platforms-marquee-head {
+  margin-bottom: 1.1rem;
+}
+
+.platforms-marquee-section.is-cream-marquee .platforms-marquee-kicker {
+  color: #4b4743;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.platforms-marquee-section.is-cream-marquee .platform-logo-box {
+  background: #ffffff;
+  border-color: rgba(120, 100, 82, 0.14);
+  box-shadow: 0 4px 12px rgba(45, 32, 20, 0.04);
+}
+
+/* 13E. Enago-Elevated White Services Grid */
+.enago-services-section {
+  background: #ffffff;
+}
+
+.enago-services-section .section-header {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 760px;
+}
+
+.enago-services-section .service-card {
+  background: #ffffff;
+  border: 1px solid #e4e9f0;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(18, 32, 56, 0.055);
+}
+
+.enago-services-section .service-card:hover {
+  border-color: rgba(20, 127, 212, 0.42);
+  box-shadow: 0 16px 36px rgba(18, 32, 56, 0.11);
+}
+
+.enago-services-section .service-card.is-primary-service {
+  border-color: rgba(20, 127, 212, 0.36);
+}
+
+.enago-services-section .service-line-icon {
+  color: var(--cta-crimson);
+  width: 36px;
+  height: 36px;
+}
+
+.services-bottom-cta {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+/* 13F. Subject-Matter Specialists & Disciplines Grid ("مختصون على دراية بمجال تخصصك") */
+.specialists-section {
+  background: #fafbfd;
+  border-top: 1px solid var(--line-hairline);
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+.specialists-section .section-header {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 760px;
+}
+
+.specialists-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.specialist-card {
+  background: #ffffff;
+  border: 1px solid #e4e9f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15, 28, 48, 0.045);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.specialist-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(15, 28, 48, 0.09);
+}
+
+.specialist-card-top {
+  background: #edf1f6;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid #e2e7ef;
+}
+
+.specialist-avatar-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0f294a;
+  color: #ffe44d;
+  font-weight: 900;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.specialist-cred-en {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #147fd4;
+  direction: ltr;
+}
+
+.specialist-card-body {
+  padding: 1.35rem;
+}
+
+.specialist-title {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-bottom: 0.5rem;
+}
+
+.specialist-desc {
+  font-size: 0.89rem;
+  color: var(--ink-secondary);
+  line-height: 1.72;
+  margin-bottom: 1rem;
+}
+
+.specialist-metrics-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line-hairline);
+  border-bottom: 1px solid var(--line-hairline);
+  padding-block: 0.6rem;
+  margin-bottom: 0.9rem;
+  text-align: center;
+}
+
+.specialist-metric-item:first-child {
+  border-inline-end: 1px solid var(--line-hairline);
+}
+
+.specialist-metric-num {
+  font-weight: 900;
+  font-size: 0.94rem;
+  color: #0e223d;
+}
+
+.specialist-metric-lbl {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.specialist-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.specialist-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #f1f4f8;
+  color: #334155;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+}
+
+/* 13G. Warm Cream Band — Indexed Venues Proof & Researcher Testimonials (#F4ECE6) */
+.cream-proof-band {
+  background: var(--bg-cream);
+  border-bottom: 1px solid #e7ddd4;
+}
+
+.cream-proof-band .section-header {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 760px;
+}
+
+.accepted-venues-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 3.5rem;
+}
+
+.venue-proof-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.55rem;
+  border: 1px solid rgba(120, 100, 82, 0.14);
+  box-shadow: 0 8px 22px rgba(45, 32, 20, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.venue-if-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #283342;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.24rem 0.68rem;
+  border-radius: 6px;
+  direction: ltr;
+  width: fit-content;
+}
+
+.venue-proof-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #0e223d;
+  margin-top: 0.65rem;
+  margin-bottom: 0.4rem;
+}
+
+.venue-proof-meta {
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+}
+
+.enago-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.enago-quote-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.65rem 1.75rem;
+  border: 1px solid rgba(120, 100, 82, 0.14);
+  box-shadow: 0 6px 20px rgba(45, 32, 20, 0.045);
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+}
+
+.quote-avatar-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #eef4fb;
+  border: 2px solid #d5e4f7;
+  color: var(--cta-action-blue);
+  font-weight: 900;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quote-text {
+  font-size: 0.94rem;
+  color: #263244;
+  line-height: 1.78;
+  margin-bottom: 0.75rem;
+}
+
+.quote-author-name {
+  font-weight: 800;
+  font-size: 0.93rem;
+  color: #0e223d;
+}
+
+.quote-author-affil {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cta-action-blue);
+}
+
+/* 13H. Split Academic Partnerships Cards (Faculty / Postgraduate Solutions) */
+.partnerships-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.65rem;
+  margin-bottom: 3.25rem;
+}
+
+.partnership-card {
+  background: var(--bg-cream-soft);
+  border: 1px solid #e6ddd3;
+  border-radius: 14px;
+  padding: 2rem 2.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.partnership-card h3 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #0e223d;
+  margin-bottom: 0.5rem;
+}
+
+.partnership-card p {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  line-height: 1.78;
+}
+
+/* 13I. Clean Hairline FAQ Accordion with + / − Expanders (sa.enago.com Section 9) */
+.enago-faq-section {
+  background: #ffffff;
+  border-top: 1px solid var(--line-hairline);
+}
+
+.enago-faq-section .section-header {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 720px;
+}
+
+.enago-faq-wrap {
+  max-width: 880px;
+  margin-inline: auto;
+  border-top: 1px solid #dfe5ec;
+}
+
+.faq-item {
+  border-bottom: 1px solid #dfe5ec;
+  background: #ffffff;
+}
+
+.faq-question {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.03rem;
+  font-weight: 800;
+  color: #142235;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question:hover {
+  color: var(--cta-action-blue);
+}
+
+.faq-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: var(--cta-action-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.15s ease;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+  background: var(--cta-action-blue);
+  color: #ffffff;
+}
+
+.faq-answer {
+  padding: 0 0.5rem 1.3rem;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  line-height: 1.82;
+}
+
+.enago-legal-disclaimer {
+  max-width: 900px;
+  margin: 2.2rem auto 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line-hairline);
+  text-align: center;
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+  line-height: 1.75;
+}
+
+/* 13J. Dark Charcoal 4-Column Institutional Footer (sa.enago.com Section 10) */
+.site-footer.is-dark-charcoal {
+  background: var(--footer-charcoal);
+  color: rgba(255, 255, 255, 0.78);
+  border-top: 4px solid var(--cta-action-blue);
+  padding: 3.8rem 0 2.4rem;
+}
+
+.site-footer.is-dark-charcoal .footer-grid-4 {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr 0.95fr 0.95fr;
+  gap: 2.2rem;
+  padding-bottom: 2.4rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.site-footer.is-dark-charcoal .footer-brand-title,
+.site-footer.is-dark-charcoal .footer-col-title {
+  color: #ffffff;
+}
+
+.site-footer.is-dark-charcoal .footer-nav-list a {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.site-footer.is-dark-charcoal .footer-nav-list a:hover {
+  color: #ffe44d;
+}
+
+.site-footer.is-dark-charcoal .footer-contact-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.site-footer.is-dark-charcoal .footer-contact-chip:hover {
+  border-color: #ffe44d;
+  color: #ffe44d;
+}
+
+.site-footer.is-dark-charcoal .footer-inner {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.site-footer.is-dark-charcoal .footer-inner a {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 700;
+  transition: color 0.15s ease;
+}
+
+.site-footer.is-dark-charcoal .footer-inner a:hover {
+  color: #ffe44d !important;
+}
+
+/* 13K. Persistent Floating WhatsApp Chat Pill & Scroll-to-Top Utility */
+.floating-wa-widget {
+  position: fixed;
+  bottom: 20px;
+  inset-inline-end: 20px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #ffffff;
+  color: #0e223d;
+  border: 2px solid #1ebe5d;
+  border-radius: 999px;
+  padding: 0.38rem 0.45rem 0.38rem 1rem;
+  box-shadow: 0 10px 28px rgba(15, 30, 54, 0.18);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.85rem;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+[dir="rtl"] .floating-wa-widget {
+  padding: 0.38rem 1rem 0.38rem 0.45rem;
+}
+
+.floating-wa-widget:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(15, 30, 54, 0.25);
+}
+
+.floating-wa-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1ebe5d;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.floating-scroll-top {
+  position: fixed;
+  bottom: 22px;
+  inset-inline-start: 20px;
+  z-index: 94;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(40, 51, 66, 0.86);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.floating-scroll-top:hover {
+  background: var(--cta-action-blue);
+  transform: translateY(-2px);
+}
+
+/* 13L. Responsive Adjustments for Enago-Inspired Components */
+@media (max-width: 1040px) {
+  .enago-dark-navbar {
+    position: relative;
+  }
+  .enago-dark-nav-inner {
+    min-height: 0;
+  }
+  .enago-nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 0.65rem 0 0.9rem;
+  }
+  .enago-nav-links.open {
+    display: flex;
+  }
+  .nav-dropdown-panel {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background: rgba(255, 255, 255, 0.06);
+    margin-top: 0.25rem;
+  }
+  .nav-dropdown-link {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .enago-hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-block: 2.5rem 3rem;
+  }
+  .enago-hero-copy {
+    align-items: center;
+  }
+  .enago-hero-actions {
+    justify-content: center;
+  }
+  .hero-nav-arrow {
+    display: none;
+  }
+  .specialists-grid,
+  .accepted-venues-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .site-footer.is-dark-charcoal .footer-grid-4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .enago-promo-inner {
+    font-size: 0.77rem;
+    padding-inline: 0.65rem 2.05rem;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .promo-close-btn {
+    top: 7px;
+    inset-inline-end: 7px;
+    transform: none;
+  }
+  .enago-utility-inner {
+    min-height: 62px;
+    gap: 0.4rem;
+  }
+  .enago-utility-controls {
+    gap: 0.35rem;
+  }
+  .enago-brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+  .enago-brand-title {
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+  .enago-brand-sub,
+  .contact-dropdown-wrap,
+  .enago-utility-cta-desktop {
+    display: none;
+  }
+  .lang-dual-pill {
+    height: 32px;
+  }
+  .lang-dual-opt {
+    padding: 0.18rem 0.5rem;
+    font-size: 0.72rem;
+  }
+  .enago-hero-h1,
+  .enago-hero-h2 {
+    font-size: 1.55rem;
+  }
+  .hero-yellow-tag {
+    display: inline-flex;
+    font-size: 0.76rem;
+    margin-top: 0.35rem;
+    margin-inline-start: 0;
+  }
+  .enago-hero-lead {
+    font-size: 0.95rem;
+  }
+  .enago-hero-actions .btn-enago-red,
+  .enago-hero-actions .btn-hero-outline {
+    width: 100%;
+  }
+  .hero-portrait-frame {
+    width: 270px;
+  }
+  .hero-journal-card {
+    padding: 0.45rem 0.6rem;
+    min-width: 122px;
+  }
+  .specialists-grid,
+  .accepted-venues-grid,
+  .enago-testimonials-grid,
+  .partnerships-split-grid,
+  .site-footer.is-dark-charcoal .footer-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .enago-quote-card {
+    flex-direction: column;
+    padding: 1.35rem;
+  }
+  .floating-wa-label {
+    display: none;
+  }
+  .floating-wa-widget,
+  [dir="rtl"] .floating-wa-widget {
+    padding: 0.25rem;
   }
 }

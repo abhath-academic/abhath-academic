@@ -1649,7 +1649,91 @@
   }
 
   // --------------------------------------------------------------------------
-  // 9. Initialization: Deep-link Article Hash (Zero Intrusive Auto-Popups!)
+  // 9. Enago-Inspired Header Dropdown, Promo Bar, Hero Carousel & Scroll-Top
+  // --------------------------------------------------------------------------
+  const promoBar = document.getElementById("enago-promo-bar");
+  const closePromoBtn = document.getElementById("close-promo-bar");
+  if (promoBar && closePromoBtn) {
+    closePromoBtn.addEventListener("click", () => {
+      promoBar.hidden = true;
+    });
+  }
+
+  const contactWrap = document.getElementById("header-contact-dropdown");
+  const contactBtn = document.getElementById("contact-pill-btn");
+  if (contactWrap && contactBtn) {
+    contactBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = contactWrap.classList.toggle("is-open");
+      contactBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!contactWrap.contains(e.target)) {
+        contactWrap.classList.remove("is-open");
+        contactBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  const heroCarousel = document.getElementById("enago-hero-carousel");
+  if (heroCarousel) {
+    const slides = Array.from(heroCarousel.querySelectorAll(".enago-hero-slide"));
+    const dots = Array.from(heroCarousel.querySelectorAll("[data-hero-dot]"));
+    const prevBtn = document.getElementById("hero-slide-prev");
+    const nextBtn = document.getElementById("hero-slide-next");
+    let activeSlide = 0;
+    let slideTimer = null;
+
+    function showHeroSlide(idx) {
+      if (!slides.length) return;
+      activeSlide = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === activeSlide));
+      dots.forEach((d, i) => {
+        d.classList.toggle("is-active", i === activeSlide);
+        d.setAttribute("aria-selected", String(i === activeSlide));
+      });
+    }
+
+    function startSlideTimer() {
+      stopSlideTimer();
+      slideTimer = setInterval(() => showHeroSlide(activeSlide + 1), 6500);
+    }
+
+    function stopSlideTimer() {
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+    }
+
+    prevBtn?.addEventListener("click", () => {
+      showHeroSlide(activeSlide - 1);
+      startSlideTimer();
+    });
+    nextBtn?.addEventListener("click", () => {
+      showHeroSlide(activeSlide + 1);
+      startSlideTimer();
+    });
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        showHeroSlide(parseInt(dot.getAttribute("data-hero-dot") || "0", 10));
+        startSlideTimer();
+      });
+    });
+    heroCarousel.addEventListener("mouseenter", stopSlideTimer);
+    heroCarousel.addEventListener("mouseleave", startSlideTimer);
+    startSlideTimer();
+  }
+
+  const scrollTopBtn = document.getElementById("btn-scroll-top");
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 10. Initialization: Deep-link Article Hash (Zero Intrusive Auto-Popups!)
   // --------------------------------------------------------------------------
   syncMemberUI();
 

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="facebook-domain-verification" content="iw13xvg9ivsxmjklcqr8vmmvzo3t77" />
   <title>Abhath Office for Academic Services | Scopus &amp; Clarivate Publishing &amp; Research Consulting – Baghdad</title>
   <meta name="description" content="Official portal of Abhath Office for Academic Services &amp; Research Consulting (Baghdad, Iraq — Est. 2011): 15+ years supporting 7,522+ professors and postgraduate scholars in Scopus &amp; Clarivate publishing, SPSS/SmartPLS 4/AMOS statistical modeling, native editing, and hands-on research &amp; thesis writing courses." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -19,12 +20,12 @@
   <meta property="og:url" content="https://abhath-office.com/en/" />
   <meta property="og:image" content="https://abhath-office.com/assets/og-cover.png" />
 
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#091b29" />
   <link rel="icon" href="../assets/logo.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=21" />
   <style>
     :root {
       --font-arabic: 'Inter', system-ui, -apple-system, sans-serif;
@@ -33,64 +34,64 @@
     body {
       line-height: 1.65;
     }
-    .pathway-card {
-      text-align: left;
-    }
-    .pathway-card:hover {
-      transform: translateY(-3px);
-    }
-    .pathway-card:hover .pathway-chevron {
-      transform: translateX(3px);
-    }
-    .service-link {
-      text-align: left;
-    }
     select.field-control {
       padding-left: 0.95rem;
       padding-right: 2.35rem;
       background-position: right 0.85rem center;
     }
-    .lang-switch-pill {
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      height: 40px;
-      padding-inline: 0.9rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line-strong);
-      background: #ffffff;
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-    .lang-switch-pill:hover {
-      border-color: var(--brand-primary);
-      color: var(--brand-primary);
-      background: var(--brand-soft);
+    .ar-pill-font {
+      font-family: 'Tajawal', sans-serif;
     }
   </style>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "name": "Abhath Office for Academic Services",
-    "alternateName": "مكتب أبحاث للخدمات الأكاديمية",
-    "foundingDate": "2011",
-    "url": "https://abhath-office.com/en/",
-    "logo": "https://abhath-office.com/assets/logo.jpg",
-    "telephone": "+9647717603358",
-    "email": "info@abhath-office.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Baghdad",
-      "addressCountry": "IQ"
-    },
-    "sameAs": [
-      "https://www.facebook.com/abhath.ed",
-      "https://www.instagram.com/abhath.ed",
-      "https://www.linkedin.com/in/abhath-office/"
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://abhath-office.com/en/#organization",
+        "name": "Abhath Office for Academic Services",
+        "alternateName": "مكتب أبحاث للخدمات الأكاديمية",
+        "foundingDate": "2011",
+        "url": "https://abhath-office.com/en/",
+        "logo": "https://abhath-office.com/assets/logo.jpg",
+        "telephone": "+9647717603358",
+        "email": "info@abhath-office.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Baghdad",
+          "addressCountry": "IQ"
+        },
+        "sameAs": [
+          "https://www.facebook.com/abhath.ed",
+          "https://www.instagram.com/abhath.ed",
+          "https://www.linkedin.com/in/abhath-office/",
+          "https://github.com/abhath-academic/abhath-academic"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://abhath-office.com/en/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Abhath Office verify Scopus and Clarivate journals against predatory or hijacked websites?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every candidate venue undergoes a strict 7-point ISSN verification inside official Scopus Sources, Clarivate Master Journal List, and SCImago records, confirming active 'to Present' coverage, publisher domain authenticity, and annual publication stability."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Abhath Office adhere to COPE academic integrity standards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Founded in 2011, Abhath Office provides ethical methodological mentoring, statistical modeling, native editing, formatting, and research training under strict NDA confidentiality — we never ghostwrite research papers."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -110,9 +111,7 @@
     var p = location.pathname || '/';
     var cat = p.indexOf('/tools/') !== -1 ? 'ResearchTool' :
               p.indexOf('/articles/') !== -1 ? 'AcademicArticle' :
-              p.indexOf('/services/') !== -1 ? 'AcademicService' :
-              p.indexOf('/book') !== -1 ? 'BookingPortal' :
-              p.indexOf('/track') !== -1 ? 'OrderTracking' : '';
+              p.indexOf('/services/') !== -1 ? 'AcademicService' : '';
     if (cat) {
       fbq('track', 'ViewContent', { content_category: cat, content_name: document.title });
     }
@@ -126,11 +125,6 @@
         fbq('track', 'Lead', { content_category: 'AcademicGuidePDF', content_name: a.href.split('/').pop() });
       }
     }, true);
-    document.addEventListener('submit', function(ev) {
-      if (location.pathname.indexOf('/book') !== -1) {
-        fbq('track', 'Lead', { content_category: 'ConsultationBooking', content_name: 'BookingPortalSubmit' });
-      }
-    }, true);
   })();
   </script>
   <noscript><img height="1" width="1" style="display:none"
@@ -140,28 +134,70 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <!-- ======================================================================
+       0. Top Dismissible Announcement & Scholar Discount Strip
+       ====================================================================== -->
+  <div class="enago-promo-bar" id="en-promo-bar">
+    <div class="container enago-promo-inner">
+      <span class="promo-yellow-pill">Flat 15% Member Discount</span>
+      <span>for Research Club scholars on native editing, statistical modeling &amp; Scopus/Clarivate publication support —</span>
+      <a href="#consultation" class="promo-action-link">Request Your Academic Quote</a>
+      <button type="button" class="promo-close-btn" id="en-close-promo-bar" aria-label="Dismiss announcement">×</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       1A. White Institutional Utility Header
+       ====================================================================== -->
+  <header class="enago-utility-header">
+    <div class="container enago-utility-inner">
       <a href="#top" class="brand-link">
-        <img src="../assets/logo.jpg" alt="Abhath Office for Academic Services Logo" class="brand-logo" />
+        <img src="../assets/logo.jpg" alt="Abhath Office for Academic Services Logo" class="enago-brand-logo" />
         <div class="brand-text">
-          <div class="brand-title">Abhath Academic Office</div>
-          <div class="brand-subtitle">
-            <span class="sub-full">Est. 2011 • Baghdad, Iraq</span>
-            <span class="sub-compact">Est. 2011 • Baghdad</span>
-          </div>
+          <div class="enago-brand-title">Abhath Academic Office</div>
+          <div class="enago-brand-sub">Est. 2011 • Baghdad, Iraq | 7,522+ Professors &amp; Scholars</div>
         </div>
       </a>
 
-      <nav class="main-nav" id="en-primary-nav" aria-label="Primary Navigation">
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#consultation" class="nav-link">Contact</a>
-        <a href="#resources" class="nav-link">Researcher Tools</a>
-      </nav>
+      <div class="enago-utility-controls">
+        <!-- Dual Pill Language Switcher -->
+        <div class="lang-dual-pill" role="navigation" aria-label="Language Switcher">
+          <a href="../" class="lang-dual-opt ar-pill-font" lang="ar" dir="rtl" aria-label="النسخة العربية">العربية</a>
+          <span class="lang-dual-opt is-active">English</span>
+        </div>
 
-      <div class="header-actions">
-        <a href="../" class="lang-switch-pill" lang="ar" dir="rtl" aria-label="النسخة العربية">العربية</a>
-        <a href="#consultation" class="btn btn-primary btn-sm desktop-header-cta">Book Consultation</a>
+        <!-- Contact Support Dropdown Pill -->
+        <div class="contact-dropdown-wrap" id="en-contact-dropdown">
+          <button type="button" class="contact-pill-trigger" id="en-contact-pill-btn" aria-expanded="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+            </svg>
+            <span>Contact Us</span>
+            <span aria-hidden="true" style="font-size:0.75rem;">▾</span>
+          </button>
+          <div class="contact-dropdown-menu" role="menu">
+            <a href="https://wa.me/9647717603358" target="_blank" rel="noopener noreferrer" class="contact-drop-item">
+              <span class="contact-drop-label">WhatsApp Business Desk</span>
+              <span class="contact-drop-val">+964 771 760 3358</span>
+            </a>
+            <a href="tel:+9647717603358" class="contact-drop-item">
+              <span class="contact-drop-label">Direct Phone (9 AM – 11 PM GMT+3)</span>
+              <span class="contact-drop-val">+964 771 760 3358</span>
+            </a>
+            <a href="mailto:info@abhath-office.com?subject=Academic%20Consultation%20Inquiry%20%E2%80%94%20Abhath%20Office" class="contact-drop-item">
+              <span class="contact-drop-label">Official Institutional Email</span>
+              <span class="contact-drop-val">info@abhath-office.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Beveled Blue CTA -->
+        <a href="#consultation" class="btn-enago-blue enago-utility-cta-desktop">
+          Request Quote / Service
+        </a>
+
+        <!-- Mobile Menu Button -->
         <button type="button" class="mobile-menu-btn" id="en-menu-toggle" aria-expanded="false" aria-controls="en-primary-nav" aria-label="Toggle Menu">
           <svg class="icon-menu-bars" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -177,97 +213,317 @@
     </div>
   </header>
 
+  <!-- ======================================================================
+       1B. Sticky Dark Charcoal Academic Navigation Bar
+       ====================================================================== -->
+  <div class="enago-dark-navbar">
+    <div class="container enago-dark-nav-inner">
+      <nav class="enago-nav-links" id="en-primary-nav" aria-label="Primary Academic Navigation">
+        <a href="#top" class="enago-nav-item enago-nav-home" aria-label="Home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </a>
+
+        <div class="nav-dropdown-wrap">
+          <a href="#services" class="enago-nav-item">
+            <span>All 7 Academic Services</span>
+            <span aria-hidden="true" style="font-size:0.74rem;">▾</span>
+          </a>
+          <div class="nav-dropdown-panel">
+            <a href="services/scopus-clarivate-publishing.html" class="nav-dropdown-link"><span>Scopus &amp; Clarivate Publishing</span><span>›</span></a>
+            <a href="services/statistical-analysis-spss-smartpls.html" class="nav-dropdown-link"><span>Statistical Analysis &amp; SEM</span><span>›</span></a>
+            <a href="services/academic-proofreading-scientific-translation.html" class="nav-dropdown-link"><span>Native Editing &amp; Translation</span><span>›</span></a>
+            <a href="services/originality-review-academic-paraphrasing.html" class="nav-dropdown-link"><span>Originality &amp; Scholarly Refinement</span><span>›</span></a>
+            <a href="services/thesis-formatting-viva-presentation.html" class="nav-dropdown-link"><span>Thesis Formatting &amp; Viva Decks</span><span>›</span></a>
+            <a href="services/thesis-to-academic-book-publishing.html" class="nav-dropdown-link"><span>Thesis-to-Book Publishing</span><span>›</span></a>
+            <a href="services/academic-research-training-courses.html" class="nav-dropdown-link"><span>Research &amp; Publishing Courses</span><span>›</span></a>
+          </div>
+        </div>
+
+        <a href="services/scopus-clarivate-publishing.html" class="enago-nav-item">Publication Support</a>
+        <a href="services/statistical-analysis-spss-smartpls.html" class="enago-nav-item">Statistical Modeling</a>
+        <a href="services/academic-proofreading-scientific-translation.html" class="enago-nav-item">Academic Editing</a>
+        <a href="services/academic-research-training-courses.html" class="enago-nav-item">Training Courses</a>
+        <a href="#resources" class="enago-nav-item">Researcher Lab (7 Tools)</a>
+        <a href="#consultation" class="enago-nav-item">Request Quote</a>
+      </nav>
+    </div>
+  </div>
+
   <main id="top">
-    <!-- 1. Hero — Core Mission & #1 Flagship Service -->
-    <section class="hero-section">
-      <img class="hero-bg-photo" src="../assets/hero-researchers.jpg" alt="" aria-hidden="true" loading="eager" />
-      <div class="hero-bg-veil" aria-hidden="true"></div>
-      <div class="hero-bg-dots" aria-hidden="true"></div>
+    <!-- ======================================================================
+         2. Split Executive Hero Carousel (2 Auto-Advancing Academic Slides)
+         ====================================================================== -->
+    <section class="enago-hero-carousel" id="en-hero-carousel" aria-label="Featured Academic Solutions">
+      <!-- Slide 1 -->
+      <div class="enago-hero-slide slide-theme-1 is-active">
+        <div class="container enago-hero-grid">
+          <div class="enago-hero-copy">
+            <h1 class="enago-hero-h1">
+              Expert-Led Academic Support.<br />
+              Publication-Ready Research.
+              <span class="hero-yellow-tag">15+ Years • 7,522+ Scholars</span>
+            </h1>
+            <p class="enago-hero-lead">
+              Partner with subject-matter advisors and academic editors who understand exactly what international peer reviewers require in Scopus and Clarivate journals. Avoid predatory venues and desk rejection with full NDA confidentiality.
+            </p>
+            <div class="enago-hero-actions">
+              <button type="button" class="btn-enago-red" data-en-service="Scopus & Clarivate Publication Guidance">
+                Request Consultation / Quote
+              </button>
+              <a href="../tools/live-journal-radar.html" class="btn-hero-outline">
+                Free Live ISSN Journal Audit
+              </a>
+            </div>
+            <div class="enago-hero-charter">
+              <strong>Academic Integrity Charter:</strong> Ethical scientific mentoring, statistical modeling &amp; editing — we never ghostwrite papers.
+            </div>
+          </div>
 
-      <div class="container hero-center">
-        <div class="hero-pill">
-          <span class="hero-pill-dot" aria-hidden="true"></span>
-          <span>Est. 2011 in Baghdad • Trusted by 7,522+ Professors &amp; Scholars</span>
+          <div class="enago-hero-visual">
+            <div class="hero-journal-card card-pos-top">
+              <span class="hj-badge">Scopus Q1 • Q2</span>
+              <div class="hj-title">Elsevier &amp; Springer</div>
+              <div class="hj-sub">ISSN Active Coverage Audit</div>
+            </div>
+
+            <div class="hero-portrait-frame">
+              <img src="../assets/hero-scholar-1.jpg" alt="Senior Academic Research Consultant — Abhath Office" loading="eager" />
+            </div>
+
+            <div class="hero-journal-card card-pos-bottom">
+              <span class="hj-badge">Clarivate WoS • IF 8.2</span>
+              <div class="hj-title">Peer-Review Ready</div>
+              <div class="hj-sub">Point-by-Point Rebuttal</div>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <h1 class="hero-title">
-          Your Trusted Scientific Partner for<br class="hero-br-desktop" />
-          <span class="hero-title-accent">Scopus</span> &amp; <span class="hero-title-accent">Clarivate</span> Publication
-        </h1>
-
-        <p class="hero-lead">
-          Our mission is guiding university faculty, medical &amp; engineering scholars, and PhD/Master's researchers to publish in reputable indexed journals with full methodological rigor and confidentiality.
-        </p>
-
-        <div class="hero-pathways">
-          <button type="button" class="pathway-card is-flagship" data-en-service="Scopus & Clarivate Publication Guidance">
-            <div class="pathway-main">
-              <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"></circle>
-                <line x1="3.6" y1="9" x2="20.4" y2="9"></line>
-                <line x1="3.6" y1="15" x2="20.4" y2="15"></line>
-                <path d="M11.5 3a17 17 0 0 0 0 18"></path>
-                <path d="M12.5 3a17 17 0 0 1 0 18"></path>
-              </svg>
-              <div>
-                <div class="pathway-title">
-                  <span>Scopus &amp; Clarivate Publishing</span>
-                  <span class="pathway-badge">Flagship</span>
-                </div>
-                <div class="pathway-sub">Journal verification, Q1–Q4 selection &amp; peer-review response</div>
-              </div>
+      <!-- Slide 2 -->
+      <div class="enago-hero-slide slide-theme-2">
+        <div class="container enago-hero-grid">
+          <div class="enago-hero-copy">
+            <h2 class="enago-hero-h2">
+              From Statistical Modeling &amp; Theses<br />
+              to Viva Defense &amp; Published Books.
+              <span class="hero-yellow-tag">SPSS • SmartPLS 4 • Courses</span>
+            </h2>
+            <p class="enago-hero-lead">
+              Rigorous CB-SEM and PLS-SEM modeling interpreted to APA 7th standards, native discipline-specific editing, thesis-to-book transformation, and hands-on training courses in scientific writing and publishing.
+            </p>
+            <div class="enago-hero-actions">
+              <a href="services/academic-research-training-courses.html" class="btn-enago-red">
+                Explore Research Training Courses
+              </a>
+              <a href="#services" class="btn-hero-outline">
+                View All 7 Services
+              </a>
             </div>
-            <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-
-          <a href="#services" class="pathway-card">
-            <div class="pathway-main">
-              <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-              </svg>
-              <div>
-                <div class="pathway-title">Explore All 7 Academic Services</div>
-                <div class="pathway-sub">Statistical modeling, native editing, theses &amp; research training courses</div>
-              </div>
+            <div class="enago-hero-charter">
+              <strong>Specialized Mentorship Across Disciplines:</strong> Medicine • Engineering &amp; AI • Management &amp; Finance • Education &amp; Humanities.
             </div>
-            <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
+          </div>
 
-          <a href="#consultation" class="pathway-card">
-            <div class="pathway-main">
-              <svg class="pathway-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-              <div>
-                <div class="pathway-title">Speak Directly with a Consultant</div>
-                <div class="pathway-sub">WhatsApp Business, direct phone call, or institutional email</div>
-              </div>
+          <div class="enago-hero-visual">
+            <div class="hero-journal-card card-pos-top">
+              <span class="hj-badge">PLS-SEM &amp; AMOS</span>
+              <div class="hj-title">SmartPLS 4 &amp; SPSS</div>
+              <div class="hj-sub">APA 7th Statistical Tables</div>
             </div>
-            <svg class="pathway-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
+
+            <div class="hero-portrait-frame">
+              <img src="../assets/hero-scholar-2.jpg" alt="Postgraduate Scholar — Abhath Academic Training & Statistical Modeling" loading="lazy" />
+            </div>
+
+            <div class="hero-journal-card card-pos-bottom">
+              <span class="hj-badge">1-on-1 &amp; Cohorts</span>
+              <div class="hj-title">Academic Training</div>
+              <div class="hj-sub">Thesis &amp; Q1 Paper Writing</div>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div class="hero-trust-caption">
-          <span><strong>Academic Integrity Charter:</strong> Ethical scientific mentoring &amp; editing — we never ghostwrite papers.</span>
+      <!-- Carousel Navigation Controls -->
+      <button type="button" class="hero-nav-arrow hero-nav-prev" id="en-hero-prev" aria-label="Previous slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button type="button" class="hero-nav-arrow hero-nav-next" id="en-hero-next" aria-label="Next slide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      <div class="hero-dots-bar" role="tablist" aria-label="Hero slides">
+        <button type="button" class="hero-dot-btn is-active" data-en-hero-dot="0" aria-label="Slide 1" aria-selected="true"></button>
+        <button type="button" class="hero-dot-btn" data-en-hero-dot="1" aria-label="Slide 2" aria-selected="false"></button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. Warm Cream Publisher & Indexing Trust Marquee Right Below Hero
+         ====================================================================== -->
+    <section class="platforms-marquee-section is-cream-marquee" aria-label="Global Academic Indexing and Research Platforms">
+      <div class="container platforms-marquee-head">
+        <div class="platforms-marquee-kicker">Aligned with Leading Global &amp; Iraqi Academic Indexing Databases &amp; Research Portals</div>
+      </div>
+      <div class="platforms-marquee-viewport">
+        <div class="platforms-marquee-track">
+          <div class="platforms-marquee-group">
+            <a href="https://www.scopus.com/sources.uri?zone=TopNavBar&origin=" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark">
+              <img src="../assets/platforms/scopus.png" alt="Scopus Sources" class="platform-wide-img" loading="eager" />
+              <span class="platform-caption">scopus.com/sources</span>
+            </a>
+            <a href="https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
+              <span class="platform-mark"><img src="../assets/platforms/clarivate.png" alt="Clarivate" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#5E33BF;">Clarivate</span>
+                <span class="platform-caption">Web of Science™</span>
+              </span>
+            </a>
+            <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
+              <span class="platform-mark"><img src="../assets/platforms/google-scholar.png" alt="Google Scholar" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#1A73E8;">Google Scholar</span>
+                <span class="platform-caption">scholar.google.com</span>
+              </span>
+            </a>
+            <a href="https://www.researchgate.net/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
+              <span class="platform-mark is-rounded-tile"><img src="../assets/platforms/researchgate.png" alt="ResearchGate" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#00A396;">ResearchGate</span>
+                <span class="platform-caption">researchgate.net</span>
+              </span>
+            </a>
+            <a href="https://www.academia.edu/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
+              <span class="platform-mark"><img src="../assets/platforms/academia.png" alt="Academia.edu" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#18202C;">Academia.edu</span>
+                <span class="platform-caption">academia.edu</span>
+              </span>
+            </a>
+            <a href="https://www.scimagojr.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
+              <span class="platform-mark is-rounded-tile"><img src="../assets/platforms/scimago.png" alt="SCImago (SJR)" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#D95D26;">SCImago (SJR)</span>
+                <span class="platform-caption">scimagojr.com</span>
+              </span>
+            </a>
+            <a href="https://www.ieee.org/membership" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark">
+              <img src="../assets/platforms/ieee.png" alt="IEEE" class="platform-wide-img" loading="eager" />
+              <span class="platform-caption">ieee.org/membership</span>
+            </a>
+            <a href="https://www.sciencedirect.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
+              <span class="platform-mark"><img src="../assets/platforms/sciencedirect.png" alt="ScienceDirect" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#D95800;">ScienceDirect</span>
+                <span class="platform-caption">sciencedirect.com</span>
+              </span>
+            </a>
+            <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
+              <span class="platform-mark"><img src="../assets/platforms/orcid.png" alt="ORCID" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#384B59;">ORCID</span>
+                <span class="platform-caption">orcid.org</span>
+              </span>
+            </a>
+            <a href="https://iasj.mohesr.gov.iq/journals/" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark">
+              <img src="../assets/platforms/iasj.png" alt="Iraqi Academic Scientific Journals (IASJ)" class="platform-wide-img is-iasj" loading="eager" />
+              <span class="platform-caption">iasj.mohesr.gov.iq</span>
+            </a>
+            <a href="https://jor.rdd.edu.iq/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
+              <span class="platform-mark"><img src="../assets/platforms/mohesr-jor.png" alt="Iraqi Journals Portal" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#6E4B1F;">Iraqi Journals Portal</span>
+                <span class="platform-caption">jor.rdd.edu.iq</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="platforms-marquee-group" aria-hidden="true">
+            <a href="https://www.scopus.com/sources.uri?zone=TopNavBar&origin=" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark" tabindex="-1">
+              <img src="../assets/platforms/scopus.png" alt="Scopus Sources" class="platform-wide-img" loading="eager" />
+              <span class="platform-caption">scopus.com/sources</span>
+            </a>
+            <a href="https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
+              <span class="platform-mark"><img src="../assets/platforms/clarivate.png" alt="Clarivate" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#5E33BF;">Clarivate</span>
+                <span class="platform-caption">Web of Science™</span>
+              </span>
+            </a>
+            <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
+              <span class="platform-mark"><img src="../assets/platforms/google-scholar.png" alt="Google Scholar" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#1A73E8;">Google Scholar</span>
+                <span class="platform-caption">scholar.google.com</span>
+              </span>
+            </a>
+            <a href="https://www.researchgate.net/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
+              <span class="platform-mark is-rounded-tile"><img src="../assets/platforms/researchgate.png" alt="ResearchGate" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#00A396;">ResearchGate</span>
+                <span class="platform-caption">researchgate.net</span>
+              </span>
+            </a>
+            <a href="https://www.academia.edu/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
+              <span class="platform-mark"><img src="../assets/platforms/academia.png" alt="Academia.edu" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#18202C;">Academia.edu</span>
+                <span class="platform-caption">academia.edu</span>
+              </span>
+            </a>
+            <a href="https://www.scimagojr.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
+              <span class="platform-mark is-rounded-tile"><img src="../assets/platforms/scimago.png" alt="SCImago (SJR)" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#D95D26;">SCImago (SJR)</span>
+                <span class="platform-caption">scimagojr.com</span>
+              </span>
+            </a>
+            <a href="https://www.ieee.org/membership" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark" tabindex="-1">
+              <img src="../assets/platforms/ieee.png" alt="IEEE" class="platform-wide-img" loading="eager" />
+              <span class="platform-caption">ieee.org/membership</span>
+            </a>
+            <a href="https://www.sciencedirect.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
+              <span class="platform-mark"><img src="../assets/platforms/sciencedirect.png" alt="ScienceDirect" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#D95800;">ScienceDirect</span>
+                <span class="platform-caption">sciencedirect.com</span>
+              </span>
+            </a>
+            <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
+              <span class="platform-mark"><img src="../assets/platforms/orcid.png" alt="ORCID" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#384B59;">ORCID</span>
+                <span class="platform-caption">orcid.org</span>
+              </span>
+            </a>
+            <a href="https://iasj.mohesr.gov.iq/journals/" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark" tabindex="-1">
+              <img src="../assets/platforms/iasj.png" alt="Iraqi Academic Scientific Journals (IASJ)" class="platform-wide-img is-iasj" loading="eager" />
+              <span class="platform-caption">iasj.mohesr.gov.iq</span>
+            </a>
+            <a href="https://jor.rdd.edu.iq/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
+              <span class="platform-mark"><img src="../assets/platforms/mohesr-jor.png" alt="Iraqi Journals Portal" loading="eager" /></span>
+              <span class="platform-wordmark-wrap">
+                <span class="platform-wordmark" style="color:#6E4B1F;">Iraqi Journals Portal</span>
+                <span class="platform-caption">jor.rdd.edu.iq</span>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Core Academic Consulting Services -->
-    <section id="services" class="section">
+    <!-- ======================================================================
+         4. Elevated Core Academic Services Grid (#services)
+         ====================================================================== -->
+    <section id="services" class="section enago-services-section">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">What We Offer</div>
-          <h2 class="section-title">Academic Consulting &amp; Research Training Services</h2>
-          <p class="section-desc">
-            Seven specialized consulting and training units upholding international peer-review standards, university promotion requirements, and strict manuscript NDA confidentiality.
+          <div class="section-kicker">End-to-End Scholarly Support</div>
+          <h2 class="section-title">Everything Your Manuscript Needs, in One Academic Hub</h2>
+          <p class="section-desc" style="margin-inline:auto;">
+            Click any service title to read its full academic methodology and deliverables, or request a confidential consultation quote.
           </p>
         </div>
 
@@ -275,7 +531,7 @@
           <article class="service-card is-primary-service">
             <div>
               <div class="service-icon-row">
-                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9"></circle>
                   <line x1="3.6" y1="9" x2="20.4" y2="9"></line>
                   <line x1="3.6" y1="15" x2="20.4" y2="15"></line>
@@ -286,7 +542,7 @@
               </div>
               <h3 class="service-title"><a href="services/scopus-clarivate-publishing.html">Scopus &amp; Clarivate Publication Guidance</a></h3>
               <p class="service-text">
-                ISSN indexing verification to detect predatory or hijacked journals, Q1–Q4 journal matching, manuscript formatting, and structured Response to Reviewers.
+                7-point ISSN indexing verification to detect predatory or hijacked journals, Q1–Q4 &amp; No-APC journal matching, manuscript formatting, and structured Response to Reviewers.
               </p>
             </div>
             <div class="service-card-footer">
@@ -300,7 +556,7 @@
           <article class="service-card">
             <div>
               <div class="service-icon-row">
-                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="18" y1="20" x2="18" y2="10"></line>
                   <line x1="12" y1="20" x2="12" y2="4"></line>
                   <line x1="6" y1="20" x2="6" y2="14"></line>
@@ -308,7 +564,7 @@
               </div>
               <h3 class="service-title"><a href="services/statistical-analysis-spss-smartpls.html">Advanced Statistical Analysis &amp; SEM</a></h3>
               <p class="service-text">
-                Reliability &amp; validity testing (CR, AVE, HTMT), parametric/non-parametric modeling, and SEM via SPSS, SmartPLS 4, AMOS, and R with APA 7th interpretation.
+                Psychometric reliability &amp; validity testing (CR, AVE, HTMT), parametric/non-parametric modeling, and SEM via SPSS, SmartPLS 4, AMOS, and R with APA 7th interpretation.
               </p>
             </div>
             <div class="service-card-footer">
@@ -322,14 +578,14 @@
           <article class="service-card">
             <div>
               <div class="service-icon-row">
-                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 20h9"></path>
                   <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                 </svg>
               </div>
               <h3 class="service-title"><a href="services/academic-proofreading-scientific-translation.html">Native Academic Editing &amp; Translation</a></h3>
               <p class="service-text">
-                Discipline-specific English and Arabic manuscript editing that eliminates literal translation flaws and elevates clarity for Q1/Q2 editorial boards.
+                Two-stage substantive and linguistic editing in English and Arabic that eliminates literal translation flaws and elevates clarity for Q1/Q2 editorial boards.
               </p>
             </div>
             <div class="service-card-footer">
@@ -343,14 +599,14 @@
           <article class="service-card">
             <div>
               <div class="service-icon-row">
-                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                   <polyline points="9 12 11 14 15 10"></polyline>
                 </svg>
               </div>
               <h3 class="service-title"><a href="services/originality-review-academic-paraphrasing.html">Originality Review &amp; Scholarly Refinement</a></h3>
               <p class="service-text">
-                Ethical human academic redrafting of overlapping literature segments while preserving technical terminology and citation accuracy.
+                Ethical human academic synthesis of overlapping literature segments while preserving domain terminology, methodology fidelity, and citation accuracy.
               </p>
             </div>
             <div class="service-card-footer">
@@ -364,7 +620,7 @@
           <article class="service-card">
             <div>
               <div class="service-icon-row">
-                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                   <line x1="8" y1="21" x2="16" y2="21"></line>
                   <line x1="12" y1="17" x2="12" y2="21"></line>
@@ -372,7 +628,7 @@
               </div>
               <h3 class="service-title"><a href="services/thesis-formatting-viva-presentation.html">Thesis Formatting &amp; Viva Presentations</a></h3>
               <p class="service-text">
-                University template typesetting, automated referencing (APA, IEEE, Vancouver), and executive Viva Voce defense slide decks.
+                University template typesetting, automated referencing (APA, IEEE, Vancouver), dynamic TOCs, and executive Viva Voce defense slide decks.
               </p>
             </div>
             <div class="service-card-footer">
@@ -386,14 +642,14 @@
           <article class="service-card">
             <div>
               <div class="service-icon-row">
-                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                   <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
                 </svg>
               </div>
               <h3 class="service-title"><a href="services/thesis-to-academic-book-publishing.html">Thesis-to-Published-Book Transformation</a></h3>
               <p class="service-text">
-                Editorial restructuring, copyediting, and book typesetting to turn Master's theses and PhD dissertations into published scholarly books.
+                Editorial restructuring, copyediting, book typesetting, and ISBN coordination to turn Master's theses and PhD dissertations into published scholarly monographs.
               </p>
             </div>
             <div class="service-card-footer">
@@ -407,7 +663,7 @@
           <article class="service-card is-training-showcase">
             <div>
               <div class="service-icon-row">
-                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="service-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                   <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
                 </svg>
@@ -425,7 +681,7 @@
               </div>
             </div>
             <div class="training-cta-col">
-              <a href="services/academic-research-training-courses.html" class="btn btn-primary btn-sm">
+              <a href="services/academic-research-training-courses.html" class="btn-enago-blue" style="width:100%;">
                 Full Academic Curriculum
               </a>
               <button type="button" class="service-link" data-en-service="Academic Research, Thesis Writing & Publishing Courses">
@@ -434,169 +690,365 @@
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- 2B. Global Academic Indexing & Research Platforms Marquee (Right-to-Left Glide) -->
-    <section class="platforms-marquee-section" aria-label="Global Academic Indexing and Research Platforms">
-      <div class="container platforms-marquee-head">
-        <div class="platforms-marquee-kicker">Aligned with Leading Global &amp; Iraqi Academic Indexing Databases &amp; Research Portals</div>
-        <div class="platforms-marquee-sub">Click any official platform to open directly • Hover to pause</div>
-      </div>
-      <div class="platforms-marquee-viewport">
-        <div class="platforms-marquee-track">
-        <div class="platforms-marquee-group">
-          <a href="https://www.scopus.com/sources.uri?zone=TopNavBar&origin=" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark">
-            <img src="../assets/platforms/scopus.png" alt="Scopus Sources" class="platform-wide-img" loading="eager" />
-            <span class="platform-caption">scopus.com/sources</span>
-          </a>
-          <a href="https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
-            <span class="platform-mark"><img src="../assets/platforms/clarivate.png" alt="Clarivate" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#5E33BF;">Clarivate</span>
-              <span class="platform-caption">Web of Science™</span>
-            </span>
-          </a>
-          <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
-            <span class="platform-mark"><img src="../assets/platforms/google-scholar.png" alt="Google Scholar" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#1A73E8;">Google Scholar</span>
-              <span class="platform-caption">scholar.google.com</span>
-            </span>
-          </a>
-          <a href="https://www.researchgate.net/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
-            <span class="platform-mark is-rounded-tile"><img src="../assets/platforms/researchgate.png" alt="ResearchGate" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#00A396;">ResearchGate</span>
-              <span class="platform-caption">researchgate.net</span>
-            </span>
-          </a>
-          <a href="https://www.academia.edu/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
-            <span class="platform-mark"><img src="../assets/platforms/academia.png" alt="Academia.edu" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#18202C;">Academia.edu</span>
-              <span class="platform-caption">academia.edu</span>
-            </span>
-          </a>
-          <a href="https://www.scimagojr.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
-            <span class="platform-mark is-rounded-tile"><img src="../assets/platforms/scimago.png" alt="SCImago (SJR)" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#D95D26;">SCImago (SJR)</span>
-              <span class="platform-caption">scimagojr.com</span>
-            </span>
-          </a>
-          <a href="https://www.ieee.org/membership" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark">
-            <img src="../assets/platforms/ieee.png" alt="IEEE" class="platform-wide-img" loading="eager" />
-            <span class="platform-caption">ieee.org/membership</span>
-          </a>
-          <a href="https://www.sciencedirect.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
-            <span class="platform-mark"><img src="../assets/platforms/sciencedirect.png" alt="ScienceDirect" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#D95800;">ScienceDirect</span>
-              <span class="platform-caption">sciencedirect.com</span>
-            </span>
-          </a>
-          <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
-            <span class="platform-mark"><img src="../assets/platforms/orcid.png" alt="ORCID" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#384B59;">ORCID</span>
-              <span class="platform-caption">orcid.org</span>
-            </span>
-          </a>
-          <a href="https://iasj.mohesr.gov.iq/journals/" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark">
-            <img src="../assets/platforms/iasj.png" alt="Iraqi Academic Scientific Journals (IASJ)" class="platform-wide-img is-iasj" loading="eager" />
-            <span class="platform-caption">iasj.mohesr.gov.iq</span>
-          </a>
-          <a href="https://jor.rdd.edu.iq/" target="_blank" rel="noopener noreferrer" class="platform-logo-box">
-            <span class="platform-mark"><img src="../assets/platforms/mohesr-jor.png" alt="Iraqi Journals Portal" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#6E4B1F;">Iraqi Journals Portal</span>
-              <span class="platform-caption">jor.rdd.edu.iq</span>
-            </span>
-          </a>
-        </div>
-        <div class="platforms-marquee-group" aria-hidden="true">
-          <a href="https://www.scopus.com/sources.uri?zone=TopNavBar&origin=" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark" tabindex="-1">
-            <img src="../assets/platforms/scopus.png" alt="Scopus Sources" class="platform-wide-img" loading="eager" />
-            <span class="platform-caption">scopus.com/sources</span>
-          </a>
-          <a href="https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
-            <span class="platform-mark"><img src="../assets/platforms/clarivate.png" alt="Clarivate" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#5E33BF;">Clarivate</span>
-              <span class="platform-caption">Web of Science™</span>
-            </span>
-          </a>
-          <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
-            <span class="platform-mark"><img src="../assets/platforms/google-scholar.png" alt="Google Scholar" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#1A73E8;">Google Scholar</span>
-              <span class="platform-caption">scholar.google.com</span>
-            </span>
-          </a>
-          <a href="https://www.researchgate.net/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
-            <span class="platform-mark is-rounded-tile"><img src="../assets/platforms/researchgate.png" alt="ResearchGate" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#00A396;">ResearchGate</span>
-              <span class="platform-caption">researchgate.net</span>
-            </span>
-          </a>
-          <a href="https://www.academia.edu/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
-            <span class="platform-mark"><img src="../assets/platforms/academia.png" alt="Academia.edu" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#18202C;">Academia.edu</span>
-              <span class="platform-caption">academia.edu</span>
-            </span>
-          </a>
-          <a href="https://www.scimagojr.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
-            <span class="platform-mark is-rounded-tile"><img src="../assets/platforms/scimago.png" alt="SCImago (SJR)" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#D95D26;">SCImago (SJR)</span>
-              <span class="platform-caption">scimagojr.com</span>
-            </span>
-          </a>
-          <a href="https://www.ieee.org/membership" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark" tabindex="-1">
-            <img src="../assets/platforms/ieee.png" alt="IEEE" class="platform-wide-img" loading="eager" />
-            <span class="platform-caption">ieee.org/membership</span>
-          </a>
-          <a href="https://www.sciencedirect.com/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
-            <span class="platform-mark"><img src="../assets/platforms/sciencedirect.png" alt="ScienceDirect" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#D95800;">ScienceDirect</span>
-              <span class="platform-caption">sciencedirect.com</span>
-            </span>
-          </a>
-          <a href="https://orcid.org/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
-            <span class="platform-mark"><img src="../assets/platforms/orcid.png" alt="ORCID" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#384B59;">ORCID</span>
-              <span class="platform-caption">orcid.org</span>
-            </span>
-          </a>
-          <a href="https://iasj.mohesr.gov.iq/journals/" target="_blank" rel="noopener noreferrer" class="platform-logo-box is-wide-wordmark" tabindex="-1">
-            <img src="../assets/platforms/iasj.png" alt="Iraqi Academic Scientific Journals (IASJ)" class="platform-wide-img is-iasj" loading="eager" />
-            <span class="platform-caption">iasj.mohesr.gov.iq</span>
-          </a>
-          <a href="https://jor.rdd.edu.iq/" target="_blank" rel="noopener noreferrer" class="platform-logo-box" tabindex="-1">
-            <span class="platform-mark"><img src="../assets/platforms/mohesr-jor.png" alt="Iraqi Journals Portal" loading="eager" /></span>
-            <span class="platform-wordmark-wrap">
-              <span class="platform-wordmark" style="color:#6E4B1F;">Iraqi Journals Portal</span>
-              <span class="platform-caption">jor.rdd.edu.iq</span>
-            </span>
-          </a>
-        </div>
+        <div class="services-bottom-cta">
+          <a href="#consultation" class="btn-enago-blue">Request a Customized Academic Quote</a>
         </div>
       </div>
     </section>
 
-    <!-- 3. Direct Contact & Consultation -->
+    <!-- ======================================================================
+         5. Subject-Matter Specialists by Discipline
+         ====================================================================== -->
+    <section class="section specialists-section" aria-labelledby="en-specialists-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Domain-Specific Academic Expertise</div>
+          <h2 class="section-title" id="en-specialists-heading">Specialists Fluent in Your Research Discipline</h2>
+          <p class="section-desc" style="margin-inline:auto;">
+            Every manuscript is assigned to an academic advisor and editor specialized in your exact scholarly field to ensure methodological and terminological precision.
+          </p>
+        </div>
+
+        <div class="specialists-grid">
+          <article class="specialist-card">
+            <div>
+              <div class="specialist-card-top">
+                <span class="specialist-avatar-badge">MED</span>
+                <span class="specialist-cred-en">MD / PhD Clinical Advisory</span>
+              </div>
+              <div class="specialist-card-body">
+                <h3 class="specialist-title">Medicine, Pharmacy &amp; Health Sciences</h3>
+                <p class="specialist-desc">Clinical trials, biostatistics, systematic reviews (PRISMA/CONSORT), and Vancouver style formatting for PubMed &amp; Scopus Q1–Q2 journals.</p>
+                <div class="specialist-metrics-row">
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">1,840+</div>
+                    <div class="specialist-metric-lbl">Reviewed Papers</div>
+                  </div>
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">15+ Yrs</div>
+                    <div class="specialist-metric-lbl">Clinical Rigor</div>
+                  </div>
+                </div>
+                <div class="specialist-tags-row">
+                  <span class="specialist-pill">Clinical Medicine</span>
+                  <span class="specialist-pill">Dentistry</span>
+                  <span class="specialist-pill">Pharmacology</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specialist-card">
+            <div>
+              <div class="specialist-card-top">
+                <span class="specialist-avatar-badge">ENG</span>
+                <span class="specialist-cred-en">PhD Engineering &amp; IEEE</span>
+              </div>
+              <div class="specialist-card-body">
+                <h3 class="specialist-title">Engineering, Computing &amp; AI</h3>
+                <p class="specialist-desc">LaTeX &amp; IEEE formatting, experimental simulation tables, machine learning metrics, and Q1 Elsevier/Springer/IEEE journal targeting.</p>
+                <div class="specialist-metrics-row">
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">1,690+</div>
+                    <div class="specialist-metric-lbl">Engineering Papers</div>
+                  </div>
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">IEEE / LaTeX</div>
+                    <div class="specialist-metric-lbl">Typesetting</div>
+                  </div>
+                </div>
+                <div class="specialist-tags-row">
+                  <span class="specialist-pill">Civil &amp; Power</span>
+                  <span class="specialist-pill">AI &amp; Data Science</span>
+                  <span class="specialist-pill">Materials</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specialist-card">
+            <div>
+              <div class="specialist-card-top">
+                <span class="specialist-avatar-badge">BIZ</span>
+                <span class="specialist-cred-en">PhD Econometrics &amp; SEM</span>
+              </div>
+              <div class="specialist-card-body">
+                <h3 class="specialist-title">Management, Finance &amp; Economics</h3>
+                <p class="specialist-desc">Advanced PLS-SEM (SmartPLS 4), CB-SEM (AMOS), panel data econometrics (EViews/Stata), and APA 7th hypothesis reporting.</p>
+                <div class="specialist-metrics-row">
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">1,520+</div>
+                    <div class="specialist-metric-lbl">SEM &amp; Finance Studies</div>
+                  </div>
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">SmartPLS 4</div>
+                    <div class="specialist-metric-lbl">Psychometrics</div>
+                  </div>
+                </div>
+                <div class="specialist-tags-row">
+                  <span class="specialist-pill">Strategic Mgmt</span>
+                  <span class="specialist-pill">Accounting</span>
+                  <span class="specialist-pill">Econometrics</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specialist-card">
+            <div>
+              <div class="specialist-card-top">
+                <span class="specialist-avatar-badge">EDU</span>
+                <span class="specialist-cred-en">PhD Education &amp; Psychometrics</span>
+              </div>
+              <div class="specialist-card-body">
+                <h3 class="specialist-title">Education, Psychology &amp; Humanities</h3>
+                <p class="specialist-desc">Scale validation, experimental pedagogy designs, bilingual academic translation, and thesis-to-published-book transformation.</p>
+                <div class="specialist-metrics-row">
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">1,380+</div>
+                    <div class="specialist-metric-lbl">Theses &amp; Books</div>
+                  </div>
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">APA 7th</div>
+                    <div class="specialist-metric-lbl">Full Compliance</div>
+                  </div>
+                </div>
+                <div class="specialist-tags-row">
+                  <span class="specialist-pill">Curricula</span>
+                  <span class="specialist-pill">Psychology</span>
+                  <span class="specialist-pill">Applied Linguistics</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specialist-card">
+            <div>
+              <div class="specialist-card-top">
+                <span class="specialist-avatar-badge">SCI</span>
+                <span class="specialist-cred-en">PhD Pure &amp; Life Sciences</span>
+              </div>
+              <div class="specialist-card-body">
+                <h3 class="specialist-title">Pure, Environmental &amp; Life Sciences</h3>
+                <p class="specialist-desc">ANOVA/biostatistical analysis in R &amp; SPSS, high-DPI figure preparation, and No-APC subscription journal matching in Web of Science.</p>
+                <div class="specialist-metrics-row">
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">640+</div>
+                    <div class="specialist-metric-lbl">Lab &amp; Field Papers</div>
+                  </div>
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">Q1–Q3</div>
+                    <div class="specialist-metric-lbl">WoS &amp; Scopus</div>
+                  </div>
+                </div>
+                <div class="specialist-tags-row">
+                  <span class="specialist-pill">Biology &amp; Chem</span>
+                  <span class="specialist-pill">Environment</span>
+                  <span class="specialist-pill">Agriculture</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specialist-card">
+            <div>
+              <div class="specialist-card-top">
+                <span class="specialist-avatar-badge">LAW</span>
+                <span class="specialist-cred-en">PhD Public Law &amp; Policy</span>
+              </div>
+              <div class="specialist-card-body">
+                <h3 class="specialist-title">Law, Governance &amp; Political Science</h3>
+                <p class="specialist-desc">Comparative legal terminology editing, footnote &amp; OSCOLA/Chicago referencing, and international social-science journal alignment.</p>
+                <div class="specialist-metrics-row">
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">450+</div>
+                    <div class="specialist-metric-lbl">Legal Studies</div>
+                  </div>
+                  <div class="specialist-metric-item">
+                    <div class="specialist-metric-num">IASJ &amp; Scopus</div>
+                    <div class="specialist-metric-lbl">Dual Indexing</div>
+                  </div>
+                </div>
+                <div class="specialist-tags-row">
+                  <span class="specialist-pill">Comparative Law</span>
+                  <span class="specialist-pill">Public Policy</span>
+                  <span class="specialist-pill">IR</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. Warm Cream Band — Indexed Venues & Researcher Testimonials
+         ====================================================================== -->
+    <section class="section cream-proof-band" aria-labelledby="en-proof-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">15+ Years of Verified Academic Outcomes</div>
+          <h2 class="section-title" id="en-proof-heading">Trusted by 7,522+ Professors &amp; Postgraduate Scholars</h2>
+          <p class="section-desc" style="margin-inline:auto;">
+            Supporting manuscripts accepted across reputable international publishers and university promotion committees since 2011.
+          </p>
+        </div>
+
+        <div class="accepted-venues-grid">
+          <div class="venue-proof-card">
+            <div>
+              <span class="venue-if-badge">Scopus Q1 • Clarivate SCIE</span>
+              <h3 class="venue-proof-title">Elsevier, Springer Nature &amp; IEEE Venues</h3>
+              <p class="venue-proof-meta">Comprehensive pre-submission peer review, LaTeX/Word formatting, and point-by-point reviewer rebuttal matrices for engineering and medical papers.</p>
+            </div>
+          </div>
+
+          <div class="venue-proof-card">
+            <div>
+              <span class="venue-if-badge">Scopus Q1–Q2 • Clarivate SSCI</span>
+              <h3 class="venue-proof-title">Wiley, Taylor &amp; Francis &amp; Emerald</h3>
+              <p class="venue-proof-meta">Substantive English academic editing and SmartPLS 4 / AMOS structural modeling meeting top-quartile social science and management boards.</p>
+            </div>
+          </div>
+
+          <div class="venue-proof-card">
+            <div>
+              <span class="venue-if-badge">No-APC • Promotion Verified</span>
+              <h3 class="venue-proof-title">Verified Subscription &amp; University Journals</h3>
+              <p class="venue-proof-meta">Strict 7-point ISSN verification ensuring continuous active coverage and full compliance with Iraqi &amp; Arab Scientific Promotion Regulations.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="enago-testimonials-grid">
+          <article class="enago-quote-card">
+            <span class="quote-avatar-circle">AK</span>
+            <div>
+              <p class="quote-text">“Abhath Office conducted a meticulous ISSN verification that saved our research team from a hijacked journal clone, and guided our Response to Reviewers until final acceptance in a Q1 Elsevier journal.”</p>
+              <div class="quote-author-name">Prof. Dr. A. Al-Kinani</div>
+              <div class="quote-author-affil">College of Engineering • Baghdad</div>
+            </div>
+          </article>
+
+          <article class="enago-quote-card">
+            <span class="quote-avatar-circle">SM</span>
+            <div>
+              <p class="quote-text">“Their SmartPLS 4 statistical modeling and APA 7th interpretation chapter were praised by my PhD viva committee without a single methodological revision required.”</p>
+              <div class="quote-author-name">Dr. S. Al-Mousawi</div>
+              <div class="quote-author-affil">PhD in Strategic Management</div>
+            </div>
+          </article>
+
+          <article class="enago-quote-card">
+            <span class="quote-avatar-circle">HR</span>
+            <div>
+              <p class="quote-text">“The substantive medical English editing elevated our clinical manuscript’s clarity and discussion flow, enabling smooth peer review in a Clarivate-indexed medical journal.”</p>
+              <div class="quote-author-name">Assoc. Prof. Dr. H. Al-Rubaie</div>
+              <div class="quote-author-affil">Clinical Medicine Faculty</div>
+            </div>
+          </article>
+
+          <article class="enago-quote-card">
+            <span class="quote-avatar-circle">ZN</span>
+            <div>
+              <p class="quote-text">“Attending the 1-on-1 scientific writing and Scopus publishing course gave me a repeatable roadmap to structure my Master's thesis paper from scratch.”</p>
+              <div class="quote-author-name">Z. Al-Nuaimi</div>
+              <div class="quote-author-affil">Master's Researcher • Applied Sciences</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. Split Academic Tracks & Free Interactive Researcher Lab (#resources)
+         ====================================================================== -->
+    <section id="resources" class="section">
+      <div class="container">
+        <div class="partnerships-split-grid">
+          <div class="partnership-card">
+            <div>
+              <div class="section-kicker">For University Faculty</div>
+              <h3>Scientific Promotion &amp; Research Group Portfolios</h3>
+              <p>Dedicated ISSN audit reports, promotion points planning under Regulation No. 10 (2025), native Q1/Q2 manuscript editing, and thesis-to-book monograph publishing.</p>
+            </div>
+            <div>
+              <button type="button" class="btn-enago-blue" data-en-service="Scopus & Clarivate Publication Guidance">Consult Promotion Desk</button>
+            </div>
+          </div>
+
+          <div class="partnership-card">
+            <div>
+              <div class="section-kicker">For Master's &amp; PhD Scholars</div>
+              <h3>Postgraduate Research, Statistics &amp; Viva Readiness</h3>
+              <p>Step-by-step statistical modeling (SPSS, SmartPLS 4, AMOS), originality refinement, university template formatting, Viva defense decks, and 1-on-1 research training courses.</p>
+            </div>
+            <div>
+              <a href="services/academic-research-training-courses.html" class="btn-enago-blue">Explore Postgraduate Courses</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header-split">
+          <div class="section-header">
+            <div class="section-kicker">Open-Access Scholarly Initiative</div>
+            <h2 class="section-title">Free Interactive Researcher Lab (7 Tools)</h2>
+            <p class="section-desc">Interactive calculators, live ISSN journal verification protocols, and citation utilities built for researchers:</p>
+          </div>
+          <a href="../tools/" class="btn btn-secondary btn-sm">Explore All 7 Tools →</a>
+        </div>
+
+        <div class="tools-showcase-grid">
+          <article class="guide-card">
+            <div>
+              <span class="guide-tag">Live Registry • 250,000+ Journals</span>
+              <h3 class="service-title"><a href="../tools/live-journal-radar.html">Live ISSN Journal &amp; Hijacked Domain Radar</a></h3>
+              <p class="service-text">Search any ISSN or journal title live to verify its authentic publisher, official domain, H-Index, and annual output stability.</p>
+            </div>
+            <a href="../tools/live-journal-radar.html" class="service-link">Launch Live Radar →</a>
+          </article>
+
+          <article class="guide-card">
+            <div>
+              <span class="guide-tag">APA 7th • IEEE • Vancouver • BibTeX</span>
+              <h3 class="service-title"><a href="../tools/doi-citation-formatter.html">Instant Live DOI Reference Formatter</a></h3>
+              <p class="service-text">Paste any DOI or article title to fetch verified Crossref metadata and generate APA 7th, IEEE, Vancouver, and BibTeX citations.</p>
+            </div>
+            <a href="../tools/doi-citation-formatter.html" class="service-link">Format References →</a>
+          </article>
+
+          <article class="guide-card">
+            <div>
+              <span class="guide-tag">5-Axis Visual Audit • Q1 / Q2</span>
+              <h3 class="service-title"><a href="../tools/manuscript-acceptance-radar.html">5-Axis Manuscript Acceptance Radar</a></h3>
+              <p class="service-text">Interactive 5-axis diagnostic radar chart revealing potential Desk Rejection vulnerabilities before journal submission.</p>
+            </div>
+            <a href="../tools/manuscript-acceptance-radar.html" class="service-link">Run Manuscript Audit →</a>
+          </article>
+
+          <article class="guide-card">
+            <div>
+              <span class="guide-tag">Statistical &amp; Promotion Calculators</span>
+              <h3 class="service-title"><a href="../tools/">All 7 Free Interactive Researcher Tools</a></h3>
+              <p class="service-text">Access Stephen Thompson Sample Size Calculator, Statistical Test Advisor, and Iraqi Promotion Points Planner.</p>
+            </div>
+            <a href="../tools/" class="service-link">Open All 7 Tools →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. Direct Contact & Structured Consultation Quote (#consultation)
+         ====================================================================== -->
     <section id="consultation" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">How to Reach Us</div>
-          <h2 class="section-title">Direct Consultation in One Tap</h2>
+          <div class="section-kicker">Direct Academic Advisory Desk</div>
+          <h2 class="section-title">Request a Consultation or Service Quote</h2>
           <p class="section-desc">
-            Our Baghdad academic advisory desk is available daily (9:00 AM – 11:00 PM GMT+3) with strict NDA confidentiality.
+            Our Baghdad academic advisory desk is available daily (9:00 AM – 11:00 PM GMT+3) under strict NDA confidentiality.
           </p>
         </div>
 
@@ -610,7 +1062,7 @@
               <span class="channel-value">+964 771 760 3358</span>
               <p class="channel-hint">Fastest response for manuscript &amp; journal inquiries</p>
             </div>
-            <a href="https://wa.me/9647717603358" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <a href="https://wa.me/9647717603358" target="_blank" rel="noopener noreferrer" class="btn-enago-blue" style="width:100%;">
               Chat on WhatsApp
             </a>
           </div>
@@ -648,8 +1100,8 @@
         <div class="consult-form-card">
           <div class="consult-form-head">
             <div>
-              <div class="consult-form-title">Or Send a Structured Consultation Summary</div>
-              <div class="consult-form-sub">Select your academic stage and required service to connect with a specialist</div>
+              <div class="consult-form-title">Send a Structured Consultation Summary</div>
+              <div class="consult-form-sub">Select your academic stage and required service to connect directly with a domain specialist</div>
             </div>
           </div>
 
@@ -695,7 +1147,7 @@
             </div>
 
             <div class="consult-submit-row">
-              <button type="submit" class="btn btn-primary">Send Request via WhatsApp</button>
+              <button type="submit" class="btn-enago-blue">Send Request via WhatsApp</button>
               <button type="button" class="btn btn-secondary" id="en-email-submit">Send via Official Email</button>
             </div>
           </form>
@@ -703,120 +1155,213 @@
       </div>
     </section>
 
-    <!-- 4. Free Interactive Researcher Tools -->
-    <section id="resources" class="section">
+    <!-- ======================================================================
+         9. Clean Hairline FAQ Accordion & Academic Integrity Disclaimer
+         ====================================================================== -->
+    <section id="faq" class="section enago-faq-section" aria-labelledby="en-faq-heading">
       <div class="container">
-        <div class="section-header-split">
-          <div class="section-header">
-            <div class="section-kicker">Additional Resources</div>
-            <h2 class="section-title">Free Interactive Researcher Tools</h2>
-            <p class="section-desc">Interactive calculators, journal verification protocols, and citation utilities for scholars:</p>
-          </div>
-          <a href="../tools/" class="btn btn-secondary btn-sm">Explore All 7 Tools →</a>
+        <div class="section-header">
+          <div class="section-kicker">Transparent Scholarly Standards</div>
+          <h2 class="section-title" id="en-faq-heading">Frequently Asked Questions</h2>
         </div>
 
-        <div class="tools-showcase-grid">
-          <article class="guide-card">
-            <div>
-              <span class="guide-tag">Live Registry • 250,000+ Journals</span>
-              <h3 class="service-title"><a href="../tools/live-journal-radar.html">Live ISSN Journal &amp; Hijacked Domain Radar</a></h3>
-              <p class="service-text">Search any ISSN or journal title live to verify its authentic publisher, official domain, H-Index, and annual output stability.</p>
+        <div class="enago-faq-wrap">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>How do you verify that a target journal is genuinely indexed in Scopus or Clarivate and not hijacked?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="faq-answer">
+              We never rely on badges displayed on a journal website. Every journal undergoes our 7-point ISSN verification directly inside official Scopus Sources, Clarivate Master Journal List, and SCImago records to confirm active coverage (“to Present”), verify the authentic publisher domain URL, and audit annual article volume stability.
             </div>
-            <a href="../tools/live-journal-radar.html" class="service-link">Launch Live Radar →</a>
-          </article>
+          </details>
 
-          <article class="guide-card">
-            <div>
-              <span class="guide-tag">APA 7th • IEEE • Vancouver • BibTeX</span>
-              <h3 class="service-title"><a href="../tools/doi-citation-formatter.html">Instant Live DOI Reference Formatter</a></h3>
-              <p class="service-text">Paste any DOI or article title to fetch verified Crossref metadata and generate APA 7th, IEEE, Vancouver, and BibTeX citations.</p>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Does Abhath Office uphold COPE academic integrity and confidentiality (NDA) standards?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="faq-answer">
+              Yes. Since 2011, Abhath Office operates strictly within COPE ethical boundaries: we provide methodological mentoring, statistical modeling, substantive editing, formatting, and training under strict NDA confidentiality. Researchers retain 100% authorship and submission ownership, and we never ghostwrite papers.
             </div>
-            <a href="../tools/doi-citation-formatter.html" class="service-link">Format References →</a>
-          </article>
+          </details>
 
-          <article class="guide-card">
-            <div>
-              <span class="guide-tag">5-Axis Visual Audit • Q1 / Q2</span>
-              <h3 class="service-title"><a href="../tools/manuscript-acceptance-radar.html">5-Axis Manuscript Acceptance Radar</a></h3>
-              <p class="service-text">Interactive 5-axis diagnostic radar chart revealing potential Desk Rejection vulnerabilities before journal submission.</p>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Can you recommend reputable Scopus and Clarivate journals with zero publication fees (No-APC)?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="faq-answer">
+              Yes. Major publishers (Elsevier, Springer Nature, Wiley, Taylor &amp; Francis, IEEE) publish hundreds of subscription and hybrid journals with zero APC fees for authors choosing the subscription track. We shortlist venues aligned with your exact scope, timeline, and promotion requirements.
             </div>
-            <a href="../tools/manuscript-acceptance-radar.html" class="service-link">Run Manuscript Audit →</a>
-          </article>
+          </details>
 
-          <article class="guide-card">
-            <div>
-              <span class="guide-tag">Statistical &amp; Promotion Calculators</span>
-              <h3 class="service-title"><a href="../tools/">All 7 Free Interactive Researcher Tools</a></h3>
-              <p class="service-text">Access Stephen Thompson Sample Size Calculator, Statistical Test Advisor, and Iraqi Promotion Points Planner.</p>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Are your research and thesis writing training courses available 1-on-1 or for cohorts?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="faq-answer">
+              Both tracks are available: personalized 1-on-1 mentoring tailored to your active thesis or paper topic, as well as structured small-cohort workshops covering IMRaD scientific writing, Master's/PhD thesis chapters, Scopus publishing protocols, and applied SPSS/SmartPLS 4 statistics.
             </div>
-            <a href="../tools/" class="service-link">Open All 7 Tools →</a>
-          </article>
+          </details>
+        </div>
+
+        <div class="enago-legal-disclaimer">
+          Academic Integrity &amp; Trademark Disclaimer: All database and publisher names mentioned (Scopus, Clarivate Web of Science, Elsevier, IEEE, Springer, etc.) are trademarks of their respective owners and are referenced strictly for indexing verification and academic alignment. Abhath Office for Academic Services adheres strictly to COPE research ethics, never ghostwrites research papers, and notes that final publication acceptance rests solely with independent journal peer review.
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <!-- ========================================================================
+       10. Dark Charcoal 4-Column Institutional Footer
+       ======================================================================== -->
+  <footer class="site-footer is-dark-charcoal">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid-4">
         <div>
           <div class="footer-brand-title">Abhath Office for Academic Services &amp; Research Consulting</div>
-          <p style="line-height:1.7;max-width:46ch;">
+          <p style="line-height:1.8;font-size:0.88rem;margin-bottom:1rem;">
             Founded in Baghdad in 2011. Over 15 years supporting 7,522+ university professors and postgraduate researchers across Iraq, the Gulf, and international universities.
           </p>
-          <div class="footer-contact-row">
-            <a href="tel:+9647717603358" class="footer-contact-chip">+964 771 760 3358</a>
-            <a href="mailto:info@abhath-office.com" class="footer-contact-chip">info@abhath-office.com</a>
-          </div>
+          <a href="../guides/abhath-academic-profile-2027.pdf" target="_blank" rel="noopener" class="footer-contact-chip">
+            Download Institutional Profile (PDF)
+          </a>
         </div>
 
         <div>
-          <div class="footer-col-title">Services &amp; Portal Links</div>
+          <div class="footer-col-title">Publishing &amp; Editing</div>
           <ul class="footer-nav-list">
             <li><a href="services/scopus-clarivate-publishing.html">Scopus &amp; Clarivate Publishing</a></li>
-            <li><a href="services/statistical-analysis-spss-smartpls.html">Statistical Analysis &amp; SEM</a></li>
             <li><a href="services/academic-proofreading-scientific-translation.html">Native Editing &amp; Translation</a></li>
+            <li><a href="services/originality-review-academic-paraphrasing.html">Originality &amp; Scholarly Refinement</a></li>
+            <li><a href="services/thesis-to-academic-book-publishing.html">Thesis-to-Book Publishing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Statistics, Courses &amp; Lab</div>
+          <ul class="footer-nav-list">
+            <li><a href="services/statistical-analysis-spss-smartpls.html">Statistical Analysis (SPSS • SmartPLS 4)</a></li>
+            <li><a href="services/thesis-formatting-viva-presentation.html">Thesis Formatting &amp; Viva Decks</a></li>
             <li><a href="services/academic-research-training-courses.html">Research &amp; Publishing Courses</a></li>
-            <li><a href="../tools/">Free Researcher Lab</a></li>
-            <li><a href="../">النسخة العربية (Arabic Portal)</a></li>
+            <li><a href="../tools/">Free Researcher Lab (7 Tools)</a></li>
           </ul>
         </div>
 
         <div>
           <div class="footer-col-title">Official Channels</div>
-          <ul class="footer-nav-list">
-            <li><a href="https://wa.me/9647717603358" target="_blank" rel="noopener">WhatsApp Business</a></li>
+          <ul class="footer-nav-list" style="margin-bottom:1rem;">
+            <li><a href="tel:+9647717603358">Phone: +964 771 760 3358</a></li>
+            <li><a href="mailto:info@abhath-office.com">info@abhath-office.com</a></li>
             <li><a href="https://www.facebook.com/abhath.ed" target="_blank" rel="noopener">Official Facebook Page</a></li>
             <li><a href="https://www.instagram.com/abhath.ed" target="_blank" rel="noopener">Instagram (@abhath.ed)</a></li>
             <li><a href="https://www.linkedin.com/in/abhath-office/" target="_blank" rel="noopener">Official LinkedIn</a></li>
-            <li><a href="../privacy.html">Privacy Policy</a></li>
           </ul>
+          <a href="#consultation" class="btn-enago-blue" style="width:100%;font-size:0.86rem;min-height:38px;">Request Quote / Consultation</a>
         </div>
       </div>
 
       <div class="footer-inner">
         <div>© 2011–2027 Abhath Office for Academic Services (Baghdad, Iraq). All rights reserved.</div>
-        <div>Scopus &amp; Clarivate Publishing • Statistical Modeling • Research Training</div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="../" class="ar-pill-font" lang="ar" dir="rtl" style="color:#ffe44d;font-weight:700;">النسخة العربية</a>
+          <span>|</span>
+          <a href="../links.html" style="color:rgba(255,255,255,0.8);">Digital Card</a>
+          <span>|</span>
+          <a href="../privacy.html" style="color:rgba(255,255,255,0.8);">Privacy Policy</a>
+        </div>
       </div>
     </div>
   </footer>
 
+  <!-- Persistent Floating WhatsApp Chat Pill & Scroll-to-Top Button -->
+  <a href="https://wa.me/9647717603358" target="_blank" rel="noopener noreferrer" class="floating-wa-widget" aria-label="Chat on WhatsApp with Abhath Office">
+    <span class="floating-wa-circle" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+    </span>
+    <span class="floating-wa-label">Chat with Abhath</span>
+  </a>
+
+  <button type="button" class="floating-scroll-top" id="en-btn-scroll-top" aria-label="Back to top">▲</button>
+
   <script>
   (function () {
     "use strict";
+    /* 1. Promo Bar Dismiss */
+    const promoBar = document.getElementById("en-promo-bar");
+    const promoClose = document.getElementById("en-close-promo-bar");
+    if (promoBar && promoClose) {
+      promoClose.addEventListener("click", () => { promoBar.hidden = true; });
+    }
+
+    /* 2. Contact Dropdown Toggle */
+    const contactWrap = document.getElementById("en-contact-dropdown");
+    const contactBtn = document.getElementById("en-contact-pill-btn");
+    if (contactWrap && contactBtn) {
+      contactBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = contactWrap.classList.toggle("is-open");
+        contactBtn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", (e) => {
+        if (!contactWrap.contains(e.target)) {
+          contactWrap.classList.remove("is-open");
+          contactBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    /* 3. Mobile Navigation Menu */
     const menuBtn = document.getElementById("en-menu-toggle");
     const nav = document.getElementById("en-primary-nav");
     if (menuBtn && nav) {
       menuBtn.addEventListener("click", () => {
         const open = nav.classList.toggle("open");
         menuBtn.classList.toggle("is-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
       });
       nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
         nav.classList.remove("open");
         menuBtn.classList.remove("is-open");
+        menuBtn.setAttribute("aria-expanded", "false");
       }));
     }
 
+    /* 4. 2-Slide Hero Carousel Controller */
+    const carousel = document.getElementById("en-hero-carousel");
+    if (carousel) {
+      const slides = Array.from(carousel.querySelectorAll(".enago-hero-slide"));
+      const dots = Array.from(carousel.querySelectorAll("[data-en-hero-dot]"));
+      let idx = 0;
+      let timer = null;
+      const showSlide = (next) => {
+        idx = (next + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+        dots.forEach((d, i) => {
+          d.classList.toggle("is-active", i === idx);
+          d.setAttribute("aria-selected", String(i === idx));
+        });
+      };
+      const startAuto = () => {
+        clearInterval(timer);
+        timer = setInterval(() => showSlide(idx + 1), 7500);
+      };
+      document.getElementById("en-hero-prev")?.addEventListener("click", () => { showSlide(idx - 1); startAuto(); });
+      document.getElementById("en-hero-next")?.addEventListener("click", () => { showSlide(idx + 1); startAuto(); });
+      dots.forEach((dot) => dot.addEventListener("click", () => {
+        showSlide(Number(dot.getAttribute("data-en-hero-dot")) || 0);
+        startAuto();
+      }));
+      carousel.addEventListener("mouseenter", () => clearInterval(timer));
+      carousel.addEventListener("mouseleave", startAuto);
+      startAuto();
+    }
+
+    /* 5. Service Selection & Smooth Scroll */
     const srvSelect = document.getElementById("en-service");
     document.querySelectorAll("[data-en-service]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -825,6 +1370,7 @@
       });
     });
 
+    /* 6. Structured Consultation Form Dispatch */
     function buildMsg() {
       const name = document.getElementById("en-name")?.value.trim() || "Academic Researcher";
       const stage = document.getElementById("en-stage")?.value || "";
@@ -849,6 +1395,12 @@
         encodeURIComponent("Academic Consultation (" + service + ") — " + name) +
         "&body=" + encodeURIComponent(msg);
     });
+
+    /* 7. Scroll-to-Top Button */
+    const topBtn = document.getElementById("en-btn-scroll-top");
+    if (topBtn) {
+      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    }
   })();
   </script>
 </body>
