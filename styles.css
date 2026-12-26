@@ -2804,7 +2804,7 @@ select.field-control {
   color: var(--cta-action-blue);
 }
 
-/* 13C. Split Executive Hero Carousel (sa.enago.com Split Layout) */
+/* 13C. Split Executive Hero Carousel (sa.enago.com Frameless Cutout Split Layout) */
 .enago-hero-carousel {
   position: relative;
   overflow: hidden;
@@ -2815,8 +2815,8 @@ select.field-control {
 .enago-hero-slide {
   display: none;
   position: relative;
-  min-height: 468px;
-  align-items: center;
+  min-height: 446px;
+  align-items: stretch;
 }
 
 .enago-hero-slide.is-active {
@@ -2825,59 +2825,53 @@ select.field-control {
 }
 
 @keyframes heroFadeIn {
-  from { opacity: 0.72; }
+  from { opacity: 0.75; }
   to { opacity: 1; }
 }
 
 .enago-hero-slide.slide-theme-1 {
   background:
-    radial-gradient(circle at 78% 45%, rgba(20, 127, 212, 0.22) 0%, transparent 54%),
-    linear-gradient(105deg, #091b29 0%, #0b2439 52%, #0e3152 100%);
+    radial-gradient(circle at 24% 50%, rgba(20, 127, 212, 0.20) 0%, transparent 52%),
+    linear-gradient(105deg, #081926 0%, #0b2439 52%, #0f3253 100%);
 }
 
 .enago-hero-slide.slide-theme-2 {
   background:
-    radial-gradient(circle at 78% 45%, rgba(24, 140, 88, 0.20) 0%, transparent 54%),
-    linear-gradient(105deg, #102230 0%, #132c41 52%, #163956 100%);
+    radial-gradient(circle at 24% 50%, rgba(24, 140, 88, 0.18) 0%, transparent 52%),
+    linear-gradient(105deg, #0d1f2d 0%, #122b40 52%, #163956 100%);
 }
 
 /* Subtle curved architectural arc behind copy (zero grid clutter) */
 .enago-hero-slide::before {
   content: "";
   position: absolute;
-  inset-inline-start: -12%;
-  top: -30%;
-  width: 68%;
-  height: 165%;
+  inset-inline-start: -10%;
+  top: -32%;
+  width: 66%;
+  height: 168%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.032);
   pointer-events: none;
 }
 
 .enago-hero-grid {
   position: relative;
   z-index: 2;
+  width: min(100% - 9rem, var(--container-max));
+  margin-inline: auto;
   display: grid;
   grid-template-columns: 1.18fr 0.82fr;
-  align-items: center;
-  gap: 2.5rem;
-  padding-block: 3.1rem 2.9rem;
+  align-items: stretch;
+  gap: 2.2rem;
 }
 
 .enago-hero-copy {
+  align-self: center;
+  padding-block: 2.65rem 2.75rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-}
-
-.enago-hero-h1,
-.enago-hero-h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(1.95rem, 3.25vw, 2.85rem);
-  font-weight: 900;
-  line-height: 1.32;
-  color: #ffffff;
-  margin-bottom: 1.05rem;
+  text-align: start;
 }
 
 .hero-yellow-tag {
@@ -2885,22 +2879,38 @@ select.field-control {
   align-items: center;
   background: var(--badge-gold);
   color: #111827;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 900;
-  padding: 0.22rem 0.78rem;
+  padding: 0.24rem 0.82rem;
   border-radius: 999px;
-  vertical-align: middle;
-  margin-inline-start: 0.45rem;
-  line-height: 1.4;
+  margin: 0 0 0.85rem 0;
+  line-height: 1.35;
+}
+
+.enago-hero-h1,
+.enago-hero-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 2.38vw, 2.26rem);
+  font-weight: 900;
+  line-height: 1.44;
+  color: #ffffff;
+  margin: 0 0 0.95rem 0;
+  width: 100%;
+}
+
+.hero-headline-line {
+  display: block;
 }
 
 .enago-hero-lead {
-  font-size: 1.08rem;
+  font-size: 1.03rem;
   font-weight: 500;
-  line-height: 1.82;
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 56ch;
-  margin-bottom: 1.75rem;
+  line-height: 1.84;
+  color: rgba(255, 255, 255, 0.91);
+  max-width: 53ch;
+  margin: 0 0 1.55rem 0;
+  text-align: justify;
+  text-align-last: start;
 }
 
 .enago-hero-actions {
@@ -2911,110 +2921,157 @@ select.field-control {
 }
 
 .enago-hero-charter {
-  margin-top: 1.15rem;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.75);
+  margin-top: 1.05rem;
+  font-size: 0.81rem;
+  color: rgba(255, 255, 255, 0.76);
   font-weight: 500;
 }
 
-/* Hero Visual Stage (Scholar Portrait + Crisp Floating Journal Covers) */
+/* Hero Visual Stage — Frameless Cutout Scholar + Academic Journal Covers Backdrop */
 .enago-hero-visual {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  min-height: 360px;
+  min-height: 410px;
+  padding-top: 1.4rem;
+  padding-bottom: 0;
 }
 
-.hero-portrait-frame {
-  position: relative;
-  z-index: 3;
-  width: 350px;
-  max-width: 100%;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.hero-portrait-frame img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-}
-
-/* Crisp HTML/CSS Floating Journal Cover Badges flanking the scholar */
-.hero-journal-card {
+/* 2x2 Realistic Miniature Journal Covers Wall Behind Scholar's Inner Shoulder (z-index: 1) */
+.hero-journals-backdrop {
   position: absolute;
-  z-index: 4;
-  background: #ffffff;
-  color: #0e223d;
-  border-radius: 10px;
-  padding: 0.65rem 0.85rem;
-  box-shadow: 0 14px 32px rgba(5, 15, 30, 0.32);
-  border-top: 4px solid var(--cta-action-blue);
-  min-width: 148px;
+  z-index: 1;
+  top: 32px;
+  left: 8px;
+  right: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 102px);
+  gap: 11px;
   direction: ltr;
   text-align: left;
+  pointer-events: none;
 }
 
-.hero-journal-card.card-pos-top {
-  top: 14px;
-  inset-inline-end: -10px;
-  border-top-color: #16804c;
+[dir="rtl"] .hero-journals-backdrop {
+  right: 8px;
+  left: auto;
 }
 
-.hero-journal-card.card-pos-bottom {
-  bottom: 18px;
-  inset-inline-start: -12px;
-  border-top-color: var(--cta-crimson);
+.journal-cover-mini {
+  width: 102px;
+  height: 134px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.48rem 0.52rem;
+  color: #ffffff;
+  position: relative;
 }
 
-.hj-badge {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 900;
-  padding: 0.12rem 0.45rem;
-  border-radius: 4px;
-  background: #0f294a;
-  color: #ffe44d;
-  margin-bottom: 0.28rem;
+.journal-cover-mini::after {
+  content: "";
+  position: absolute;
+  right: -16px;
+  bottom: -16px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
 }
 
-.hj-title {
-  font-size: 0.78rem;
-  font-weight: 800;
+.jc-elsevier {
+  background: linear-gradient(160deg, #1b4d7e 0%, #0d2b49 100%);
+  border-top: 5px solid #f97316;
+}
+
+.jc-clarivate {
+  background: linear-gradient(160deg, #f8fafc 0%, #dbe7f3 100%);
   color: #0f2238;
-  line-height: 1.25;
+  border-top: 5px solid #5e33bf;
 }
 
-.hj-sub {
-  font-size: 0.69rem;
-  font-weight: 600;
-  color: #526175;
-  margin-top: 0.12rem;
+.jc-ieee {
+  background: linear-gradient(160deg, #134e4a 0%, #0a2e2c 100%);
+  border-top: 5px solid #ffe44d;
 }
 
-/* Circular Hero Carousel Arrows & Dots */
+.jc-springer {
+  background: linear-gradient(160deg, #2b1f47 0%, #151029 100%);
+  border-top: 5px solid #38bdf8;
+}
+
+.jc-kicker {
+  font-size: 0.52rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+.jc-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.22;
+  margin-top: 0.22rem;
+}
+
+.jc-quartile {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.54rem;
+  font-weight: 900;
+  padding: 0.1rem 0.34rem;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.32);
+  color: #ffe44d;
+}
+
+.jc-clarivate .jc-quartile {
+  background: #0f294a;
+  color: #ffffff;
+}
+
+/* Frameless Cutout Scholar Standing Flush from Bottom Edge (z-index: 3) */
+.hero-cutout-person {
+  position: relative;
+  z-index: 3;
+  height: 405px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: bottom center;
+  margin-inline-start: auto;
+  margin-inline-end: 0.5rem;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.36));
+  user-select: none;
+}
+
+/* Circular Hero Carousel Arrows & Dots (Positioned Safely Outside Content Padding) */
 .hero-nav-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 8;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: none;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.94);
   color: #182232;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
-  font-weight: 900;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
@@ -3024,16 +3081,16 @@ select.field-control {
 }
 
 .hero-nav-prev {
-  inset-inline-start: 1.15rem;
+  inset-inline-start: 0.85rem;
 }
 
 .hero-nav-next {
-  inset-inline-end: 1.15rem;
+  inset-inline-end: 0.85rem;
 }
 
 .hero-dots-bar {
   position: absolute;
-  bottom: 14px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 8;
@@ -3622,15 +3679,40 @@ select.field-control {
     color: rgba(255, 255, 255, 0.9);
   }
   .enago-hero-grid {
+    width: min(100% - 2.5rem, var(--container-max));
     grid-template-columns: 1fr;
     text-align: center;
-    padding-block: 2.5rem 3rem;
+    padding-inline: 0;
+    padding-block: 2.2rem 0;
+    gap: 1.25rem;
   }
   .enago-hero-copy {
     align-items: center;
+    text-align: center;
+    padding-block: 0 0.5rem;
+  }
+  .enago-hero-lead {
+    text-align: center;
+    text-align-last: center;
   }
   .enago-hero-actions {
     justify-content: center;
+  }
+  .enago-hero-visual {
+    min-height: 330px;
+    padding-top: 0.5rem;
+    justify-content: center;
+  }
+  .hero-journals-backdrop,
+  [dir="rtl"] .hero-journals-backdrop {
+    left: 50%;
+    right: auto;
+    transform: translateX(-62%);
+    top: 14px;
+  }
+  .hero-cutout-person {
+    height: 325px;
+    margin-inline: auto;
   }
   .hero-nav-arrow {
     display: none;
@@ -3685,27 +3767,35 @@ select.field-control {
   }
   .enago-hero-h1,
   .enago-hero-h2 {
-    font-size: 1.55rem;
+    font-size: 1.42rem;
+    line-height: 1.45;
   }
   .hero-yellow-tag {
     display: inline-flex;
-    font-size: 0.76rem;
-    margin-top: 0.35rem;
-    margin-inline-start: 0;
+    font-size: 0.75rem;
+    margin-bottom: 0.65rem;
   }
   .enago-hero-lead {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
   }
   .enago-hero-actions .btn-enago-red,
   .enago-hero-actions .btn-hero-outline {
     width: 100%;
   }
-  .hero-portrait-frame {
-    width: 270px;
+  .enago-hero-visual {
+    min-height: 280px;
   }
-  .hero-journal-card {
-    padding: 0.45rem 0.6rem;
-    min-width: 122px;
+  .hero-journals-backdrop {
+    grid-template-columns: repeat(2, 86px);
+    gap: 8px;
+    transform: translateX(-58%);
+  }
+  .journal-cover-mini {
+    width: 86px;
+    height: 112px;
+  }
+  .hero-cutout-person {
+    height: 275px;
   }
   .specialists-grid,
   .accepted-venues-grid,
